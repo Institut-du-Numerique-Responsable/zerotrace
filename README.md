@@ -4,63 +4,69 @@
   <a href="https://digital-cleanup-day.fr"><img src="docs/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="72"></a>
 </p>
 
-# Zéro Trace
+# Zero Trace
 
-**Réduisez les traces que vous laissez en ligne : chez vos assistants IA, sur vos réseaux sociaux et chez les courtiers en données.**
+**English** · [Français](README.fr.md)
 
-[![Licence EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
+**Reduce the traces you leave online: with your AI assistants, on your social networks and with data brokers.**
 
-Zéro Trace est un outil libre, gratuit et open source du [Digital Cleanup Day](https://digital-cleanup-day.fr). Guillaume Gallon a lancé cette initiative ; l'[Institut du Numérique Responsable](https://institutnr.org) la porte. L'outil complète [Boîte Nette](https://boitenette.institutnr.org/), qui allège la messagerie.
+[![EUPL 1.2 licence](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 
-Le code, le registre des services et les textes sont publiés sous la licence publique de l'Union européenne (EUPL 1.2).
+Zero Trace is a free and open source tool for the [Digital Cleanup Day](https://digital-cleanup-day.fr). Guillaume Gallon started this initiative; the [Institut du Numérique Responsable](https://institutnr.org) (INR, the French institute for sustainable IT) runs it. The tool complements [Boîte Nette](https://boitenette.institutnr.org/), which cleans up mailboxes.
 
-## État du projet
+The code, the service registry and the texts are published under the European Union Public Licence (EUPL 1.2).
 
-Le projet en est à la conception. Aucun code n'existe encore.
+## Project status
 
-| Étape | État |
+The project is at the design stage. No code exists yet.
+
+| Step | Status |
 |---|---|
-| Conception | Rédigée, à valider : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
-| Registre des services | Trois assistants IA relevés dans la conception, fichiers à écrire |
-| Site | À faire |
-| Dépôt GitHub, nom de domaine, mise en ligne | À décider |
+| Design | Written in French, awaiting approval: [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
+| Service registry | Three AI assistants surveyed in the design document, files still to write |
+| Website | To do |
+| Domain name and release | To decide |
 
-## Ce que l'outil fera
+## What the tool will do
 
-Zéro Trace guide la personne, service par service. Il ne se connecte à aucun compte : il ouvre la bonne page de réglages et dit quoi y faire. La personne supprime elle-même, sous ses yeux.
+Zero Trace guides you through one service at a time. It connects to none of your accounts: it opens the right settings page and tells you what to do there. You delete things yourself, in front of your own eyes.
 
-| Parcours | Ce que la personne nettoie |
+| Path | What you clean up |
 |---|---|
-| Assistants IA | L'historique des conversations, la mémoire et les fichiers envoyés à ChatGPT, Claude et Mistral |
-| Réseaux sociaux | Les anciennes publications, l'historique d'activité et les comptes abandonnés |
-| Courtiers en données | Les fiches que des sites de revente tiennent sur elle, grâce à une bifurcation de [Libroubli](https://github.com/gridboy/libroubli) dotée d'une interface |
+| AI assistants | Conversation history, memory and files sent to ChatGPT, Claude and Mistral |
+| Social networks | Old posts, activity history and abandoned accounts |
+| Data brokers | The records that resale sites hold about you, through a fork of [Libroubli](https://github.com/gridboy/libroubli) with a user interface |
 
-## Ce que l'outil ne promet pas
+## What the tool does not promise
 
-Le nom dit l'objectif, pas le résultat. Trois limites figurent dans l'outil lui-même.
+The name states the goal, and the result depends on each service. The tool itself displays three limits.
 
-- **Un effacement n'est pas immédiat.** OpenAI et Anthropic annoncent une suppression de leurs serveurs sous 30 jours, avec des exceptions légales.
-- **Une suppression est définitive.** Ces services n'ont pas de corbeille. L'outil le rappelle avant chaque étape.
-- **Le gain se compte en conversations et en publications, pas en mégaoctets.** Ces services n'affichent pas le poids de l'historique. L'enjeu principal est la vie privée.
+- **Erasure takes time.** OpenAI and Anthropic state that they remove deleted conversations from their servers within 30 days, with legal exceptions.
+- **Deletion is permanent.** These services have no recycle bin. The tool says so before each step.
+- **The gain counts conversations and posts, not megabytes.** These services do not display the size of your history. Privacy is the main benefit.
 
-## Principes repris de Boîte Nette
+## Principles taken from Boîte Nette
 
-- Site statique en HTML, CSS et JavaScript natifs, sans dépendance ni étape de construction.
-- Aucune donnée personnelle ne quitte le navigateur.
-- Charte graphique du Digital Cleanup Day.
-- Accessibilité RGAA, lisible à 320 px.
-- Chaque marche à suivre porte sa source et sa date de vérification.
+- Static site in plain HTML, CSS and JavaScript, with no dependency and no build step.
+- No personal data leaves your browser.
+- Digital Cleanup Day visual identity.
+- Accessible (French RGAA standard), readable at 320 px.
+- Every procedure carries its source and the date someone last checked it.
 
-## Un projet libre, gratuit et open source
+## Languages and international reach
 
-- **Libre et open source.** Chacun peut lire le code, l'utiliser, le modifier et le redistribuer.
-- **Gratuit.** L'outil ne demande ni compte ni paiement, et n'affiche aucune publicité.
-- **Licence européenne.** L'[EUPL 1.2](LICENSE) est la licence libre de la Commission européenne, valable en droit dans les 23 langues officielles de l'Union. Une version modifiée que vous diffusez reste sous cette licence ou sous une licence compatible.
-- **Citation.** Si vous réutilisez Zéro Trace, citez le projet : le fichier [CITATION.cff](CITATION.cff) donne la référence.
-- **Logos.** Les logos de l'Institut du Numérique Responsable et du Digital Cleanup Day (`docs/images/`) sont des marques. Pour un autre événement, remplacez-les par les vôtres.
+Zero Trace aims at an international audience. The tool and its documentation are published in English and French first. The texts, the procedures and the legal references live in separate files per language and per country, so that a new translation needs no change to the code.
 
-## Qui porte le projet
+## Free and open source
 
-Guillaume Gallon a lancé Zéro Trace en décembre 2026, dans la continuité de Boîte Nette et de [Libroubli](https://github.com/gridboy/libroubli). L'Institut du Numérique Responsable porte le projet pour le Digital Cleanup Day.
+- **Open source.** Anyone can read the code, use it, change it and share it.
+- **Free of charge.** The tool asks for no account and no payment, and shows no advertising.
+- **European licence.** The [EUPL 1.2](LICENSE) is the European Commission's open source licence, legally valid in the 23 official languages of the Union. A modified version that you distribute stays under this licence or a compatible one.
+- **Citation.** If you reuse Zero Trace, cite the project: [CITATION.cff](CITATION.cff) gives the reference.
+- **Logos.** The logos of the Institut du Numérique Responsable and of the Digital Cleanup Day (`docs/images/`) are trademarks. For another event, replace them with your own.
 
-Les contributions sont bienvenues : un service à ajouter, une marche à suivre qui a changé, une traduction.
+## Who runs the project
+
+Guillaume Gallon started Zero Trace in December 2026, following Boîte Nette and [Libroubli](https://github.com/gridboy/libroubli). The Institut du Numérique Responsable runs the project for the Digital Cleanup Day.
+
+Contributions are welcome: a service to add, a procedure that changed, a translation.

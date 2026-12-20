@@ -105,6 +105,18 @@ Des tests refusent un geste sans source, sans date ou vérifié depuis plus de s
 
 La personne coche les gestes accomplis et note, si elle le souhaite, un nombre de conversations ou de publications supprimées. Le bilan liste les gestes faits et ceux qui restent. Il ne donne ni poids ni CO₂ : ces services n'affichent pas la taille de l'historique.
 
+## Langues et portée internationale
+
+Décision du 20 décembre 2026 : l'outil vise un public international et paraît d'abord en anglais et en français.
+
+- **Textes de l'interface.** Un fichier par langue (`textes/fr.js`, `textes/en.js`), comme dans Boîte Nette. L'interface ne contient aucun texte.
+- **Marches à suivre.** Chaque geste du registre porte ses étapes dans chaque langue. Les libellés des boutons se relèvent dans la langue du service : « Tout supprimer » en français, « Delete all » en anglais.
+- **Services par région.** Le registre note les pays où un service compte. Une personne voit d'abord les services de sa région.
+- **Droit applicable.** Le parcours des courtiers en données reprend le choix de la loi de Libroubli : RGPD en Europe, CCPA en Californie. D'autres lois s'ajouteront par fichier.
+- **Adresses.** Une adresse par langue (`/fr/`, `/en/`), pour le référencement et le partage. La page d'entrée choisit selon la langue du navigateur et laisse changer.
+- **Nom.** « Zéro Trace » en français, « Zero Trace » en anglais.
+- **Documentation du dépôt.** `README.md` en anglais, `README.fr.md` en français. La conception reste en français pour l'instant.
+
 ## Technique
 
 Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et JavaScript natifs, sans dépendance, tests avec `node --test`, Nginx sur le serveur Rise de l'INR, politique de sécurité de contenu stricte, mesure d'audience par les journaux du serveur importés dans Matomo.
@@ -112,6 +124,8 @@ Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et Jav
 Le registre s'écrit en YAML pour la relecture, puis un script le convertit en JSON avant la mise en ligne. C'est la seule étape de construction.
 
 ## Points à décider
+
+0. Qui porte le projet hors de France : l'INR seul, ou avec son réseau international ?
 
 1. Le nom « Zéro Trace » promet plus que l'outil ne peut tenir. Sous-titre proposé : « Réduisez vos traces en ligne ».
 2. Où placer la bifurcation de Libroubli : un dépôt à part dans l'organisation de l'INR, ou un dossier de Zéro Trace ?
