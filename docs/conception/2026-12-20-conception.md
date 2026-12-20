@@ -62,7 +62,9 @@ La ligne de commande écarte le grand public. Trois voies d'intégration :
 | B. Zéro Trace porte dans le navigateur la rédaction des lettres : la personne saisit son nom et son adresse de contact, la page lit le registre et ouvre chaque lettre par un lien `mailto:` | Aucune installation, aucune donnée envoyée à un serveur, même registre que Libroubli | Réécrire en JavaScript le choix de la loi et les modèles de lettres. Le suivi des délais et des relances reste dans Libroubli, ou demande un stockage local dans le navigateur |
 | C. Libroubli devient un service en ligne | Suivi complet | Un serveur qui détient des données personnelles : contraire au principe du projet |
 
-Préconisation : la voie B, avec le registre de Libroubli pour seule source. Le dépôt Libroubli reste la référence pour le registre, les modèles et la ligne de commande ; Zéro Trace en importe une copie datée à chaque livraison.
+Préconisation : la voie B, avec le registre de Libroubli pour seule source.
+
+Décision du 20 décembre 2026 : Libroubli reste tel quel sous `gridboy/libroubli`. Zéro Trace en fera une bifurcation (fork), l'améliorera et lui donnera des interfaces. Le dépôt d'origine garde le registre, les modèles et la ligne de commande ; les améliorations utiles aux deux lui reviennent par demande de fusion.
 
 Les courtiers joignables par formulaire seulement ne reçoivent pas de lettre : la page donne le lien du formulaire.
 
@@ -112,7 +114,7 @@ Le registre s'écrit en YAML pour la relecture, puis un script le convertit en J
 ## Points à décider
 
 1. Le nom « Zéro Trace » promet plus que l'outil ne peut tenir. Sous-titre proposé : « Réduisez vos traces en ligne ».
-2. Libroubli vit sous le compte personnel `gridboy`. Le laisser là, ou le transférer à l'organisation GitHub de l'INR ?
+2. Où placer la bifurcation de Libroubli : un dépôt à part dans l'organisation de l'INR, ou un dossier de Zéro Trace ?
 3. Adresse du site : `zerotrace.institutnr.org` ?
 4. Voie d'intégration de Libroubli : B, comme préconisé ?
 5. Ordre des parcours.

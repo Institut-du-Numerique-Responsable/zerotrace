@@ -33,7 +33,7 @@ Zéro Trace guide la personne, service par service. Il ne se connecte à aucun c
 |---|---|
 | Assistants IA | L'historique des conversations, la mémoire et les fichiers envoyés à ChatGPT, Claude et Mistral |
 | Réseaux sociaux | Les anciennes publications, l'historique d'activité et les comptes abandonnés |
-| Courtiers en données | Les fiches que des sites de revente tiennent sur elle, grâce à [Libroubli](https://github.com/gridboy/libroubli) |
+| Courtiers en données | Les fiches que des sites de revente tiennent sur elle, grâce à une bifurcation de [Libroubli](https://github.com/gridboy/libroubli) dotée d'une interface |
 
 ## Ce que l'outil ne promet pas
 
