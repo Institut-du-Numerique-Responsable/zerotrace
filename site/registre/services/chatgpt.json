@@ -1,0 +1,50 @@
+{
+  "id": "chatgpt",
+  "nom": "ChatGPT",
+  "editeur": "OpenAI",
+  "famille": "assistant-ia",
+  "gestes": [
+    {
+      "id": "conversations",
+      "lien": "https://chatgpt.com/settings/data-controls",
+      "etapes": {
+        "fr": [
+          "Ouvrez « Gestion des données ».",
+          "Cliquez sur « Tout supprimer », puis confirmez."
+        ],
+        "en": [
+          "Open \"Data controls\".",
+          "Click \"Delete all\", then confirm."
+        ]
+      },
+      "definitif": true,
+      "delaiEditeurJours": 30,
+      "source": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "ecran",
+      "note": "Libellés français lus à l'écran. Libellés anglais lus dans l'aide d'OpenAI."
+    },
+    {
+      "id": "memoire",
+      "lien": "https://chatgpt.com/settings/personalization",
+      "etapes": {
+        "fr": [
+          "Ouvrez « Personnalisation ».",
+          "Sur la ligne « Mémoire de ChatGPT », cliquez sur « Gérer ».",
+          "Supprimez les souvenirs un par un, ou tous à la fois."
+        ],
+        "en": [
+          "Open \"Personalization\".",
+          "Next to the ChatGPT memory line, click \"Manage\".",
+          "Delete memories one by one, or all at once."
+        ]
+      },
+      "definitif": true,
+      "delaiEditeurJours": 30,
+      "source": "https://help.openai.com/en/articles/8590148-memory-faq",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "ecran",
+      "note": "Page et bouton « Gérer » lus à l'écran. Le libellé du bouton de suppression reste à relever dans les deux langues."
+    }
+  ]
+}

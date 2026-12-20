@@ -20,14 +20,25 @@ Le code, le registre des services et les textes sont publiés sous la licence pu
 
 ## État du projet
 
-Le projet en est à la conception. Aucun code n'existe encore.
+Le projet en est à la conception. Le dépôt contient la structure, les règles du registre et leurs tests ; le site lui-même n'existe pas encore.
 
 | Étape | État |
 |---|---|
 | Conception | Rédigée, à valider : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
-| Registre des services | Trois assistants IA relevés dans la conception, fichiers à écrire |
+| Registre des services | Format, règles de validation et 13 tests en place. Trois assistants IA décrits : ChatGPT, Claude, Mistral |
 | Site | À faire |
 | Mise en ligne | Prévue sur `isit-europe.org`, adresse exacte à décider |
+
+## Organisation du dépôt
+
+| Chemin | Contenu |
+|---|---|
+| `site/registre/services/` | Un fichier JSON par service : gestes de nettoyage, étapes en français et en anglais, source, date de vérification |
+| `site/src/registre.js` | Les règles du registre : validation d'une fiche, liste des gestes à revérifier |
+| `tests/` | Les tests, lancés par `npm test` (Node.js 20 ou plus, aucune dépendance) |
+| `outils/fraicheur.js` | `npm run fraicheur` liste les gestes que personne n'a vérifiés depuis six mois |
+| `docs/conception/` | La conception |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Ajouter un service ou corriger une marche à suivre |
 
 ## Ce que l'outil fera
 
@@ -49,7 +60,7 @@ Le nom dit l'objectif, pas le résultat. Trois limites figurent dans l'outil lui
 
 ## Principes repris de Boîte Nette
 
-- Site statique en HTML, CSS et JavaScript natifs, sans dépendance ni étape de construction.
+- Site statique en HTML, CSS et JavaScript natifs, sans dépendance ni étape de construction. Le registre est en JSON.
 - Aucune donnée personnelle ne quitte le navigateur.
 - Charte graphique du Digital Cleanup Day.
 - Accessibilité RGAA, lisible à 320 px.

@@ -1,6 +1,6 @@
 # Zéro Trace : conception
 
-Date : 20 décembre 2026. Statut : proposition, à valider avant tout code.
+Date : 20 décembre 2026. Statut : proposition, à valider. La structure du dépôt et le registre sont en place ; le site attend la validation.
 
 ## Intention
 
@@ -80,26 +80,35 @@ Préconisation : un site, trois parcours, livrés l'un après l'autre. Ordre pro
 
 ## Le registre des services
 
-Un fichier par service, sur le modèle du registre de Libroubli. Chaque geste porte son lien, ses étapes, sa source et sa date de vérification.
+Un fichier JSON par service dans `site/registre/services/`, sur le modèle du registre de Libroubli. Chaque geste porte son lien, ses étapes dans chaque langue, sa source et sa date de vérification.
 
-```yaml
-id: chatgpt
-nom: ChatGPT
-famille: assistant-ia
-gestes:
-  - id: conversations
-    lien: https://chatgpt.com/settings/data-controls
-    etapes:
-      - Ouvrez « Gestion des données ».
-      - Cliquez sur « Tout supprimer », puis confirmez.
-    definitif: true
-    delai_editeur_jours: 30
-    source_url: https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt
-    verifie_le: '2026-12-20'
-    verifie_sur: compte réel
+```json
+{
+  "id": "chatgpt",
+  "nom": "ChatGPT",
+  "editeur": "OpenAI",
+  "famille": "assistant-ia",
+  "gestes": [
+    {
+      "id": "conversations",
+      "lien": "https://chatgpt.com/settings/data-controls",
+      "etapes": {
+        "fr": ["Ouvrez « Gestion des données ».", "Cliquez sur « Tout supprimer », puis confirmez."],
+        "en": ["Open \"Data controls\".", "Click \"Delete all\", then confirm."]
+      },
+      "definitif": true,
+      "delaiEditeurJours": 30,
+      "source": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "ecran"
+    }
+  ]
+}
 ```
 
-Des tests refusent un geste sans source, sans date ou vérifié depuis plus de six mois : les interfaces de ces services changent souvent.
+Le JSON remplace le YAML envisagé d'abord : le navigateur et Node.js le lisent sans dépendance ni étape de construction.
+
+Les tests refusent un geste sans source, sans date, sans l'une des deux langues ou avec un lien hors `https`. `npm run fraicheur` liste les gestes vérifiés depuis plus de six mois : les interfaces de ces services changent souvent. Ce contrôle reste hors des tests, pour qu'une date qui vieillit ne casse pas l'intégration continue.
 
 ## Le bilan
 
@@ -121,8 +130,6 @@ Décision du 20 décembre 2026 : l'outil vise un public international et paraît
 ## Technique
 
 Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et JavaScript natifs, sans dépendance, tests avec `node --test`, Nginx sur le serveur Rise de l'INR, politique de sécurité de contenu stricte, mesure d'audience par les journaux du serveur importés dans Matomo.
-
-Le registre s'écrit en YAML pour la relecture, puis un script le convertit en JSON avant la mise en ligne. C'est la seule étape de construction.
 
 ## Points à décider
 

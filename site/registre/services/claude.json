@@ -1,0 +1,54 @@
+{
+  "id": "claude",
+  "nom": "Claude",
+  "editeur": "Anthropic",
+  "famille": "assistant-ia",
+  "gestes": [
+    {
+      "id": "conversations",
+      "lien": "https://claude.ai/recents",
+      "etapes": {
+        "fr": [
+          "Affichez l'onglet des conversations (« Chats »).",
+          "Survolez une conversation, ouvrez son menu et choisissez « Select ».",
+          "Cliquez sur « Select all » en haut de la liste.",
+          "Cliquez sur « Delete », puis confirmez."
+        ],
+        "en": [
+          "Show the \"Chats\" tab.",
+          "Hover over a conversation, open its menu and choose \"Select\".",
+          "Click \"Select all\" at the top of the list.",
+          "Click \"Delete\", then confirm."
+        ]
+      },
+      "definitif": true,
+      "delaiEditeurJours": 30,
+      "source": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "documentation",
+      "note": "Libellés anglais lus dans l'aide d'Anthropic. Libellés français à relever à l'écran."
+    },
+    {
+      "id": "memoire",
+      "lien": "https://claude.ai/settings/personalization",
+      "etapes": {
+        "fr": [
+          "Repérez le réglage « Generate memory from chats ».",
+          "Cliquez sur son interrupteur, puis choisissez « Reset memory ».",
+          "Confirmez : tous les souvenirs sont supprimés, ceux des projets compris."
+        ],
+        "en": [
+          "Find the \"Generate memory from chats\" setting.",
+          "Click its toggle, then choose \"Reset memory\".",
+          "Confirm: this deletes all memories, including project memories."
+        ]
+      },
+      "definitif": true,
+      "delaiEditeurJours": 30,
+      "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "documentation",
+      "note": "Supprimer une conversation ne retire pas les souvenirs qui en viennent. Libellés français à relever à l'écran."
+    }
+  ]
+}

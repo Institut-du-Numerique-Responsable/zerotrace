@@ -20,14 +20,25 @@ The code, the service registry and the texts are published under the European Un
 
 ## Project status
 
-The project is at the design stage. No code exists yet.
+The project is at the design stage. The repository holds the structure, the registry rules and their tests; the website itself does not exist yet.
 
 | Step | Status |
 |---|---|
 | Design | Written in French, awaiting approval: [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
-| Service registry | Three AI assistants surveyed in the design document, files still to write |
+| Service registry | Format, validation rules and 13 tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
 | Website | To do |
 | Release | Planned on `isit-europe.org`, exact address to decide |
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `site/registre/services/` | One JSON file per service: cleanup actions, steps in French and English, source, date checked |
+| `site/src/registre.js` | Registry rules: validation of a service file, list of stale actions |
+| `tests/` | Tests, run with `npm test` (Node.js 20 or later, no dependency) |
+| `outils/fraicheur.js` | `npm run fraicheur` lists the actions nobody has checked for six months |
+| `docs/conception/` | Design document, in French |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a service or fix a procedure |
 
 ## What the tool will do
 
@@ -49,7 +60,7 @@ The name states the goal, and the result depends on each service. The tool itsel
 
 ## Principles taken from Boîte Nette
 
-- Static site in plain HTML, CSS and JavaScript, with no dependency and no build step.
+- Static site in plain HTML, CSS and JavaScript, with no dependency and no build step. The registry is plain JSON.
 - No personal data leaves your browser.
 - Digital Cleanup Day visual identity.
 - Accessible (French RGAA standard), readable at 320 px.

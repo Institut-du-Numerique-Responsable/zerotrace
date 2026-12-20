@@ -1,0 +1,50 @@
+{
+  "id": "mistral",
+  "nom": "Mistral (Vibe, ex-Le Chat)",
+  "editeur": "Mistral AI",
+  "famille": "assistant-ia",
+  "gestes": [
+    {
+      "id": "conversations",
+      "lien": "https://chat.mistral.ai/work",
+      "etapes": {
+        "fr": [
+          "Dans la liste des conversations, cliquez sur « Plus d'options » à côté d'un titre.",
+          "Choisissez la suppression, puis confirmez.",
+          "Répétez pour chaque conversation : aucune suppression groupée n'a été trouvée."
+        ],
+        "en": [
+          "In the conversation list, click the three-dot menu next to a title.",
+          "Choose to delete, then confirm.",
+          "Repeat for each conversation: no bulk deletion was found."
+        ]
+      },
+      "definitif": true,
+      "source": "https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "documentation",
+      "note": "Bouton « Plus d'options » lu à l'écran, menu non ouvert. Mistral ne publie pas de délai d'effacement de ses serveurs."
+    },
+    {
+      "id": "memoire",
+      "lien": "https://chat.mistral.ai/knowledge",
+      "etapes": {
+        "fr": [
+          "Ouvrez la page « Apprentissages ».",
+          "Ouvrez le menu à trois points et choisissez de tout supprimer.",
+          "Confirmez. Désactiver les apprentissages ne supprime pas ceux déjà enregistrés."
+        ],
+        "en": [
+          "Open the \"Knowledge\" page.",
+          "Open the three-dot menu and choose \"Delete all knowledge\".",
+          "Confirm. Turning Knowledge off does not delete what is already stored."
+        ]
+      },
+      "definitif": true,
+      "source": "https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-knowledge-feature",
+      "verifieLe": "2026-12-20",
+      "verifieSur": "documentation",
+      "note": "Page « Apprentissages » lue à l'écran. Libellé français du bouton de suppression à relever."
+    }
+  ]
+}

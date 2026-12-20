@@ -1,0 +1,35 @@
+# Contributing · Contribuer
+
+**English** below · **Français** plus bas
+
+## English
+
+Zero Trace relies on a registry: one JSON file per service in `site/registre/services/`. Each file lists the cleanup actions the service offers, with the steps in French and English.
+
+To add a service or fix a procedure:
+
+1. Copy an existing file, for example `site/registre/services/chatgpt.json`, and name it after the service `id`.
+2. Fill in each action: the settings link, the steps in both languages, whether the deletion is permanent, the publisher's help page (`source`) and the date you checked (`verifieLe`).
+3. Set `verifieSur` to `ecran` if you read the labels on a real account, or `documentation` if you read them in the publisher's help pages.
+4. Run `npm test`. The tests reject an action with no source, no date or a missing language.
+5. Open a pull request.
+
+Quote button labels exactly as the service displays them in each language. Never click a delete button to check a label: read it.
+
+`npm run fraicheur` lists the actions nobody has checked for six months.
+
+## Français
+
+Zéro Trace repose sur un registre : un fichier JSON par service dans `site/registre/services/`. Chaque fichier liste les gestes de nettoyage du service, avec les étapes en français et en anglais.
+
+Pour ajouter un service ou corriger une marche à suivre :
+
+1. Copiez un fichier existant, par exemple `site/registre/services/chatgpt.json`, et donnez-lui le nom de l'`id` du service.
+2. Renseignez chaque geste : le lien vers les réglages, les étapes dans les deux langues, le caractère définitif de la suppression, la page d'aide de l'éditeur (`source`) et la date de votre vérification (`verifieLe`).
+3. Donnez à `verifieSur` la valeur `ecran` si vous avez lu les libellés sur un compte réel, `documentation` si vous les avez lus dans l'aide de l'éditeur.
+4. Lancez `npm test`. Les tests refusent un geste sans source, sans date ou sans l'une des deux langues.
+5. Ouvrez une demande de fusion.
+
+Citez les libellés des boutons tels que le service les affiche dans chaque langue. Ne cliquez jamais sur un bouton de suppression pour vérifier un libellé : lisez-le.
+
+`npm run fraicheur` liste les gestes que personne n'a vérifiés depuis six mois.
