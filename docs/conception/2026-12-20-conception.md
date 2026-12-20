@@ -1,0 +1,127 @@
+# Zéro Trace : conception
+
+Date : 20 décembre 2026. Statut : proposition, à valider avant tout code.
+
+## Intention
+
+Le Digital Cleanup Day invite chacun à nettoyer ses données. Boîte Nette couvre la messagerie. Trois autres dépôts de données personnelles restent sans outil : les assistants IA, les réseaux sociaux et les courtiers en données. Zéro Trace les réunit sous un seul nom, avec une adresse et une communication à lui.
+
+## Public
+
+Le grand public, sans compétence technique, sur ordinateur ou téléphone, pendant un atelier du Digital Cleanup Day ou seul chez soi.
+
+## Objectifs
+
+- La personne sait quoi supprimer et où cliquer, service par service.
+- Elle supprime elle-même. L'outil ne détient aucun accès.
+- Elle repart avec un bilan : ce qu'elle a nettoyé, ce qui reste à faire.
+
+## Ce que le projet écarte
+
+- Se connecter aux comptes de la personne. Aucun de ces services n'ouvre l'historique grand public à un outil tiers, et un outil connecté passerait par une vérification longue.
+- Promettre un effacement total ou chiffrer un gain en CO₂.
+- Scripts à coller dans la console du navigateur ou extensions qui cliquent à la place de la personne : fragiles, contraires aux conditions de plusieurs services, dangereux à faire copier au grand public.
+
+## Les trois parcours
+
+### 1. Assistants IA
+
+Première version : ChatGPT, Claude et Mistral. Gemini et Copilot ensuite.
+
+Pour chaque assistant, trois gestes : supprimer les conversations, vider la mémoire, retirer les fichiers envoyés. La suppression des conversations ne vide pas la mémoire ; les deux gestes restent distincts.
+
+Relevé du 20 décembre 2026 :
+
+| Assistant | Conversations | Mémoire | Vérification |
+|---|---|---|---|
+| ChatGPT | `https://chatgpt.com/settings/data-controls`, bouton « Tout supprimer » | `https://chatgpt.com/settings/personalization`, « Mémoire de ChatGPT », « Gérer » | Pages ouvertes sur un compte réel, libellés lus à l'écran. Aucun bouton cliqué |
+| Claude | `https://claude.ai/recents`, « Select », « Select all », « Delete » | `https://claude.ai/settings/personalization`, « Reset memory » | Lu dans l'aide d'Anthropic, pas à l'écran. Libellés français à relever |
+| Mistral | Une conversation à la fois, menu « Plus d'options » de chaque conversation. Aucune suppression groupée trouvée | `https://chat.mistral.ai/knowledge` (« Apprentissages »), « Delete all knowledge » | Page « Apprentissages » ouverte sur un compte réel. Le reste vient de l'aide de Mistral |
+
+Délais annoncés par les éditeurs : OpenAI et Anthropic effacent de leurs serveurs sous 30 jours, sauf obligation légale ou contenu signalé. Mistral conserve une conversation jusqu'à sa suppression ou celle du compte.
+
+Mistral a renommé son assistant « Vibe » ; l'adresse `chat.mistral.ai` reste en service.
+
+### 2. Réseaux sociaux
+
+Première version : Facebook, Instagram, X, LinkedIn, TikTok, Snapchat.
+
+Pour chaque réseau, quatre gestes, du plus léger au plus radical : télécharger son archive, supprimer les anciennes publications, effacer l'historique d'activité et de recherche, fermer un compte abandonné.
+
+Aucun lien n'est encore relevé. Plusieurs réseaux n'offrent pas de suppression groupée ; le parcours le dira et proposera alors la fermeture du compte ou un tri par ancienneté.
+
+### 3. Courtiers en données, avec Libroubli
+
+[Libroubli](https://github.com/gridboy/libroubli) rédige les demandes d'effacement (article 17 du RGPD, CCPA) pour 514 courtiers et les ouvre en brouillon dans la messagerie de la personne. Il fonctionne en ligne de commande, en Python, sous licence EUPL.
+
+La ligne de commande écarte le grand public. Trois voies d'intégration :
+
+| Voie | Ce qu'elle apporte | Ce qu'elle coûte |
+|---|---|---|
+| A. Zéro Trace présente Libroubli et renvoie vers son guide | Rien à développer | Le grand public reste devant un terminal |
+| B. Zéro Trace porte dans le navigateur la rédaction des lettres : la personne saisit son nom et son adresse de contact, la page lit le registre et ouvre chaque lettre par un lien `mailto:` | Aucune installation, aucune donnée envoyée à un serveur, même registre que Libroubli | Réécrire en JavaScript le choix de la loi et les modèles de lettres. Le suivi des délais et des relances reste dans Libroubli, ou demande un stockage local dans le navigateur |
+| C. Libroubli devient un service en ligne | Suivi complet | Un serveur qui détient des données personnelles : contraire au principe du projet |
+
+Préconisation : la voie B, avec le registre de Libroubli pour seule source. Le dépôt Libroubli reste la référence pour le registre, les modèles et la ligne de commande ; Zéro Trace en importe une copie datée à chaque livraison.
+
+Les courtiers joignables par formulaire seulement ne reçoivent pas de lettre : la page donne le lien du formulaire.
+
+## Approches pour l'ensemble
+
+| Approche | Pour | Contre |
+|---|---|---|
+| Un site, trois parcours, un registre commun | Une adresse à communiquer, une charte, un bilan d'ensemble | Un périmètre large dès le départ |
+| Trois sites séparés | Chaque sujet a sa communication | Trois mises en ligne, trois maintenances, public dispersé |
+| Tout ajouter à Boîte Nette | Aucun nouveau site | Le nom ne couvre plus le contenu |
+
+Préconisation : un site, trois parcours, livrés l'un après l'autre. Ordre proposé : assistants IA, courtiers en données, réseaux sociaux.
+
+## Le registre des services
+
+Un fichier par service, sur le modèle du registre de Libroubli. Chaque geste porte son lien, ses étapes, sa source et sa date de vérification.
+
+```yaml
+id: chatgpt
+nom: ChatGPT
+famille: assistant-ia
+gestes:
+  - id: conversations
+    lien: https://chatgpt.com/settings/data-controls
+    etapes:
+      - Ouvrez « Gestion des données ».
+      - Cliquez sur « Tout supprimer », puis confirmez.
+    definitif: true
+    delai_editeur_jours: 30
+    source_url: https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt
+    verifie_le: '2026-12-20'
+    verifie_sur: compte réel
+```
+
+Des tests refusent un geste sans source, sans date ou vérifié depuis plus de six mois : les interfaces de ces services changent souvent.
+
+## Le bilan
+
+La personne coche les gestes accomplis et note, si elle le souhaite, un nombre de conversations ou de publications supprimées. Le bilan liste les gestes faits et ceux qui restent. Il ne donne ni poids ni CO₂ : ces services n'affichent pas la taille de l'historique.
+
+## Technique
+
+Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et JavaScript natifs, sans dépendance, tests avec `node --test`, Nginx sur le serveur Rise de l'INR, politique de sécurité de contenu stricte, mesure d'audience par les journaux du serveur importés dans Matomo.
+
+Le registre s'écrit en YAML pour la relecture, puis un script le convertit en JSON avant la mise en ligne. C'est la seule étape de construction.
+
+## Points à décider
+
+1. Le nom « Zéro Trace » promet plus que l'outil ne peut tenir. Sous-titre proposé : « Réduisez vos traces en ligne ».
+2. Libroubli vit sous le compte personnel `gridboy`. Le laisser là, ou le transférer à l'organisation GitHub de l'INR ?
+3. Adresse du site : `zerotrace.institutnr.org` ?
+4. Voie d'intégration de Libroubli : B, comme préconisé ?
+5. Ordre des parcours.
+6. Disponibilité du nom « Zéro Trace » : aucune recherche de marque n'a été faite.
+
+## Ce qui reste à vérifier
+
+- Les libellés français de Claude, à l'écran.
+- Chez Mistral : l'existence d'une suppression groupée des conversations, et l'emplacement des réglages de confidentialité.
+- Tous les liens des réseaux sociaux.
+- Sur téléphone : les applications n'ont pas les mêmes menus que le web.
+- La longueur maximale d'un lien `mailto:` selon les messageries, pour la voie B.
