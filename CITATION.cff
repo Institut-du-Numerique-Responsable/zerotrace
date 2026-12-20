@@ -7,6 +7,7 @@ authors:
   - family-names: "Gallon"
     given-names: "Guillaume"
   - name: "Institut du Numérique Responsable"
+  - name: "ISIT Europe"
 license: EUPL-1.2
 keywords:
   - "Digital Cleanup Day"

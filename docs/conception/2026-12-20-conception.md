@@ -114,6 +114,7 @@ Décision du 20 décembre 2026 : l'outil vise un public international et paraît
 - **Services par région.** Le registre note les pays où un service compte. Une personne voit d'abord les services de sa région.
 - **Droit applicable.** Le parcours des courtiers en données reprend le choix de la loi de Libroubli : RGPD en Europe, CCPA en Californie. D'autres lois s'ajouteront par fichier.
 - **Adresses.** Une adresse par langue (`/fr/`, `/en/`), pour le référencement et le partage. La page d'entrée choisit selon la langue du navigateur et laisse changer.
+- **Porteurs.** Décision du 20 décembre 2026 : l'INR et ISIT Europe portent le projet ensemble, et l'outil sera en ligne sur `isit-europe.org`.
 - **Nom.** « Zéro Trace » en français, « Zero Trace » en anglais.
 - **Documentation du dépôt.** `README.md` en anglais, `README.fr.md` en français. La conception reste en français pour l'instant.
 
@@ -125,11 +126,11 @@ Le registre s'écrit en YAML pour la relecture, puis un script le convertit en J
 
 ## Points à décider
 
-0. Qui porte le projet hors de France : l'INR seul, ou avec son réseau international ?
+0. L'adresse exacte sur `isit-europe.org` : `zerotrace.isit-europe.org` ?
 
 1. Le nom « Zéro Trace » promet plus que l'outil ne peut tenir. Sous-titre proposé : « Réduisez vos traces en ligne ».
 2. Où placer la bifurcation de Libroubli : un dépôt à part dans l'organisation de l'INR, ou un dossier de Zéro Trace ?
-3. Adresse du site : `zerotrace.institutnr.org` ?
+3. Le serveur : le Rise de l'INR, ou l'hébergement actuel d'`isit-europe.org` ?
 4. Voie d'intégration de Libroubli : B, comme préconisé ?
 5. Ordre des parcours.
 6. Disponibilité du nom « Zéro Trace » : aucune recherche de marque n'a été faite.

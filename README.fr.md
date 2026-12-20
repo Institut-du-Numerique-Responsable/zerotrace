@@ -1,6 +1,8 @@
 <p align="center">
   <a href="https://institutnr.org"><img src="docs/images/logo-inr.webp" alt="Institut du Numérique Responsable" height="72"></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://isit-europe.org"><img src="docs/images/logo-isit.png" alt="ISIT Europe" height="72"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://digital-cleanup-day.fr"><img src="docs/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="72"></a>
 </p>
 
@@ -12,7 +14,7 @@
 
 [![Licence EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 
-Zéro Trace est un outil libre, gratuit et open source du [Digital Cleanup Day](https://digital-cleanup-day.fr). Guillaume Gallon a lancé cette initiative ; l'[Institut du Numérique Responsable](https://institutnr.org) la porte. L'outil complète [Boîte Nette](https://boitenette.institutnr.org/), qui allège la messagerie.
+Zéro Trace est un outil libre, gratuit et open source du [Digital Cleanup Day](https://digital-cleanup-day.fr). Guillaume Gallon a lancé cette initiative ; l'[Institut du Numérique Responsable](https://institutnr.org) (INR) et [ISIT Europe](https://isit-europe.org), le réseau européen des instituts du numérique responsable, la portent ensemble. L'outil complète [Boîte Nette](https://boitenette.institutnr.org/), qui allège la messagerie.
 
 Le code, le registre des services et les textes sont publiés sous la licence publique de l'Union européenne (EUPL 1.2).
 
@@ -25,7 +27,7 @@ Le projet en est à la conception. Aucun code n'existe encore.
 | Conception | Rédigée, à valider : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
 | Registre des services | Trois assistants IA relevés dans la conception, fichiers à écrire |
 | Site | À faire |
-| Nom de domaine et mise en ligne | À décider |
+| Mise en ligne | Prévue sur `isit-europe.org`, adresse exacte à décider |
 
 ## Ce que l'outil fera
 
@@ -63,10 +65,10 @@ Zéro Trace vise un public international. L'outil et sa documentation paraissent
 - **Gratuit.** L'outil ne demande ni compte ni paiement, et n'affiche aucune publicité.
 - **Licence européenne.** L'[EUPL 1.2](LICENSE) est la licence libre de la Commission européenne, valable en droit dans les 23 langues officielles de l'Union. Une version modifiée que vous diffusez reste sous cette licence ou sous une licence compatible.
 - **Citation.** Si vous réutilisez Zéro Trace, citez le projet : le fichier [CITATION.cff](CITATION.cff) donne la référence.
-- **Logos.** Les logos de l'Institut du Numérique Responsable et du Digital Cleanup Day (`docs/images/`) sont des marques. Pour un autre événement, remplacez-les par les vôtres.
+- **Logos.** Les logos de l'Institut du Numérique Responsable, d'ISIT Europe et du Digital Cleanup Day (`docs/images/`) sont des marques. Pour un autre événement, remplacez-les par les vôtres.
 
 ## Qui porte le projet
 
-Guillaume Gallon a lancé Zéro Trace en décembre 2026, dans la continuité de Boîte Nette et de [Libroubli](https://github.com/gridboy/libroubli). L'Institut du Numérique Responsable porte le projet pour le Digital Cleanup Day.
+Guillaume Gallon a lancé Zéro Trace en décembre 2026, dans la continuité de Boîte Nette et de [Libroubli](https://github.com/gridboy/libroubli). L'Institut du Numérique Responsable et ISIT Europe portent le projet pour le Digital Cleanup Day. L'outil sera hébergé sur `isit-europe.org`.
 
 Les contributions sont bienvenues : un service à ajouter, une marche à suivre qui a changé, une traduction.
