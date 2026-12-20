@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si vous réutilisez Zéro Trace, citez le projet avec les informations ci-dessous."
+type: software
+title: "Zéro Trace"
+abstract: "Outil du Digital Cleanup Day pour réduire ses traces en ligne : historique des assistants IA, réseaux sociaux et courtiers en données."
+authors:
+  - family-names: "Gallon"
+    given-names: "Guillaume"
+  - name: "Institut du Numérique Responsable"
+license: EUPL-1.2
+keywords:
+  - "Digital Cleanup Day"
+  - "numérique responsable"
+  - "vie privée"
+  - "assistant IA"
+  - "réseaux sociaux"
+  - "droit à l'effacement"
