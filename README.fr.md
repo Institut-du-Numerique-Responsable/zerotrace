@@ -4,6 +4,8 @@
   <a href="https://isit-europe.org"><img src="docs/images/logo-isit.png" alt="ISIT Europe" height="72"></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://digital-cleanup-day.fr"><img src="docs/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="72"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://les-enovateurs.com"><img src="docs/images/logo-enovateurs.svg" alt="Les e-novateurs" height="72"></a>
 </p>
 
 # Zéro Trace
@@ -73,7 +75,7 @@ L'anglais et le français viennent d'abord. Les textes, les marches à suivre et
 - Code, registre et textes : [EUPL 1.2](LICENSE). Si vous diffusez une version modifiée, gardez-la sous EUPL 1.2 ou sous une licence compatible.
 - Ni compte, ni paiement, ni publicité.
 - Pour citer le projet, utilisez [CITATION.cff](CITATION.cff).
-- Les logos de l'INR, d'ISIT Europe et du Digital Cleanup Day (`docs/images/`) sont des marques. Remplacez-les si vous réutilisez l'outil pour un autre événement.
+- Les logos de l'INR, d'ISIT Europe, du Digital Cleanup Day et des e-novateurs (`docs/images/`) sont des marques. Remplacez-les si vous réutilisez l'outil pour un autre événement.
 
 ## Contribuer
 
