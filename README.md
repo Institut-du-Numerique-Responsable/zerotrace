@@ -14,9 +14,7 @@
 
 [![EUPL 1.2 licence](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 
-Zero Trace is a free and open source tool for the [Digital Cleanup Day](https://digital-cleanup-day.fr). Guillaume Gallon started this initiative; the [Institut du Numérique Responsable](https://institutnr.org) (INR, the French institute for sustainable IT) and [ISIT Europe](https://isit-europe.org), the European network of sustainable IT institutes, run it together. The tool complements [Boîte Nette](https://boitenette.institutnr.org/), which cleans up mailboxes.
-
-The code, the service registry and the texts are published under the European Union Public Licence (EUPL 1.2).
+Zero Trace is a free, open source tool for the [Digital Cleanup Day](https://digital-cleanup-day.fr), maintained by the [Institut du Numérique Responsable](https://institutnr.org) (INR) and [ISIT Europe](https://isit-europe.org). It complements [Boîte Nette](https://boitenette.institutnr.org/), which cleans up mailboxes.
 
 ## Project status
 
@@ -42,7 +40,7 @@ The project is at the design stage. The repository holds the structure, the regi
 
 ## What the tool will do
 
-Zero Trace guides you through one service at a time. It connects to none of your accounts: it opens the right settings page and tells you what to do there. You delete things yourself, in front of your own eyes.
+Zero Trace guides you through one service at a time. It connects to none of your accounts: it opens the right settings page and tells you what to do there. You do the deletion yourself.
 
 | Path | What you clean up |
 |---|---|
@@ -50,9 +48,9 @@ Zero Trace guides you through one service at a time. It connects to none of your
 | Social networks | Old posts, activity history and abandoned accounts |
 | Data brokers | The records that resale sites hold about you, through a fork of [Libroubli](https://github.com/gridboy/libroubli) with a user interface |
 
-## What the tool does not promise
+## Limits
 
-The name states the goal, and the result depends on each service. The tool itself displays three limits.
+The tool shows you these limits:
 
 - **Erasure takes time.** OpenAI and Anthropic state that they remove deleted conversations from their servers within 30 days, with legal exceptions.
 - **Deletion is permanent.** These services have no recycle bin. The tool says so before each step.
@@ -66,20 +64,17 @@ The name states the goal, and the result depends on each service. The tool itsel
 - Accessible (French RGAA standard), readable at 320 px.
 - Every procedure carries its source and the date someone last checked it.
 
-## Languages and international reach
+## Languages
 
-Zero Trace aims at an international audience. The tool and its documentation are published in English and French first. The texts, the procedures and the legal references live in separate files per language and per country, so that a new translation needs no change to the code.
+English and French come first. Texts, procedures and legal references sit in separate files per language and per country, so a new translation needs no code change.
 
-## Free and open source
+## Licence and reuse
 
-- **Open source.** Anyone can read the code, use it, change it and share it.
-- **Free of charge.** The tool asks for no account and no payment, and shows no advertising.
-- **European licence.** The [EUPL 1.2](LICENSE) is the European Commission's open source licence, legally valid in the 23 official languages of the Union. A modified version that you distribute stays under this licence or a compatible one.
-- **Citation.** If you reuse Zero Trace, cite the project: [CITATION.cff](CITATION.cff) gives the reference.
-- **Logos.** The logos of the Institut du Numérique Responsable, of ISIT Europe and of the Digital Cleanup Day (`docs/images/`) are trademarks. For another event, replace them with your own.
+- Code, registry and texts: [EUPL 1.2](LICENSE). If you distribute a modified version, keep it under the EUPL 1.2 or a compatible licence.
+- No account, no payment, no advertising.
+- To cite the project, use [CITATION.cff](CITATION.cff).
+- The INR, ISIT Europe and Digital Cleanup Day logos in `docs/images/` are trademarks. Replace them if you reuse the tool for another event.
 
-## Who runs the project
+## Contributing
 
-Guillaume Gallon started Zero Trace in December 2026, following Boîte Nette and [Libroubli](https://github.com/gridboy/libroubli). The Institut du Numérique Responsable and ISIT Europe run the project for the Digital Cleanup Day. The tool will be hosted on `isit-europe.org`.
-
-Contributions are welcome: a service to add, a procedure that changed, a translation.
+To add a service, update a procedure or add a translation, see [CONTRIBUTING.md](CONTRIBUTING.md).
