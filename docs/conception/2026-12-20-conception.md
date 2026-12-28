@@ -1,10 +1,10 @@
 # Zéro Trace : conception
 
-Date : 20 décembre 2026. Statut : proposition, à valider. La structure du dépôt et le registre sont en place ; le site attend la validation.
+Date : 20 décembre 2026, complétée le 28 décembre 2026 (parcours « Comptes oubliés »). Statut : proposition, à valider. La structure du dépôt et le registre sont en place ; le site attend la validation.
 
 ## Intention
 
-Le Digital Cleanup Day invite chacun à nettoyer ses données. Boîte Nette couvre la messagerie. Trois autres dépôts de données personnelles restent sans outil : les assistants IA, les réseaux sociaux et les courtiers en données. Zéro Trace les réunit sous un seul nom, avec une adresse et une communication à lui.
+Le Digital Cleanup Day invite chacun à nettoyer ses données. Boîte Nette couvre la messagerie. Quatre autres dépôts de données personnelles restent sans outil : les assistants IA, les réseaux sociaux, les courtiers en données et les comptes oubliés. Zéro Trace les réunit sous un seul nom, avec une adresse et une communication à lui.
 
 ## Public
 
@@ -13,7 +13,7 @@ Le grand public, sans compétence technique, sur ordinateur ou téléphone, pend
 ## Objectifs
 
 - La personne sait quoi supprimer et où cliquer, service par service.
-- Elle supprime elle-même. L'outil ne détient aucun accès.
+- Elle supprime elle-même, ou demande l'effacement au service. L'outil ne détient aucun accès à ses comptes.
 - Elle repart avec un bilan : ce qu'elle a nettoyé, ce qui reste à faire.
 
 ## Ce que le projet écarte
@@ -22,7 +22,7 @@ Le grand public, sans compétence technique, sur ordinateur ou téléphone, pend
 - Promettre un effacement total ou chiffrer un gain en CO₂.
 - Scripts à coller dans la console du navigateur ou extensions qui cliquent à la place de la personne : fragiles, contraires aux conditions de plusieurs services, dangereux à faire copier au grand public.
 
-## Les trois parcours
+## Les quatre parcours
 
 ### 1. Assistants IA
 
@@ -60,23 +60,60 @@ La ligne de commande écarte le grand public. Trois voies d'intégration :
 |---|---|---|
 | A. Zéro Trace présente Libroubli et renvoie vers son guide | Rien à développer | Le grand public reste devant un terminal |
 | B. Zéro Trace porte dans le navigateur la rédaction des lettres : la personne saisit son nom et son adresse de contact, la page lit le registre et ouvre chaque lettre par un lien `mailto:` | Aucune installation, aucune donnée envoyée à un serveur, même registre que Libroubli | Réécrire en JavaScript le choix de la loi et les modèles de lettres. Le suivi des délais et des relances reste dans Libroubli, ou demande un stockage local dans le navigateur |
-| C. Libroubli devient un service en ligne | Suivi complet | Un serveur qui détient des données personnelles : contraire au principe du projet |
+| C. Libroubli devient un service en ligne | Suivi complet | Un serveur qui détient des données personnelles |
 
-Préconisation : la voie B, avec le registre de Libroubli pour seule source.
+Préconisation : la voie B, avec le registre de Libroubli pour seule source. L'envoi depuis un serveur est retenu pour les comptes oubliés (parcours 4) ; son extension aux courtiers reste à décider.
 
 Décision du 20 décembre 2026 : Libroubli reste tel quel sous `gridboy/libroubli`. Zéro Trace en fera une bifurcation (fork), l'améliorera et lui donnera des interfaces. Le dépôt d'origine garde le registre, les modèles et la ligne de commande ; les améliorations utiles aux deux lui reviennent par demande de fusion.
 
 Les courtiers joignables par formulaire seulement ne reçoivent pas de lettre : la page donne le lien du formulaire.
 
+### 4. Comptes oubliés, avec Unlock My Data
+
+Décision du 27 décembre 2026 ([issue nº 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3)) : ce parcours s'ajoute aux trois premiers et envoie les demandes d'effacement depuis un serveur.
+
+La personne a ouvert des comptes au fil des ans et ne s'en sert plus. Elle demande leur effacement à plusieurs services à la fois :
+
+1. Elle choisit une formule. **L'essentiel** réunit les services qui détiennent le plus de données. **Par groupe** (achats, voyage, jeux…) propose le plus de services possible.
+2. Les services sont cochés d'avance, sauf dans les groupes sensibles (voir ci-dessous). Elle décoche ceux qu'elle n'a jamais utilisés, ou dont elle ne veut pas supprimer les données.
+3. Elle saisit son adresse e-mail et la confirme avec un code reçu par e-mail.
+4. Le serveur envoie les demandes par vagues, avec un plafond par destinataire. Quand aucune adresse e-mail n'est connue pour un service, Zéro Trace affiche les étapes à suivre.
+5. Elle retrouve son suivi avec un nouveau code : envoyée le, en attente, réponse reçue, relance à l'échéance.
+
+Les services répondent directement à la personne, qui met à jour son suivi. Zéro Trace ne lit pas les réponses.
+
+**Groupes sensibles**
+
+- **Aide aux victimes** : ces services n'apparaissent pas dans ce parcours. Un effacement pourrait détruire des preuves, et le suivi par e-mail pourrait révéler leur usage à un proche.
+- **Services publics, santé, banque et assurance** : rien n'est coché d'avance. La personne choisit chaque service elle-même.
+
+**Répartition**
+
+- **Unlock My Data** fournit les contacts et un SDK qui garde des signatures de fonctions stables quand ses données changent de forme. La source et la date de vérification de chaque contact seront ajoutées aux fiches.
+- **Zéro Trace** porte l'interface, l'envoi, le suivi et les données personnelles. Il ne recopie pas les contacts : les ajouts, les corrections et les adresses en erreur repartent vers Unlock My Data.
+
+Avec l'accord de la personne, Zéro Trace transmet à Unlock My Data des statistiques agrégées par service (délai médian, taux de réponse), sans donnée personnelle.
+
+**Données personnelles**
+
+- L'INR est le seul responsable du traitement.
+- L'adresse e-mail et le suivi sont gardés six mois après la dernière demande, puis supprimés : trois mois, le délai maximal de réponse d'un service, et trois mois pour une relance. Cette durée peut encore être raccourcie.
+- La personne peut tout effacer quand elle veut.
+- Une adresse non confirmée est supprimée sous 24 heures.
+
+**Envoi**
+
+Les e-mails partent du serveur SMTP de l'INR, sur sa machine Rise, depuis un domaine de l'INR. L'INR configure SPF, DKIM et DMARC.
+
 ## Approches pour l'ensemble
 
 | Approche | Pour | Contre |
 |---|---|---|
-| Un site, trois parcours, un registre commun | Une adresse à communiquer, une charte, un bilan d'ensemble | Un périmètre large dès le départ |
-| Trois sites séparés | Chaque sujet a sa communication | Trois mises en ligne, trois maintenances, public dispersé |
+| Un site, quatre parcours, un registre commun | Une adresse à communiquer, une charte, un bilan d'ensemble | Un périmètre large dès le départ |
+| Quatre sites séparés | Chaque sujet a sa communication | Quatre mises en ligne, quatre maintenances, public dispersé |
 | Tout ajouter à Boîte Nette | Aucun nouveau site | Le nom ne couvre plus le contenu |
 
-Préconisation : un site, trois parcours, livrés l'un après l'autre. Ordre proposé : assistants IA, courtiers en données, réseaux sociaux.
+Préconisation : un site, quatre parcours, livrés l'un après l'autre. Ordre proposé au départ : assistants IA, courtiers en données, réseaux sociaux. La place des comptes oubliés reste à décider, avec le Digital Cleanup Day de mars 2027 pour échéance.
 
 ## Le registre des services
 
@@ -131,6 +168,8 @@ Décision du 20 décembre 2026 : l'outil vise un public international et paraît
 
 Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et JavaScript natifs, sans dépendance, tests avec `node --test`, Nginx sur le serveur Rise de l'INR, politique de sécurité de contenu stricte, mesure d'audience par les journaux du serveur importés dans Matomo.
 
+Le parcours « Comptes oubliés » ajoute un service côté serveur pour les codes, l'envoi et le suivi. Les trois autres parcours restent statiques : aucune donnée personnelle n'y quitte le navigateur.
+
 ## Points à décider
 
 0. L'adresse exacte sur `isit-europe.org` : `zerotrace.isit-europe.org` ?
@@ -138,9 +177,10 @@ Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et Jav
 1. Le nom « Zéro Trace » promet plus que l'outil ne peut tenir. Sous-titre proposé : « Réduisez vos traces en ligne ».
 2. Où placer la bifurcation de Libroubli : un dépôt à part dans l'organisation de l'INR, ou un dossier de Zéro Trace ?
 3. Le serveur : le Rise de l'INR, ou l'hébergement actuel d'`isit-europe.org` ?
-4. Voie d'intégration de Libroubli : B, comme préconisé ?
+4. Voie d'intégration de Libroubli : B, comme préconisé, ou l'envoi depuis le serveur du parcours 4 ?
 5. Ordre des parcours.
 6. Disponibilité du nom « Zéro Trace » : aucune recherche de marque n'a été faite.
+7. Comptes oubliés : le domaine d'envoi, le traitement des adresses en erreur et la date de la relance. Ces points se précisent au fil du développement.
 
 ## Ce qui reste à vérifier
 
@@ -149,3 +189,4 @@ Les choix de Boîte Nette, repris tels quels : site statique en HTML, CSS et Jav
 - Tous les liens des réseaux sociaux.
 - Sur téléphone : les applications n'ont pas les mêmes menus que le web.
 - La longueur maximale d'un lien `mailto:` selon les messageries, pour la voie B.
+- Le nombre d'e-mails que le serveur SMTP de l'INR peut envoyer par heure et par jour.

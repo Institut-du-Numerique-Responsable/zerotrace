@@ -12,7 +12,7 @@
 
 **English** · [Français](README.fr.md)
 
-**Reduce the traces you leave online: with your AI assistants, on your social networks and with data brokers.**
+**Reduce the traces you leave online: with your AI assistants, on your social networks, with data brokers and in forgotten accounts.**
 
 [![EUPL 1.2 licence](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 
@@ -24,7 +24,7 @@ The project is at the design stage. The repository holds the structure, the regi
 
 | Step | Status |
 |---|---|
-| Design | Written in French, awaiting approval: [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
+| Design | Written in French, awaiting approval; direction of the "Forgotten accounts" path agreed in [issue 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3): [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
 | Service registry | Format, validation rules and 13 tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
 | Website | To do |
 | Release | Planned on `isit-europe.org`, exact address to decide |
@@ -44,11 +44,14 @@ The project is at the design stage. The repository holds the structure, the regi
 
 Zero Trace guides you through one service at a time. It connects to none of your accounts: it opens the right settings page and tells you what to do there. You do the deletion yourself.
 
+The "Forgotten accounts" path works differently: you choose the services, confirm your email address, and Zero Trace sends them your erasure requests. Services reply to you directly.
+
 | Path | What you clean up |
 |---|---|
 | AI assistants | Conversation history, memory and files sent to ChatGPT, Claude and Mistral |
 | Social networks | Old posts, activity history and abandoned accounts |
 | Data brokers | The records that resale sites hold about you, through a fork of [Libroubli](https://github.com/gridboy/libroubli) with a user interface |
+| Forgotten accounts | Accounts you no longer use, through erasure requests sent to the contacts listed by [Unlock My Data](https://unlock-my-data.com) |
 
 ## Limits
 
@@ -61,7 +64,7 @@ The tool shows you these limits:
 ## Principles taken from Boîte Nette
 
 - Static site in plain HTML, CSS and JavaScript, with no dependency and no build step. The registry is plain JSON.
-- No personal data leaves your browser.
+- No personal data leaves your browser, except in the "Forgotten accounts" path. That path needs a server, which keeps your email address and request tracking for six months after your last request. You can erase them at any time. The INR is the sole data controller.
 - Digital Cleanup Day visual identity.
 - Accessible (French RGAA standard), readable at 320 px.
 - Every procedure carries its source and the date someone last checked it.
