@@ -6,5 +6,8 @@
   "scripts": {
     "test": "node --test",
     "fraicheur": "node outils/fraicheur.js"
+  },
+  "dependencies": {
+    "@unlock-my-data/sdk": "^0.2.0"
   }
 }
