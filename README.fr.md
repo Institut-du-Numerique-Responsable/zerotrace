@@ -12,7 +12,7 @@
 
 [English](README.md) · **Français**
 
-**Réduisez les traces que vous laissez en ligne : chez vos assistants IA, sur vos réseaux sociaux et chez les courtiers en données.**
+**Réduisez les traces que vous laissez en ligne : chez vos assistants IA, sur vos réseaux sociaux, chez les courtiers en données et dans vos comptes oubliés.**
 
 [![Licence EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 
@@ -24,7 +24,7 @@ Le projet en est à la conception. Le dépôt contient la structure, les règles
 
 | Étape | État |
 |---|---|
-| Conception | Rédigée, à valider : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
+| Conception | Rédigée, à valider ; direction du parcours « Comptes oubliés » acceptée dans l'[issue nº 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
 | Registre des services | Format, règles de validation et 13 tests en place. Trois assistants IA décrits : ChatGPT, Claude, Mistral |
 | Site | À faire |
 | Mise en ligne | Prévue sur `isit-europe.org`, adresse exacte à décider |
@@ -44,11 +44,14 @@ Le projet en est à la conception. Le dépôt contient la structure, les règles
 
 Zéro Trace guide la personne, service par service. Il ne se connecte à aucun compte : il ouvre la bonne page de réglages et dit quoi y faire. La personne supprime elle-même.
 
+Le parcours « Comptes oubliés » fonctionne autrement : la personne choisit les services, confirme son adresse e-mail, et Zéro Trace leur envoie ses demandes d'effacement. Les services lui répondent directement.
+
 | Parcours | Ce que la personne nettoie |
 |---|---|
 | Assistants IA | L'historique des conversations, la mémoire et les fichiers envoyés à ChatGPT, Claude et Mistral |
 | Réseaux sociaux | Les anciennes publications, l'historique d'activité et les comptes abandonnés |
 | Courtiers en données | Les fiches que des sites de revente tiennent sur elle, grâce à une bifurcation de [Libroubli](https://github.com/gridboy/libroubli) dotée d'une interface |
+| Comptes oubliés | Les comptes qu'elle n'utilise plus, par des demandes d'effacement envoyées aux contacts recensés par [Unlock My Data](https://unlock-my-data.com) |
 
 ## Limites
 
@@ -61,7 +64,7 @@ L'outil affiche ces limites :
 ## Principes repris de Boîte Nette
 
 - Site statique en HTML, CSS et JavaScript natifs, sans dépendance ni étape de construction. Le registre est en JSON.
-- Aucune donnée personnelle ne quitte le navigateur.
+- Aucune donnée personnelle ne quitte le navigateur, sauf dans le parcours « Comptes oubliés ». Celui-ci demande un serveur, qui garde l'adresse e-mail et le suivi six mois après la dernière demande. La personne peut les effacer à tout moment. L'INR est le seul responsable du traitement.
 - Charte graphique du Digital Cleanup Day.
 - Accessibilité RGAA, lisible à 320 px.
 - Chaque marche à suivre porte sa source et sa date de vérification.
