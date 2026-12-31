@@ -18,6 +18,16 @@ Quote button labels exactly as the service displays them in each language. Never
 
 `npm run fraicheur` lists the actions nobody has checked for six months.
 
+### Use of AI
+
+Did you use an AI tool to prepare an issue, a pull request or an analysis (audit, report, scan result)? State in the description:
+
+- the tool and the model, with its version, for example "Claude Code, Claude Opus 5.6" or "Ollama, qwen3-coder 30B";
+- its role: research, writing, code, translation or analysis;
+- what you reviewed or tested yourself.
+
+If you used no AI, write "none". You remain responsible for the content you submit. Name the tool in the description, and do not list it as an author or co-author of the commits.
+
 ## Français
 
 Zéro Trace repose sur un registre : un fichier JSON par service dans `site/registre/services/`. Chaque fichier liste les gestes de nettoyage du service, avec les étapes en français et en anglais.
@@ -33,3 +43,13 @@ Pour ajouter un service ou corriger une marche à suivre :
 Citez les libellés des boutons tels que le service les affiche dans chaque langue. Ne cliquez jamais sur un bouton de suppression pour vérifier un libellé : lisez-le.
 
 `npm run fraicheur` liste les gestes que personne n'a vérifiés depuis six mois.
+
+### Usage de l'IA
+
+Vous avez utilisé un outil d'IA pour préparer une issue, une pull request ou une analyse (audit, rapport, résultat de scan) ? Indiquez dans la description :
+
+- l'outil et le modèle, avec sa version, par exemple « Claude Code, Claude Opus 5.6 » ou « Ollama, qwen3-coder 30B » ;
+- son rôle : recherche, rédaction, code, traduction ou analyse ;
+- ce que vous avez relu ou testé vous-même.
+
+Sans IA, écrivez « aucune ». Vous restez responsable du contenu que vous proposez. Citez l'outil dans la description, sans l'ajouter comme auteur ou coauteur des commits.
