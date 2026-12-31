@@ -4,6 +4,8 @@
 
 ## English
 
+> **Two-factor authentication (2FA) required.** The INR requires it from all members and collaborators of its repositories, and recommends it to everyone who contributes. Turn it on for your GitHub account: [instructions](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 Zero Trace relies on a registry: one JSON file per service in `site/registre/services/`. Each file lists the cleanup actions the service offers, with the steps in French and English.
 
 To add a service or fix a procedure:
@@ -29,6 +31,8 @@ Did you use an AI tool to prepare an issue, a pull request or an analysis (audit
 If you used no AI, write "none". You remain responsible for the content you submit. Name the tool in the description, and do not list it as an author or co-author of the commits.
 
 ## Français
+
+> **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 
 Zéro Trace repose sur un registre : un fichier JSON par service dans `site/registre/services/`. Chaque fichier liste les gestes de nettoyage du service, avec les étapes en français et en anglais.
 
