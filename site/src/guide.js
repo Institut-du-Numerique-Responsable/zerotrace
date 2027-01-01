@@ -1,9 +1,7 @@
 import { ASSISTANTS, gestesPerimes } from "./registre.js";
-import fr from "../textes/fr.js";
-import en from "../textes/en.js";
 
 const langue = document.documentElement.lang;
-const texte = { fr, en }[langue];
+const { default: texte } = await import("../textes/" + langue + ".js");
 const guide = document.querySelector("#guide");
 // Étapes écrites dans la page : elles reviennent quand une fiche ne charge pas.
 const statiques = Array.from(guide.children);

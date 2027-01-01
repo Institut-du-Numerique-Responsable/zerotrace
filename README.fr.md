@@ -17,7 +17,7 @@ Zéro Trace aide à supprimer des conversations, à vérifier ce que mémorisent
 
 L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europe](https://isit-europe.org/) maintiennent ce guide libre et gratuit pour le [Digital Cleanup Day](https://digital-cleanup-day.fr/). Il complète [Boîte Nette](https://boitenette.institutnr.org/), consacré à la messagerie.
 
-[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français et en anglais. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Il ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
+[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Il ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
 
 [Utiliser le guide](docs/guide.md) · [Publication et référencement](docs/publication.md) · [Contribuer](CONTRIBUTING.md)
 
@@ -64,7 +64,7 @@ Ouvrez `zero-trace.html` dans le navigateur. Les sites des fournisseurs et leurs
 
 | Pour modifier… | Ouvrez… |
 |---|---|
-| Les textes des parcours et les liens entre langues | `site/fr/index.html`, `site/en/index.html` et `site/index.html` |
+| Les textes des parcours et les liens entre langues | `site/<langue>/index.html` et `site/index.html` |
 | La présentation et l’impression | `site/guide.css` |
 | Les consignes propres à un assistant | `site/registre/services/` et `site/textes/` |
 | La validation des fiches et leur ancienneté | `site/src/registre.js` |

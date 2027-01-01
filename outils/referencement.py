@@ -8,7 +8,10 @@ from xml.etree import ElementTree
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 ORIGINE = "https://digital-cleanup-day.fr/zero-trace/"
-URLS = {"fr": ORIGINE + "fr/", "en": ORIGINE + "en/", "x-default": ORIGINE}
+LANGUES = ("fr", "en", "de", "nl", "es", "it")
+URLS = {**{langue: f"{ORIGINE}{langue}/" for langue in LANGUES}, "x-default": ORIGINE}
+# Le site Digital Cleanup Day n'existe pas en espagnol : cette page mène à sa version anglaise.
+ACCUEILS = {"en": "en/", "de": "de/", "nl": "nl/", "it": "it/", "es": "en/"}
 COURTIERS = ORIGINE + "fr/courtiers/"
 
 
@@ -85,7 +88,7 @@ class Referencement(unittest.TestCase):
                     site = json.loads("".join(page.texte["script"]))
                     self.assertEqual(site["@type"], "WebSite")
                     self.assertEqual(site["url"], url)
-                    for code in ("fr", "en"):
+                    for code in LANGUES:
                         self.assertTrue(page.trouver("a", hreflang=code, href=code + "/"))
                 else:
                     self.assertTrue(page.trouver("html", lang=langue))
@@ -98,18 +101,18 @@ class Referencement(unittest.TestCase):
                     if url == COURTIERS:
                         self.assertTrue(outil["isAccessibleForFree"])
                         continue
-                    autre = "fr" if langue == "en" else "en"
-                    self.assertTrue(page.trouver("a", hreflang=autre, href="../" + autre + "/"))
+                    for autre in LANGUES:
+                        self.assertTrue(page.trouver("a", hreflang=autre, href="../" + autre + "/"), autre)
 
     def test_retour_au_site(self):
         for fichier in SITE.rglob("*.html"):
             with self.subTest(fichier=fichier):
-                accueil = "https://digital-cleanup-day.fr/" + ("en/" if fichier.parent.name == "en" else "")
+                accueil = "https://digital-cleanup-day.fr/" + ACCUEILS.get(fichier.parent.name, "")
                 self.assertTrue(Page(fichier).trouver("a", href=accueil))
 
     def test_menu_des_courtiers(self):
         liens = {a["href"] for a in Page(SITE / "fr/courtiers/index.html").trouver("a")}
-        self.assertLessEqual({"../#parcours", "../#comptes", "./", "#suivi", "../#propos", "../../en/"}, liens)
+        self.assertLessEqual({"../#parcours", "../#comptes", "./", "#suivi", "../#propos", *(f"../../{l}/" for l in LANGUES)}, liens)
 
     def test_trois_parcours(self):
         guide = (SITE / "fr/index.html").read_text(encoding="utf-8")

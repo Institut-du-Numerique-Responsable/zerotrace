@@ -1,6 +1,5 @@
 /* Complète guide.css : seuls les champs du formulaire diffèrent du guide. */
 a.marque { display: flex; padding: 0; color: inherit; }
-header a[aria-current] { text-decoration: underline; }
 .formulaire > * { max-width: 48rem; }
 .formulaire section { border: 1px solid var(--bord); border-radius: .9rem; padding: clamp(1rem,4vw,2rem); }
 .formulaire h2 { font-size: 1.4rem; margin-bottom: .7rem; }

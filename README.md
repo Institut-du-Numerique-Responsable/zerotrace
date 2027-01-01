@@ -17,7 +17,7 @@ Zero Trace helps you delete chats, review what ChatGPT, Claude and Mistral remem
 
 The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Europe](https://isit-europe.org/) maintain this free, open source guide for [Digital Cleanup Day](https://digital-cleanup-day.fr/). It complements [Boîte Nette](https://boitenette.institutnr.org/), which helps you clean up your inbox.
 
-[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English and French. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
+[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English, French, German, Dutch, Spanish and Italian. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
 
 [User guide in French](docs/guide.md) · [Publishing and SEO in French](docs/publication.md) · [Contributing](CONTRIBUTING.md)
 
@@ -66,7 +66,7 @@ Open `zero-trace.html` in your browser. Provider websites and help pages still r
 
 | To change… | Edit… |
 |---|---|
-| Page content and language links | `site/en/index.html`, `site/fr/index.html` and `site/index.html` |
+| Page content and language links | `site/<language>/index.html` and `site/index.html` |
 | Layout and printing | `site/guide.css` |
 | Instructions for an assistant | `site/registre/services/` and `site/textes/` |
 | Registry validation and review dates | `site/src/registre.js` |

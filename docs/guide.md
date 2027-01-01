@@ -1,6 +1,6 @@
 # Utiliser Zéro Trace
 
-Pour commencer, ouvre le [guide français](https://digital-cleanup-day.fr/zero-trace/fr/) ou le fichier autonome `zero-trace.html` dans ton navigateur. Choisis ta langue avant de cocher des étapes. Si tu changes de langue ou recharges la page, tu perds tes coches.
+Pour commencer, ouvre le [guide français](https://digital-cleanup-day.fr/zero-trace/fr/) ou le fichier autonome `zero-trace.html` dans ton navigateur. Le fichier autonome existe en français et en anglais ; les autres langues s’ouvrent en ligne. Choisis ta langue avant de cocher des étapes. Si tu changes de langue ou recharges la page, tu perds tes coches.
 
 Tu peux essayer le guide sans ouvrir un compte chez un fournisseur. Les captures ci-dessous montrent une simulation. Cocher une étape ne supprime rien.
 
