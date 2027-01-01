@@ -31,6 +31,19 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/clavier.cjs
+          NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/captures.cjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: captures
+          path: captures/*.png
+          retention-days: 7
+      - name: Aperçus des trois illustrations du guide
+        run: |
+          for image in captures/*.png; do
+            echo "::group::$image"
+            base64 -w 2048 "$image" | sed "s|^|$image data:image/png;base64,|"
+            echo "::endgroup::"
+          done
       - name: Vérifier les pages avec Nu Html Checker
         run: |
           curl -fsSL --retry 2 https://github.com/validator/validator/releases/download/latest/vnu.jar -o "$RUNNER_TEMP/vnu.jar"
