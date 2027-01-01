@@ -105,3 +105,40 @@ footer { border-top: 1px solid var(--bord); padding: 1.4rem 0; }
   header nav, footer, .skip, .hero, .partenaires, #parcours, #propos, #resume a, #imprimer { display: none; }
   #resume { border: none; padding: 0; }
 }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.actions a {
+  font-weight: 650; color: var(--bleu); background: white; border: 1px solid var(--bleu);
+  border-radius: .55rem; padding: .68rem 1rem; text-decoration: none; text-align: center;
+}
+.actions a:first-child, #confirmer { background: var(--bleu); color: white; }
+.actions a:hover, #imprimer:hover, #confirmer:hover { text-decoration: underline; }
+#choix button::before { content: ""; display: inline-block; width: .32em; margin-right: .8em; border-right: 2px solid transparent; }
+#choix button[aria-pressed=true]::before { border-right-color: currentColor; }
+.vers-bilan { display: inline-block; margin-top: 1rem; font-weight: 650; padding-block: .5rem; }
+#comptes { border-top: 1px solid var(--bord); padding-top: 2.5rem; }
+.etapes { padding: 0; margin: 0; counter-reset: etape; list-style-type: decimal; }
+.etapes li { position: relative; border-top: 1px solid var(--bord); padding: 1.5rem 0 1.5rem 3.75rem; counter-increment: etape; }
+.etapes li::marker { color: transparent; }
+.etapes li::before {
+  content: counter(etape); position: absolute; top: 1.4rem; left: 0;
+  font-weight: 700; font-size: 1.15rem; color: var(--encre); background: var(--menthe);
+  width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%;
+}
+.etapes h3 { margin: .25rem 0 .5rem; }
+.etapes p { max-width: 72ch; margin: .5rem 0; }
+.etapes label { width: fit-content; font-weight: 600; padding-block: .65rem; border: 0; }
+label:has(:checked) { color: #005946; font-weight: 650; }
+article:has(:checked) { background: #f3fbf9; border-color: #3ba58c; }
+#effacer { margin: .4rem 1rem .4rem 0; }
+dialog { width: min(90%, 28rem); color: var(--encre); border: 0; border-radius: 1rem; padding: 1.6rem; }
+dialog::backdrop { background: rgb(18 54 74 / 60%); }
+dialog button { margin: .4rem .5rem .4rem 0; }
+@media (min-width: 54rem) { .actions { max-width: 66%; } }
+@media (max-width: 40rem) {
+  .actions a { width: 100%; }
+  .etapes li { padding-left: 0; }
+  .etapes li::before { width: 2rem; height: 2rem; }
+  .etapes h3 { padding-left: 2.6rem; font-size: 1.2rem; min-height: 2rem; }
+}
+@media print { #comptes, #effacer, dialog, #resume > p { display: none; } }

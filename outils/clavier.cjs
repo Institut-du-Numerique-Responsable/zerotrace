@@ -41,6 +41,44 @@ async function tester(page, url, langue, largeur) {
     await touche("Enter");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
+  // Passer du guide IA au bilan des deux parcours sans utiliser la souris.
+  await page.locator("#guide input").first().focus();
+  await touche("Space");
+  await page.locator('header a[href="#comptes"]').focus();
+  await touche("Enter");
+  await focus("#comptes");
+  await touche("Tab");
+  await focus("#recherche");
+  await touche("Space");
+  assert.equal(await page.locator("#liste li").count(), 2);
+  assert.equal(await page.locator("#comptes progress").getAttribute("value"), "1");
+  await touche("Tab");
+  await focus("#abonnements");
+  await touche("Tab");
+  await focus("#decision");
+  await touche("Tab");
+  await focus("#comptes .vers-bilan");
+  await touche("Enter");
+  await focus("#resume");
+  await touche("Tab");
+  await focus("#imprimer");
+  await touche("Tab");
+  await focus("#effacer");
+  await touche("Enter");
+  await focus("#annuler");
+  await touche("Escape");
+  await focus("#effacer");
+  assert.equal(await page.locator("#liste li").count(), 2);
+  await touche("Enter");
+  await touche("Tab");
+  await focus("#confirmer");
+  await touche("Enter");
+  await focus("#resume");
+  assert.equal(await page.locator("#liste li").count(), 0);
+  assert.equal(await page.locator("input:checked").count(), 0);
+  assert.ok(await page.locator("#imprimer").isHidden());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
   await page.addScriptTag({path: require.resolve("axe-core/axe.min.js")});
   const result = await page.evaluate(async () => {
     const runOnly = {type: "tag", values: ["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]};

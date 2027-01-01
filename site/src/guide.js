@@ -7,7 +7,8 @@ const texte = { fr, en }[langue];
 const assistants = ["chatgpt", "claude", "mistral"];
 const guide = document.querySelector("#guide");
 const bilan = document.querySelector("#bilan");
-const progression = document.querySelector("progress");
+const progression = document.querySelector("#parcours progress");
+let serviceActif;
 const coches = new Map();
 
 function element(balise, contenu = "") {
@@ -33,11 +34,44 @@ function actualiser(service) {
   progression.max = total;
   progression.value = nombre;
   bilan.textContent = service.nom + " · " + texte.bilan(nombre, total);
+  actualiserBilan();
+}
+
+const comptes = document.querySelector("#comptes");
+const casesComptes = comptes.querySelectorAll("input");
+const effacer = document.querySelector("#effacer");
+const confirmation = document.querySelector("#confirmation");
+
+function actualiserBilan() {
+  const nombre = Array.from(casesComptes).filter(caseCompte => caseCompte.checked).length;
+  comptes.querySelector("progress").value = nombre;
+  document.querySelector("#suivi-comptes").textContent = texte.bilan(nombre, casesComptes.length);
   const liste = document.querySelector("#liste");
   liste.replaceChildren(...Array.from(coches.values(), nom => element("li", nom)));
   document.querySelector("#vide").hidden = coches.size > 0;
-  liste.hidden = imprimer.hidden = coches.size === 0;
+  liste.hidden = imprimer.hidden = effacer.hidden = coches.size === 0;
 }
+
+for (const caseCompte of casesComptes) {
+  caseCompte.addEventListener("change", () => {
+    const cle = "comptes/" + caseCompte.id;
+    if (caseCompte.checked) coches.set(cle, caseCompte.labels[0].textContent);
+    else coches.delete(cle);
+    actualiserBilan();
+  });
+}
+actualiserBilan();
+
+effacer.addEventListener("click", () => confirmation.showModal());
+document.querySelector("#annuler").addEventListener("click", () => confirmation.close());
+document.querySelector("#confirmer").addEventListener("click", () => {
+  confirmation.close();
+  coches.clear();
+  for (const caseCompte of casesComptes) caseCompte.checked = false;
+  if (serviceActif) afficher(serviceActif);
+  else actualiserBilan();
+  document.querySelector("#resume").focus();
+});
 
 function procedure(service, geste, perime) {
   const article = element("article");
@@ -104,7 +138,8 @@ for (const [index, fiche] of fiches.entries()) {
   bouton.addEventListener("click", () => {
     for (const autre of choix.children) autre.setAttribute("aria-pressed", String(autre === bouton));
     progression.hidden = fiche.status === "rejected";
-    if (fiche.status === "fulfilled") afficher(fiche.value);
+    serviceActif = fiche.value;
+    if (serviceActif) afficher(serviceActif);
     else {
       guide.replaceChildren();
       bilan.textContent = texte.erreur;

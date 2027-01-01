@@ -19,7 +19,7 @@ Zéro Trace est un outil libre et gratuit du [Digital Cleanup Day](https://digit
 
 ## État du projet
 
-Le premier guide couvre les conversations et la mémoire de ChatGPT, Claude et Mistral. Les visiteurs effectuent chaque geste sur le site de leur assistant. L’INR prépare le parcours « Comptes oubliés » dans `server/`. L’envoi de courriels reste désactivé.
+Le guide couvre les conversations et la mémoire de ChatGPT, Claude et Mistral. Le parcours « Comptes oubliés » aide à retrouver les inscriptions et à vérifier les abonnements avant de fermer un compte. Chacun effectue ces démarches dans sa propre messagerie et sur les sites concernés. Le bilan imprimable reste en mémoire dans la page. Les envois de demandes depuis le serveur de l’INR restent désactivés.
 
 ### Essayer le guide
 

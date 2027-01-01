@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Zéro Trace · Conversations et mémoire des assistants IA</title>
+  <title>Zéro Trace · Assistants IA et comptes oubliés</title>
   <link rel="alternate" hreflang="en" href="../en/">
   <link rel="stylesheet" href="../guide.css">
   <script type="module" src="../src/guide.js"></script>
@@ -14,7 +14,8 @@
   <header class="wrap">
     <strong class="marque">Zéro Trace</strong>
     <nav aria-label="Navigation principale">
-      <a href="#parcours">Le guide</a>
+      <a href="#parcours">Assistants IA</a>
+      <a href="#comptes">Comptes oubliés</a>
       <a href="#resume">Mon bilan</a>
       <a href="#propos">À propos</a>
       <a lang="en" hreflang="en" href="../en/">English</a>
@@ -24,26 +25,47 @@
     <div class="hero">
       <div class="wrap">
         <p class="kicker">Digital Cleanup Day</p>
-        <h1>Fais le tri dans tes assistants IA</h1>
-        <p>Ton assistant peut garder des souvenirs après la suppression d’une discussion. Découvre comment effacer tes conversations et gérer sa mémoire.</p>
+        <h1>Réduis tes traces en ligne</h1>
+        <p>Retrouve les comptes que tu as laissés de côté ou choisis ce que tes assistants IA gardent en mémoire.</p>
+        <div class="actions">
+          <a href="#parcours">Gérer mes assistants IA</a>
+          <a href="#comptes">Retrouver mes comptes</a>
+        </div>
       </div>
     </div>
     <div class="wrap">
-      <ul class="partenaires" aria-label="Partenaires">
-      <li><a href="https://digital-cleanup-day.fr/"><img src="../images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" width="227" height="174"></a></li>
-      <li><a href="https://www.worldcleanupday.fr/"><img src="../images/logo-world-cleanup-day-france.webp" alt="World Cleanup Day France" width="386" height="263"></a></li>
-      <li><a href="https://les-enovateurs.com/"><img src="../images/logo-enovateurs.svg" alt="Les e-novateurs" width="817" height="273"></a></li>
-      <li><a href="https://institutnr.org/"><img src="../images/logo-inr.webp" alt="Institut du Numérique Responsable" width="300" height="174"></a></li>
-      <li><a href="https://isit-be.org/"><img src="../images/logo-isit-belgique.webp" alt="ISIT Belgique" width="420" height="140"></a></li>
-      <li><a href="https://isit-ch.org/"><img src="../images/logo-isit-suisse.webp" alt="ISIT Suisse" width="420" height="112"></a></li>
-      </ul>
       <section id="parcours" tabindex="-1" aria-labelledby="question">
         <h2 id="question">Quel assistant utilises-tu ?</h2>
+        <p>Un assistant peut conserver des souvenirs après la suppression d’une discussion. Tu peux examiner ces deux réglages séparément.</p>
         <noscript>Active JavaScript pour afficher les étapes du guide.</noscript>
         <div id="choix" role="group" aria-labelledby="question"></div>
         <p class="info">Les liens du guide ouvrent un autre onglet. C’est toi qui confirmes chaque suppression chez ton assistant.</p>
         <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progression pour cet assistant" value="0" max="2"></progress></div>
         <div id="guide"></div>
+        <a class="vers-bilan" href="#resume">Voir mon bilan</a>
+      </section>
+      <section id="comptes" tabindex="-1" aria-labelledby="retrouver">
+        <h2 id="retrouver">Retrouver mes comptes oubliés</h2>
+        <p>Tu fais la recherche dans ta propre messagerie. Zéro Trace n’accède à aucun message et n’envoie aucune demande de suppression.</p>
+        <div class="suivi"><output id="suivi-comptes" aria-live="polite"></output><progress aria-label="Progression pour les comptes oubliés" value="0" max="3"></progress></div>
+        <ol class="etapes">
+          <li>
+            <h3>Cherche les courriels d’inscription</h3>
+            <p>Dans ta messagerie, cherche « bienvenue », « confirme ton adresse » ou « création de compte ». Note de ton côté les services que tu reconnais. Certains messages concernent une simple newsletter.</p>
+            <label><input type="checkbox" id="recherche" autocomplete="off">J’ai repéré les services à vérifier</label>
+          </li>
+          <li>
+            <h3>Vérifie ce qui dépend du compte</h3>
+            <p>Ouvre le site du service depuis tes favoris ou saisis son adresse. Vérifie les abonnements, les commandes en cours et les autres sites auxquels tu te connectes avec ce compte. Télécharge les factures et les fichiers à garder.</p>
+            <label><input type="checkbox" id="abonnements" autocomplete="off">J’ai vérifié mes engagements et sauvegardé mes documents</label>
+          </li>
+          <li>
+            <h3>Décide quels comptes conserver</h3>
+            <p>Si tu veux fermer un compte, consulte l’aide du service pour connaître les conséquences. Vérifie si tu dois résilier un abonnement à part. Garde le courriel de confirmation ou note la date de ta demande pour la suivre.</p>
+            <label><input type="checkbox" id="decision" autocomplete="off">J’ai fait le tri dans mes comptes</label>
+          </li>
+        </ol>
+        <a class="vers-bilan" href="#resume">Voir mon bilan</a>
       </section>
       <section id="resume" tabindex="-1" aria-labelledby="resultat">
         <h2 id="resultat">Mon bilan</h2>
@@ -51,6 +73,13 @@
         <p id="vide">Tu n’as encore coché aucune étape.</p>
         <ul id="liste" hidden></ul>
         <button id="imprimer" type="button" hidden>Imprimer mon bilan</button>
+        <button id="effacer" type="button" hidden>Effacer mon bilan</button>
+        <dialog id="confirmation" aria-labelledby="question-effacer" aria-describedby="effet">
+          <h3 id="question-effacer">Effacer ton bilan ?</h3>
+          <p id="effet">Tu vas décocher toutes les étapes de cette page. Tes comptes resteront inchangés.</p>
+          <button type="button" id="annuler">Annuler</button>
+          <button type="button" id="confirmer">Effacer le bilan</button>
+        </dialog>
         <a href="#parcours">Retour au guide</a>
       </section>
       <section id="propos" tabindex="-1" aria-labelledby="apropos">
@@ -59,6 +88,14 @@
         <p>Les éditeurs modifient leurs menus. Si tu ne reconnais pas une commande, consulte l’aide avant de continuer.</p>
         <a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues">Signaler une erreur sur GitHub</a>
       </section>
+      <ul class="partenaires" aria-label="Partenaires">
+      <li><a href="https://digital-cleanup-day.fr/"><img src="../images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" width="227" height="174"></a></li>
+      <li><a href="https://www.worldcleanupday.fr/"><img src="../images/logo-world-cleanup-day-france.webp" alt="World Cleanup Day France" width="386" height="263"></a></li>
+      <li><a href="https://les-enovateurs.com/"><img src="../images/logo-enovateurs.svg" alt="Les e-novateurs" width="817" height="273"></a></li>
+      <li><a href="https://institutnr.org/"><img src="../images/logo-inr.webp" alt="Institut du Numérique Responsable" width="300" height="174"></a></li>
+      <li><a href="https://isit-be.org/"><img src="../images/logo-isit-belgique.webp" alt="ISIT Belgique" width="420" height="140"></a></li>
+      <li><a href="https://isit-ch.org/"><img src="../images/logo-isit-suisse.webp" alt="ISIT Suisse" width="420" height="112"></a></li>
+      </ul>
     </div>
   </main>
   <footer class="wrap"><span>Zéro Trace · Digital Cleanup Day</span><a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace">Code source</a></footer>

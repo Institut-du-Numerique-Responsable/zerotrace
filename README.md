@@ -19,7 +19,7 @@ Zero Trace is a free, open source tool for the [Digital Cleanup Day](https://dig
 
 ## Project status
 
-The first guide covers conversations and memory in ChatGPT, Claude and Mistral. Visitors make each change on their assistant’s website. Work on forgotten accounts has started in `server/`. Email delivery remains disabled.
+The guide covers conversations and memory in ChatGPT, Claude and Mistral. The forgotten accounts checklist helps visitors find sign-up emails and review subscriptions before closing an account. Visitors carry out these steps in their own inbox and on the providers’ websites. The printable summary stays in page memory. Email delivery from the INR server remains disabled.
 
 ### Try the guide
 
