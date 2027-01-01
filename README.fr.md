@@ -19,7 +19,15 @@ L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europ
 
 [Utiliser le guide](docs/guide.md) · [Publication et référencement](docs/publication.md) · [Contribuer](CONTRIBUTING.md)
 
-## Essayer les deux parcours
+## Demander un effacement avec Libroubli
+
+Le [parcours Courtiers en données](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) est disponible en français avec JavaScript. Les 40 fiches sélectionnées signalent des sociétés qui ciblent l’Union européenne, quel que soit leur siège. Choisissez un destinataire, relisez la lettre puis envoyez-la depuis votre messagerie ou utilisez le formulaire du courtier.
+
+La saisie reste dans le navigateur. Le suivi facultatif des demandes peut survivre au rechargement. Il est indépendant du bilan du guide. Pour tester en local, ouvrez [le module](http://127.0.0.1:8000/fr/courtiers/) après le démarrage du serveur. Le fichier autonome seul ne contient pas ce module.
+
+[Mode d’emploi](docs/guide.md) · [Confidentialité](docs/confidentialite.md) · [Architecture et messagerie](docs/architecture.md) · [Actualiser le registre](outils/libroubli/README.md)
+
+## Essayer le guide en local
 
 Depuis la racine du dépôt, lancez le serveur local avec Python 3.
 
@@ -50,7 +58,7 @@ Ouvrez `zero-trace.html` dans le navigateur. Les sites des fournisseurs et leurs
 | La validation des fiches et leur ancienneté | `site/src/registre.js` |
 | Le choix de l’assistant, les coches et le bilan | `site/src/guide.js` |
 
-Après chaque modification du registre, lancez `npm run prerendu`. Cette commande reporte les consignes dans les deux pages HTML pour que chacun puisse les lire sans JavaScript. Le suivi des étapes nécessite JavaScript.
+Après chaque modification du registre des assistants, lancez `npm run prerendu`. Cette commande reporte les consignes dans les deux pages HTML pour que chacun puisse les lire sans JavaScript. Le suivi des étapes nécessite JavaScript.
 
 Le navigateur charge les trois fiches à l’ouverture. Choisir un assistant ne déclenche donc aucune requête supplémentaire. Seul le dossier `site/` est servi. Le code de `server/` utilise le SDK Unlock My Data pour un projet d’envoi de demandes. Il reste séparé du guide.
 
@@ -69,7 +77,7 @@ Le [contrôle Guide](.github/workflows/guide.yml) vérifie aussi l’export Rust
 
 ## Pistes à l’étude
 
-La [conception initiale](docs/conception/2026-12-20-conception.md) décrit aussi les réseaux sociaux, les courtiers en données et l’envoi de demandes d’effacement. Les discussions [nº 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) et [nº 7](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/7) portent sur le choix des destinataires et la reprise des envois.
+La [conception initiale](docs/conception/2026-12-20-conception.md) décrit aussi les réseaux sociaux et des scénarios d’envoi automatisé qui ne sont pas déployés. Les discussions [nº 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) et [nº 7](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/7) portent sur le choix des destinataires et la reprise des envois.
 
 ## Licence et réutilisation
 
