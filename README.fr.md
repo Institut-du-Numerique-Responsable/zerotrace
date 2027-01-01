@@ -1,11 +1,10 @@
 <p align="center">
-  <a href="https://institutnr.org"><img src="docs/images/logo-inr.webp" alt="Institut du Numérique Responsable" height="72"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://isit-europe.org"><img src="docs/images/logo-isit.png" alt="ISIT Europe" height="72"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://digital-cleanup-day.fr"><img src="docs/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="72"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://les-enovateurs.com"><img src="docs/images/logo-enovateurs.svg" alt="Les e-novateurs" height="72"></a>
+  <a href="https://digital-cleanup-day.fr/"><img src="site/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="54"></a>
+  <a href="https://www.worldcleanupday.fr/"><img src="site/images/logo-world-cleanup-day-france.webp" alt="World Cleanup Day France" height="54"></a>
+  <a href="https://les-enovateurs.com/"><img src="site/images/logo-enovateurs.svg" alt="Les e-novateurs" height="54"></a>
+  <a href="https://institutnr.org/"><img src="site/images/logo-inr.webp" alt="Institut du Numérique Responsable" height="54"></a>
+  <a href="https://isit-be.org/"><img src="site/images/logo-isit-belgique.webp" alt="ISIT Belgique" height="54"></a>
+  <a href="https://isit-ch.org/"><img src="site/images/logo-isit-suisse.webp" alt="ISIT Suisse" height="54"></a>
 </p>
 
 # Zéro Trace
@@ -34,6 +33,15 @@ Depuis la racine du dépôt, lancez `python3 -m http.server 8000 --bind 127.0.0.
 | Registre des services | Format, règles de validation et tests en place. Trois assistants IA décrits : ChatGPT, Claude, Mistral |
 | Site | Guide IA à tester en français et en anglais |
 | Mise en ligne | Prévue sur `isit-europe.org`, adresse exacte à décider |
+
+### Version autonome
+
+Avec Rust, vous pouvez préparer un fichier à ouvrir par double-clic, sans serveur. Le guide inclut les images et les consignes dans les deux langues. Les liens vers les assistants et leur aide demandent une connexion.
+
+```sh
+rustc --edition 2021 outils/apercu.rs -o apercu
+./apercu > zero-trace.html
+```
 
 ## Organisation du dépôt
 
@@ -84,8 +92,10 @@ L'anglais et le français viennent d'abord. Les textes, les marches à suivre et
 - Code, registre et textes : [EUPL 1.2](LICENSE). Si vous diffusez une version modifiée, gardez-la sous EUPL 1.2 ou sous une licence compatible.
 - Ni compte, ni paiement, ni publicité.
 - Pour citer le projet, utilisez [CITATION.cff](CITATION.cff).
-- Les logos de l'INR, d'ISIT Europe, du Digital Cleanup Day et des e-novateurs (`docs/images/`) sont des marques. Remplacez-les si vous réutilisez l'outil pour un autre événement.
+- Les logos du Digital Cleanup Day, de World Cleanup Day France, des e-novateurs, de l’INR et des ISIT belge et suisse sont des marques. Remplacez-les si vous réutilisez l'outil pour un autre événement.
 
 ## Contribuer
 
 Pour ajouter un service, corriger une marche à suivre ou proposer une traduction, consultez [CONTRIBUTING.md](CONTRIBUTING.md).
+
+La police Poppins provient du projet Digital Cleanup Day de l’INR. Voir sa [licence](site/fonts/Poppins-OFL.txt).

@@ -4,23 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>AI chat history and memory · Zero Trace</title>
+  <title>Zero Trace · AI chat history and memory</title>
   <link rel="alternate" hreflang="fr" href="../fr/">
   <link rel="stylesheet" href="../guide.css">
   <script type="module" src="../src/guide.js"></script>
 </head>
 <body>
-  <header><strong>Zero Trace</strong><a href="../fr/" lang="fr" hreflang="fr">Français</a></header>
+  <a class="skip" href="#parcours">Skip to guide</a>
+  <header class="wrap">
+    <strong class="marque">Zero Trace</strong>
+    <nav aria-label="Main navigation">
+      <a href="#parcours">Guide</a>
+      <a href="#resume">My progress</a>
+      <a href="#propos">About</a>
+      <a lang="fr" hreflang="fr" href="../fr/">Français</a>
+    </nav>
+  </header>
   <main>
-    <p class="kicker">Digital Cleanup Day · AI assistants</p>
-    <h1>What does your assistant remember after a chat?</h1>
-    <p class="intro">Your assistant can keep memories after you delete a conversation. Pick a service to review both settings.</p>
-    <noscript>Enable JavaScript to view the guides.</noscript>
-    <nav id="choix" aria-label="Choose an assistant"></nav>
-    <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progress for this assistant" value="0" max="2"></progress></div>
-    <p class="info">You make changes on the assistant’s website. Links open in a new tab. Your check marks stay on this page until you reload it.</p>
-    <section id="guide" aria-labelledby="titre"></section>
+    <div class="hero">
+      <div class="wrap">
+        <p class="kicker">Digital Cleanup Day</p>
+        <h1>Clean up your AI chats and memories</h1>
+        <p>Your assistant can keep memories after you delete a chat. Learn how to clear your conversations and manage what it remembers.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="partenaires" aria-label="Partners">
+      <li><a href="https://digital-cleanup-day.fr/"><img src="../images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" width="227" height="174"></a></li>
+      <li><a href="https://www.worldcleanupday.fr/"><img src="../images/logo-world-cleanup-day-france.webp" alt="World Cleanup Day France" width="386" height="263"></a></li>
+      <li><a href="https://les-enovateurs.com/"><img src="../images/logo-enovateurs.svg" alt="Les e-novateurs" width="817" height="273"></a></li>
+      <li><a href="https://institutnr.org/"><img src="../images/logo-inr.webp" alt="Institut du Numérique Responsable, France" width="300" height="174"></a></li>
+      <li><a href="https://isit-be.org/"><img src="../images/logo-isit-belgique.webp" alt="ISIT Belgium" width="420" height="140"></a></li>
+      <li><a href="https://isit-ch.org/"><img src="../images/logo-isit-suisse.webp" alt="ISIT Switzerland" width="420" height="112"></a></li>
+      </ul>
+      <section id="parcours" tabindex="-1" aria-labelledby="question">
+        <h2 id="question">Which assistant do you use?</h2>
+        <noscript>Enable JavaScript to view the steps.</noscript>
+        <div id="choix" role="group" aria-labelledby="question"></div>
+        <p class="info">Guide links open a new tab. You confirm each deletion on your assistant’s website.</p>
+        <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progress for this assistant" value="0" max="2"></progress></div>
+        <div id="guide"></div>
+      </section>
+      <section id="resume" tabindex="-1" aria-labelledby="resultat">
+        <h2 id="resultat">My progress</h2>
+        <p>This list shows the steps you checked. It clears when you reload the page or switch languages.</p>
+        <p id="vide">You haven’t checked any steps yet.</p>
+        <ul id="liste" hidden></ul>
+        <button id="imprimer" type="button" hidden>Print my progress</button>
+        <a href="#parcours">Back to guide</a>
+      </section>
+      <section id="propos" tabindex="-1" aria-labelledby="apropos">
+        <h2 id="apropos">About Zero Trace</h2>
+        <p>The Institut du Numérique Responsable and ISIT Europe created this guide for Digital Cleanup Day. You can use it without providing an email address or connecting an account.</p>
+        <p>Providers change their menus. If a button looks unfamiliar, check the help page before continuing.</p>
+        <a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues">Report an issue on GitHub</a>
+      </section>
+    </div>
   </main>
-  <footer>Institut du Numérique Responsable · ISIT Europe</footer>
+  <footer class="wrap"><span>Zero Trace · Digital Cleanup Day</span><a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace">Source code</a></footer>
 </body>
 </html>
