@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Historique des assistants IA et comptes oubliés | Zéro Trace</title>
+  <title>Effacer ses traces IA et ses vieux comptes | Zéro Trace</title>
   <meta name="robots" content="noindex">
   <meta name="twitter:card" content="summary_large_image">
   <style>@font-face {
@@ -126,6 +126,10 @@ footer { border-top: 1px solid var(--bord); padding: 1.4rem 0; }
   font-weight: 650; color: var(--bleu); background: white; border: 1px solid var(--bleu);
   border-radius: .55rem; padding: .68rem 1rem; text-decoration: none; text-align: center;
 }
+ul.actions { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(13rem,1fr)); gap: .5rem .75rem; }
+.actions li { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin-bottom: .5rem; }
+.actions li a { display: grid; place-content: center; }
+.hero ul + .info { margin-top: 1.2rem; }
 .actions a:first-child, #confirmer { background: var(--bleu); color: white; }
 .actions a:hover, #imprimer:hover, #confirmer:hover { text-decoration: underline; }
 #choix button::before { content: ""; display: inline-block; width: .32em; margin-right: .8em; border-right: 2px solid transparent; }
@@ -174,9 +178,9 @@ dialog button { margin: .4rem .5rem .4rem 0; }
     </nav>
     <nav aria-label="Navigation principale">
       <a href="https://digital-cleanup-day.fr/">← Digital Cleanup Day</a>
-      <a href="#parcours">Assistants IA</a>
-      <a href="#comptes">Comptes oubliés</a>
-      <a href="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">Courtiers en données</a>
+      <a href="#parcours">Traces IA</a>
+      <a href="#comptes">Vieux comptes</a>
+      <a href="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">Données revendues</a>
       <a href="#resume">Mon bilan</a>
       <a href="#propos">À propos</a>
     </nav>
@@ -186,17 +190,18 @@ dialog button { margin: .4rem .5rem .4rem 0; }
       <div class="wrap">
         <p class="kicker">Digital Cleanup Day</p>
         <h1>Réduis tes traces en ligne</h1>
-        <p>Choisis ce que tes assistants IA gardent en mémoire, retrouve les comptes que tu as laissés de côté ou écris aux courtiers en données.</p>
-        <div class="actions">
-          <a href="#parcours">Gérer mes assistants IA</a>
-          <a href="#comptes">Retrouver mes comptes</a>
-          <a href="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">Écrire aux courtiers</a>
-        </div>
+        <p>Efface tes conversations avec les IA, ferme tes vieux comptes et demande aux entreprises qui revendent tes données de les supprimer.</p>
+        <ul class="actions">
+          <li><a href="#parcours">Effacer mes traces IA</a> <span>Supprime tes conversations avec ChatGPT, Claude ou Mistral.</span></li>
+          <li><a href="#comptes">Supprimer mes vieux comptes</a> <span>Retrouve les sites où tu as créé un compte, puis ferme les comptes qui ne te servent plus.</span></li>
+          <li><a href="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">Effacer mes données revendues</a> <span>Des entreprises vendent ton nom, ton adresse ou tes habitudes. Prépare ta lettre pour leur demander de tout effacer.</span></li>
+        </ul>
+        <p class="info">Tu gardes la main : Zéro Trace te guide, c’est toi qui supprimes et qui envoies.</p>
       </div>
     </div>
     <div class="wrap">
       <section id="parcours" tabindex="-1" aria-labelledby="question">
-        <h2 id="question">Comment effacer tes conversations avec une IA ?</h2>
+        <h2 id="question">Effacer mes traces IA</h2>
         <p>Choisis ChatGPT, Claude ou Mistral pour voir comment supprimer une conversation. L’assistant peut encore se souvenir de certains détails. Vérifie aussi ce qu’il garde en mémoire.</p>
         <noscript>Active JavaScript pour cocher les étapes et obtenir ton bilan.</noscript>
         <div id="choix" role="group" aria-labelledby="question"></div>
@@ -267,7 +272,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
         <a class="vers-bilan" href="#resume">Voir mon bilan</a>
       </section>
       <section id="comptes" tabindex="-1" aria-labelledby="retrouver">
-        <h2 id="retrouver">Retrouver mes comptes oubliés</h2>
+        <h2 id="retrouver">Supprimer mes vieux comptes</h2>
         <p>Tu fais la recherche dans ta propre messagerie. Zéro Trace n’accède à aucun message et n’envoie aucune demande de suppression.</p>
         <div class="suivi"><output id="suivi-comptes" aria-live="polite"></output><progress aria-label="Progression pour les comptes oubliés" value="0" max="3"></progress></div>
         <ol class="etapes">
@@ -335,8 +340,8 @@ dialog button { margin: .4rem .5rem .4rem 0; }
     </nav>
     <nav aria-label="Main navigation">
       <a href="https://digital-cleanup-day.fr/en/">← Digital Cleanup Day</a>
-      <a href="#parcours">AI assistants</a>
-      <a href="#comptes">Forgotten accounts</a>
+      <a href="#parcours">AI traces</a>
+      <a href="#comptes">Old accounts</a>
       <a href="#resume">My progress</a>
       <a href="#propos">About</a>
     </nav>
@@ -346,16 +351,17 @@ dialog button { margin: .4rem .5rem .4rem 0; }
       <div class="wrap">
         <p class="kicker">Digital Cleanup Day</p>
         <h1>Reduce your digital footprint</h1>
-        <p>Find accounts you no longer use or choose what your AI assistants remember.</p>
-        <div class="actions">
-          <a href="#parcours">Manage my AI assistants</a>
-          <a href="#comptes">Find my old accounts</a>
-        </div>
+        <p>Delete your AI chats and close the accounts you no longer use.</p>
+        <ul class="actions">
+          <li><a href="#parcours">Delete my AI traces</a> <span>Delete your chats with ChatGPT, Claude or Mistral.</span></li>
+          <li><a href="#comptes">Close my old accounts</a> <span>Find the sites you signed up to, then close the accounts you no longer need.</span></li>
+        </ul>
+        <p class="info">You stay in control: Zero Trace guides you, and you do the deleting.</p>
       </div>
     </div>
     <div class="wrap">
       <section id="parcours" tabindex="-1" aria-labelledby="question">
-        <h2 id="question">How do you delete your AI chats?</h2>
+        <h2 id="question">Delete my AI traces</h2>
         <p>Choose ChatGPT, Claude or Mistral to find your chat history and memory settings. Deleting a chat can leave information in memory. Check both settings before you confirm.</p>
         <noscript>Enable JavaScript to tick off the steps and see your progress.</noscript>
         <div id="choix" role="group" aria-labelledby="question"></div>
@@ -426,7 +432,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
         <a class="vers-bilan" href="#resume">View my progress</a>
       </section>
       <section id="comptes" tabindex="-1" aria-labelledby="retrouver">
-        <h2 id="retrouver">Find my forgotten accounts</h2>
+        <h2 id="retrouver">Close my old accounts</h2>
         <p>You search your own inbox. Zero Trace never reads your messages or sends deletion requests.</p>
         <div class="suivi"><output id="suivi-comptes" aria-live="polite"></output><progress aria-label="Forgotten accounts progress" value="0" max="3"></progress></div>
         <ol class="etapes">
@@ -484,7 +490,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
 <script type="module">
 if (new URLSearchParams(location.search).get("lang") === "en") {
   document.documentElement.lang = "en";
-  document.title = "AI chat history and forgotten accounts | Zero Trace";
+  document.title = "Delete AI chats and close old accounts | Zero Trace";
   document.body.replaceChildren(document.querySelector("#english").content.cloneNode(true));
 } else {
   document.querySelector("#english").remove();
