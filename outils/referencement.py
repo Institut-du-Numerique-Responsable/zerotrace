@@ -101,6 +101,16 @@ class Referencement(unittest.TestCase):
                     autre = "fr" if langue == "en" else "en"
                     self.assertTrue(page.trouver("a", hreflang=autre, href="../" + autre + "/"))
 
+    def test_retour_au_site(self):
+        for fichier in SITE.rglob("*.html"):
+            with self.subTest(fichier=fichier):
+                accueil = "https://digital-cleanup-day.fr/" + ("en/" if fichier.parent.name == "en" else "")
+                self.assertTrue(Page(fichier).trouver("a", href=accueil))
+
+    def test_menu_des_courtiers(self):
+        liens = {a["href"] for a in Page(SITE / "fr/courtiers/index.html").trouver("a")}
+        self.assertLessEqual({"../#parcours", "../#comptes", "./", "#suivi", "../#propos", "../../en/"}, liens)
+
     def test_plan_du_site(self):
         racine = ElementTree.parse(SITE / "sitemap.xml").getroot()
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
