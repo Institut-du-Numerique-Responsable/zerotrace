@@ -1,6 +1,6 @@
 export default {
-  conversations: "Eliminare le conversazioni",
-  memoire: "Cancellare la memoria",
+  conversations: "Elimina le conversazioni",
+  memoire: "Cancella la memoria",
   avertissement: "L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.",
   ouvrir: "Apri",
   source: "Leggi la guida",
