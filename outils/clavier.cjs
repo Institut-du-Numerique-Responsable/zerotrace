@@ -52,6 +52,10 @@ async function tester(page, url, langue, largeur) {
   await touche("Enter");
   await focus("#comptes");
   await touche("Tab");
+  if (langue === "fr") {
+    await focus('#comptes a[href="https://digital-cleanup-day.fr/zero-trace/fr/tri.html"]');
+    await touche("Tab");
+  }
   await focus("#recherche");
   await touche("Space");
   assert.equal(await page.locator("#liste li").count(), 2);
