@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Effacer mes données · Zéro Trace</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="registre.js"></script><script defer src="app.js"></script></head>
+<body><header><a href="../">← Zéro Trace</a><a href="#suivi">Mon suivi</a></header>
+<main><small>LIBROUBLI &nbsp; / &nbsp; UNION EUROPÉENNE</small>
+<h1>Effacer mes données chez les courtiers</h1>
+<p>Prépare une demande à la fois, sans compte. Tes saisies restent sur cet appareil. Le serveur peut voir ton adresse IP. Ta messagerie et le destinataire verront les informations que tu leur confies.</p>
+<noscript>Active JavaScript pour préparer ta lettre.</noscript>
+<section><h2>1. Choisir un courtier</h2>
+<p>Contacte uniquement les sociétés qui ont probablement tes données. Tu évites ainsi de les communiquer à de nouveaux acteurs.</p>
+<label>Rechercher un nom ou un domaine<input id="q" type="search" autocomplete="off"></label>
+<label>Activité<select id="cat"><option value="">Toutes les activités</option><option value="marketing">Marketing</option><option value="b2b_contacts">Contacts professionnels</option><option value="people_search">Recherche de personnes</option></select></label>
+<label>Destinataire<select id="choix"></select></label>
+<div id="fiche" aria-live="polite"></div></section>
+<section id="profil" hidden><h2>2. Préparer ma lettre</h2>
+<p>Utilise uniquement les informations déjà connues du courtier. Tu peux modifier la lettre avant de la transmettre.</p>
+<label>Nom et prénom<input id="nom" maxlength="120" autocomplete="off"></label>
+<label>Adresse électronique concernée<input id="mail" type="email" required autocomplete="off" maxlength="254"></label>
+<button id="generer">Préparer la demande</button> <span role="alert" id="erreur"></span>
+<div id="lettre" hidden><h2>3. Relire et transmettre</h2>
+<p id="dest"></p><label>Lettre modifiable<textarea id="texte" rows="12" spellcheck="false"></textarea></label>
+<button id="copier">Copier la lettre</button> <button id="ouvrir">Ouvrir ma messagerie</button>
+<p id="info" role="status"></p>
+<p>La copie reste dans ton presse-papiers. L’ouverture de ta messagerie transmet le brouillon à ton application de courrier. Vérifie le destinataire et le texte avant l’envoi.</p>
+<button id="envoye">Je confirme avoir envoyé la demande</button></div></section>
+<section id="suivi"><h2>Mon suivi</h2>
+<label><input type="checkbox" id="garder"> Conserver le suivi sur cet appareil</label>
+<p>Seuls les courtiers, dates et états sont mémorisés si tu coches cette case. Les autres utilisateurs de ce navigateur et les scripts du même domaine pourraient y accéder. Décocher supprime la sauvegarde.</p>
+<div id="liste"></div><p role="status" id="etat"></p>
+<button id="effacer">Effacer mes saisies et mon suivi</button></section>
+<footer>Registre adapté de <a href="https://github.com/gridboy/libroubli/tree/68e45b5ae9ffba142a222c301701eb0b3d44d0bf">Libroubli</a> · <a href="licence.txt">EUPL 1.2</a> · <a href="credits.txt">Crédits</a></footer>
+</main></body></html>
