@@ -60,42 +60,57 @@
 <main id="contenu">
 <div class="hero"><div class="wrap">
 <h1>Effacer mes données revendues</h1>
-<p>Des entreprises, les « courtiers en données », revendent ton nom ou ton adresse. Remplis ce formulaire : il écrit ta lettre, puis tu l’envoies.</p>
+<p>Des entreprises, les « courtiers en données », revendent ton nom ou ton adresse. Cherche où tu apparais, puis demande-leur de tout effacer.</p>
 </div></div>
 <div class="wrap formulaire">
 <noscript>Active JavaScript pour préparer ta lettre.</noscript>
-<section id="demande"><h2>1. Remplis ces trois cases</h2>
-<div class="champ"><label for="choix">Entreprise à contacter</label>
-<p class="info" id="aide-choix">Exemple : PagesJaunes</p>
-<select id="choix" aria-describedby="aide-choix erreur"></select></div>
+<section id="recherche"><h2>1. Cherche ton nom dans les annuaires</h2>
 <div class="duo">
-<div class="champ"><label for="nom">Ton nom et prénom</label>
+<div class="champ"><label for="nom">Ton prénom et ton nom</label>
 <p class="info" id="aide-nom">Exemple : Camille Martin</p>
-<input id="nom" maxlength="120" autocomplete="name" aria-describedby="aide-nom erreur"></div>
-<div class="champ"><label for="mail">Ton adresse e-mail</label>
-<p class="info" id="aide-mail">Exemple : camille.martin@example.org</p>
-<input id="mail" type="email" required autocomplete="email" maxlength="254" aria-describedby="aide-mail erreur"></div>
+<input id="nom" maxlength="120" autocomplete="name" aria-describedby="aide-nom oubli"></div>
+<div class="champ"><label for="ville">Ta ville</label>
+<p class="info" id="aide-ville">Exemple : Lyon</p>
+<input id="ville" maxlength="80" autocomplete="address-level2" aria-describedby="aide-ville"></div>
 </div>
-<p role="alert" id="erreur"></p>
-<button id="generer">Écrire ma lettre</button>
-<p class="info">Donne seulement l’adresse que l’entreprise connaît déjà. Libroubli prépare la lettre dans ton navigateur, gratuitement et sans compte. Ton nom et ton adresse restent sur cet appareil jusqu’à ton envoi. Le serveur peut voir ton adresse IP.</p>
-<div id="fiche" aria-live="polite"></div>
-<details><summary>Quelle entreprise choisir ?</summary>
-<ul>
-<li><strong>Annuaires et recherche de personnes.</strong> Ton nom, ton adresse ou ton téléphone apparaissent en ligne. Exemples : PagesJaunes, Infobel, Truecaller.</li>
-<li><strong>Contacts professionnels.</strong> On te démarche sur ton e-mail ou ton téléphone de travail. Exemples : Kompass, Lusha.</li>
-<li><strong>Publicité.</strong> Beaucoup de ces entreprises te suivent par des cookies, sans connaître ton nom : ta lettre peut rester sans effet. Exemples : Criteo, Taboola.</li>
-</ul>
-<p>Tu hésites ? N’écris pas. Tu donnerais ton adresse à une entreprise qui ne l’a peut-être pas.</p></details>
-<details><summary id="voir">Voir un exemple de lettre</summary><p id="exemple"></p></details>
+<p class="alerte" role="alert" id="oubli"></p>
+<ul id="annuaires"></ul>
+<p class="info">L’annuaire que tu ouvres voit le nom que tu cherches. Si tu ne trouves rien, d’autres fichiers peuvent quand même te citer : les entreprises de publicité ne publient pas les leurs.</p>
 </section>
-<section id="lettre" hidden><h2>2. Relis ta lettre et envoie-la</h2>
+<section id="demande"><h2>2. Prépare ta lettre</h2>
+<div class="champ"><label for="mail">Adresse e-mail pour recevoir les réponses</label>
+<p class="info" id="aide-mail">Exemple : camille.effacement@example.org</p>
+<input id="mail" type="email" required autocomplete="email" maxlength="254" aria-describedby="aide-mail erreur"></div>
+<details><summary>Comment éviter de donner mon adresse habituelle ?</summary>
+<p>Crée un second compte e-mail, gratuit, chez ton fournisseur ou un autre. Sers-t’en seulement pour ces demandes et envoie ta lettre depuis ce compte.</p>
+<p>Évite les adresses jetables : elles expirent avant la réponse, qui peut prendre un mois.</p></details>
+<div class="champ"><label for="connue">Adresse e-mail que ces entreprises connaissent peut-être (facultatif)</label>
+<p class="info" id="aide-connue">Exemple : camille.martin@example.org. Elle aide à te retrouver, mais toutes les entreprises choisies la verront.</p>
+<input id="connue" type="email" maxlength="254" aria-describedby="aide-connue erreur"></div>
+<fieldset><legend>À qui écrire ?</legend>
+<label><input type="radio" name="cible" id="cochees" checked> Aux annuaires où je me suis trouvé, cochés à l’étape 1</label>
+<label><input type="radio" name="cible" id="toutes"> <span id="compte"></span></label>
+<label><input type="radio" name="cible" id="une"> À une seule entreprise</label>
+<div id="seule" hidden><label for="choix">Entreprise</label>
+<select id="choix" aria-describedby="erreur"></select>
+<div id="fiche" aria-live="polite"></div></div>
+<p class="info" id="prudence" hidden>Toutes liront ton nom et ton adresse de réponse, même celles qui ne te connaissaient pas. Beaucoup d’entreprises de publicité te suivent par des cookies, sans ton nom : ta lettre peut rester sans effet chez elles.</p>
+</fieldset>
+<p class="alerte" role="alert" id="erreur"></p>
+<button id="generer">Écrire ma lettre</button>
+<p class="info">Libroubli prépare la lettre dans ton navigateur, gratuitement et sans compte. Le serveur peut voir ton adresse IP, pas ce que tu écris.</p>
+<details><summary>Voir un exemple de lettre</summary><p id="exemple"></p></details>
+</section>
+<section id="lettre" hidden><h2>3. Relis et envoie</h2>
 <p id="dest"></p>
 <label for="texte">Ta lettre, que tu peux modifier</label><textarea id="texte" rows="12" spellcheck="false"></textarea>
-<button id="ouvrir">Ouvrir ma messagerie</button> <button id="copier">Copier la lettre</button> <a id="externe" href="#demande" target="_blank" rel="noopener noreferrer"></a>
+<button id="ouvrir">Ouvrir ma messagerie</button> <button id="copier">Copier la lettre</button> <button id="adresses">Copier les adresses</button>
 <p id="info" role="status"></p>
-<p>Vérifie le destinataire et le texte avant d’envoyer. L’entreprise a en principe un mois pour te répondre.</p>
-<button id="envoye">C’est envoyé, ajouter à mon suivi</button></section>
+<p id="conseil">Vérifie le compte qui envoie et les destinataires. Si tu colles les adresses toi-même, mets-les en copie cachée (Cci).</p>
+<button id="envoye">C’est envoyé, ajouter à mon suivi</button>
+<div id="formulaires"><h3>Par formulaire en ligne</h3>
+<p>Ces entreprises n’acceptent pas l’e-mail. Copie ta lettre, ouvre le formulaire et colle-la.</p>
+<ul id="liens"></ul></div></section>
 <section id="suivi"><h2>Mon suivi</h2>
 <label><input type="checkbox" id="garder"> Conserver le suivi sur cet appareil</label>
 <p>Coche cette case pour retrouver ta liste à ta prochaine visite. Ton navigateur garde le nom des entreprises, les dates et les états, jamais ta lettre ni ton adresse. Évite sur un ordinateur partagé. Décoche pour supprimer la sauvegarde.</p>

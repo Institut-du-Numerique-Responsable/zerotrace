@@ -33,7 +33,7 @@ Ces captures montrent une simulation. Cocher une étape ne supprime aucune donn�
 
 ## Demander un effacement avec Libroubli
 
-Le parcours [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) est disponible en français avec JavaScript. Les 40 fiches sélectionnées signalent des sociétés qui ciblent l’Union européenne, quel que soit leur siège. Choisissez un destinataire, relisez la lettre puis envoyez-la depuis votre messagerie ou utilisez le formulaire du courtier.
+Le parcours [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) est disponible en français avec JavaScript. Les 40 fiches sélectionnées signalent des sociétés qui ciblent l’Union européenne, quel que soit leur siège. Cherchez d’abord votre nom dans quatre annuaires. Écrivez ensuite à ceux où vous figurez, aux 40 sociétés ou à une seule. Un seul e-mail, en copie cachée, suffit pour 32 sociétés ; les 8 autres ont un formulaire.
 
 La saisie reste dans le navigateur. Le suivi facultatif des demandes peut survivre au rechargement. Il est indépendant du bilan du guide. Pour tester en local, ouvrez [le module](http://127.0.0.1:8000/fr/courtiers/) après le démarrage du serveur. Le fichier autonome seul ne contient pas ce module.
 

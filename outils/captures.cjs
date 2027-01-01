@@ -31,11 +31,11 @@ const assert = require("node:assert/strict");
     await capturer("bilan", "#resume");
 
     await page.goto("http://127.0.0.1:8000/fr/courtiers/");
-    await page.locator("#choix").selectOption("criteo");
     await page.mouse.move(0, 0);
-    await capturer("courtiers", "#demande");
+    await capturer("courtiers", "#recherche");
     await page.locator("#nom").fill("Camille Exemple");
     await page.locator("#mail").fill("camille@example.org");
+    await page.locator("#toutes").check();
     await page.locator("#generer").click();
     await page.locator("#texte").blur();
     await capturer("lettre", "#lettre");

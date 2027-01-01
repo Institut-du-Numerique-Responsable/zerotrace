@@ -37,11 +37,14 @@ Pour recommencer, choisis « Effacer mon bilan », puis « Effacer le bilan ». 
 
 Dans le guide français en ligne, ouvre [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript. Il concerne les « courtiers en données », des entreprises qui collectent et revendent des informations personnelles.
 
-1. Choisis une entreprise qui détient probablement tes données. La liste les range en trois groupes : annuaires, contacts professionnels, publicité. Sa présence dans la liste ne prouve pas qu’elle te connaît.
-2. Lis les notes sous le formulaire et vérifie le destinataire sur la page indiquée. Si le contact paraît douteux, arrête-toi. Évite de révéler de nouvelles informations à l’entreprise.
-3. Écris ton nom et l’adresse e-mail que l’entreprise connaît. Chaque case porte un exemple. Choisis « Écrire ma lettre ». Relis la lettre et adapte-la.
-4. Pour un courriel, choisis « Ouvrir ma messagerie ». Vérifie le compte expéditeur, le destinataire et la fin du texte avant d’envoyer. Si rien ne s’ouvre ou si la lettre est trop longue, copie le texte dans un nouveau message. Pour un formulaire, copie la lettre, choisis « Ouvrir le formulaire de… » et remplis les champs sur le site de l’entreprise.
-5. Une fois la demande transmise, choisis « C’est envoyé, ajouter à mon suivi ». Cette action sert uniquement à mettre ton suivi à jour. Quand le courtier confirme l’effacement, choisis « Effacement confirmé ».
+1. Écris ton nom et ta ville, puis ouvre chaque annuaire. PagesJaunes et Yasni reçoivent ton nom dans le lien. Sur Pappers et Societe.com, tape-le toi-même. Coche « J’y suis » quand tu te trouves. Ne rien trouver ne prouve pas que tu n’es dans aucun fichier.
+2. Donne une adresse e-mail pour les réponses. Un second compte, réservé à ces demandes, protège ton adresse habituelle. Évite les adresses jetables : elles expirent avant la réponse. Tu peux ajouter l’adresse que les entreprises connaissent, mais toutes celles que tu choisis la verront.
+3. Choisis à qui écrire : les annuaires cochés, les 40 entreprises de la liste, ou une seule. Une entreprise qui ne te connaissait pas apprend ton nom et ton adresse de réponse en lisant ta lettre.
+4. Choisis « Écrire ma lettre » et relis-la. « Ouvrir ma messagerie » prépare un seul e-mail, avec les entreprises en copie cachée. Vérifie le compte expéditeur avant d’envoyer. Si rien ne s’ouvre, copie la lettre et les adresses, et colle les adresses en copie cachée (Cci).
+5. Huit entreprises n’acceptent que leur formulaire en ligne. Ouvre chaque lien et colle ta lettre.
+6. Après chaque envoi, choisis « C’est envoyé ». Ce bouton met seulement ton suivi à jour. Quand une entreprise confirme l’effacement, choisis « Effacement confirmé ».
+
+Pappers et Societe.com reprennent des registres officiels : ils peuvent refuser d’effacer ces données.
 
 ### Retrouver ou effacer ton suivi
 
