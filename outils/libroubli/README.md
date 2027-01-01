@@ -39,7 +39,7 @@ python3 verifier.py
 (cd ../.. && npm ci && npm test)
 ```
 
-Le premier test simule le navigateur. Le second ouvre le fichier local sur écran étroit, contrôle les requêtes pendant la saisie, le suivi et sa suppression. En préversion HTTPS, vérifier aussi les liens, le stockage bloqué, la copie et le brouillon avec des données fictives. Fermer le brouillon sans envoyer.
+Le premier test simule le navigateur et fait partie de `npm test`. Le second ouvre le fichier local sur écran étroit, contrôle les requêtes pendant la saisie, le suivi dans deux onglets et sa suppression. GitHub lance les deux à chaque PR. Une fois la page en ligne, vérifier aussi les liens, le stockage bloqué, la copie et le brouillon avec des données fictives. Fermer le brouillon sans envoyer.
 
 ## Livrer sur Rise
 

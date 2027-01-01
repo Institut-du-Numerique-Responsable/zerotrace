@@ -17,9 +17,9 @@ Zero Trace helps you delete chats, review what ChatGPT, Claude and Mistral remem
 
 The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Europe](https://isit-europe.org/) maintain this free, open source guide for [Digital Cleanup Day](https://digital-cleanup-day.fr/). It complements [Boîte Nette](https://boitenette.institutnr.org/), which helps you clean up your inbox.
 
-[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English, French, German, Dutch, Spanish and Italian. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
+[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English, French, German, Dutch, Spanish and Italian. You can also run the guide locally without a Zero Trace account. The data broker tool is in French only. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
 
-[User guide in French](docs/guide.md) · [Publishing and SEO in French](docs/publication.md) · [Contributing](CONTRIBUTING.md)
+In French: [User guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Publishing and SEO](docs/publication.md) · [Deployment](docs/deploiement.md) · [Contributing](CONTRIBUTING.md)
 
 ## Screenshots
 
@@ -49,7 +49,7 @@ Run this command from the repository root with Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Open the [language selector](http://127.0.0.1:8000/), the [English guide](http://127.0.0.1:8000/en/) or the [French guide](http://127.0.0.1:8000/fr/). Check one step in each section and open “My progress”. You can do this without deleting anything. Press Ctrl + C to stop the server.
+Open the [language selector](http://127.0.0.1:8000/), the [English guide](http://127.0.0.1:8000/en/) or another language: [fr](http://127.0.0.1:8000/fr/), [de](http://127.0.0.1:8000/de/), [nl](http://127.0.0.1:8000/nl/), [es](http://127.0.0.1:8000/es/), [it](http://127.0.0.1:8000/it/). Check one step in each section and open “My progress”. You can do this without deleting anything. Press Ctrl + C to stop the server.
 
 ### Take the guide offline
 
@@ -74,7 +74,7 @@ Open `zero-trace.html` in your browser. Provider websites and help pages still r
 
 Run `npm run prerendu` whenever you edit the assistant registry. This puts the instructions in the six HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
 
-The browser loads all three service files at once. Selecting an assistant makes no further request. Serve only `site/`. The proposed email service in `server/` uses the Unlock My Data SDK and runs separately from the guide when tested.
+The browser loads all three service files at once. Selecting an assistant makes no further request. Serve only `site/`. The proposed email service in `server/` uses the Unlock My Data SDK. It is not deployed, and the guide does not call it.
 
 ## Check a change
 
@@ -87,7 +87,7 @@ npm run fraicheur
 python3 outils/referencement.py zero-trace.html
 ```
 
-The [Guide workflow](.github/workflows/guide.yml) also checks the Rust export, keyboard navigation, contrast, HTML and CSS. Manual checks on phones and with a screen reader are still needed. See the [test plan in French](docs/conception/premiere-version.md).
+The [Guide workflow](.github/workflows/guide.yml) also checks the Rust export, keyboard navigation, loading failures, the 40 broker entries, contrast, HTML and CSS. Each month, the [review-date workflow](.github/workflows/fraicheur.yml) flags instructions that need another look. Manual checks on phones and with a screen reader are still needed. See the [test plan in French](docs/conception/premiere-version.md).
 
 ## Under discussion
 
@@ -102,6 +102,6 @@ The [initial design](docs/conception/2026-12-20-conception.md) also covers socia
 
 ## Contributing
 
-To add a service, update a procedure or add a translation, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To add a service, update a procedure or add a language, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The Poppins font comes from the INR Digital Cleanup Day project. See the [font licence](site/fonts/Poppins-OFL.txt).

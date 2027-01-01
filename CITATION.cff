@@ -9,6 +9,8 @@ authors:
   - name: "Institut du Numérique Responsable"
   - name: "ISIT Europe"
 license: EUPL-1.2
+url: "https://digital-cleanup-day.fr/zero-trace/"
+repository-code: "https://github.com/Institut-du-Numerique-Responsable/zerotrace"
 keywords:
   - "Digital Cleanup Day"
   - "numérique responsable"

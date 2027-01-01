@@ -1,19 +1,21 @@
 # Première version de Zéro Trace
 
-Pour le Digital Cleanup Day, nous proposons de commencer par les assistants IA. Une personne doit pouvoir retrouver ses conversations et sa mémoire, comprendre ce qu’elle risque de perdre et choisir ce qu’elle souhaite effacer. Elle garde la main sur son compte.
+État au 1er janvier 2027 : le guide est en ligne en six langues, avec les assistants IA, les comptes oubliés et, en français, les courtiers en données. Les cases ci-dessous restent à cocher par une personne.
+
+Pour le Digital Cleanup Day, nous avons commencé par les assistants IA. Une personne doit pouvoir retrouver ses conversations et sa mémoire, comprendre ce qu’elle risque de perdre et choisir ce qu’elle souhaite effacer. Elle garde la main sur son compte.
 
 Le guide reprend les six gestes du registre. Il charge les trois fiches à l’ouverture de la page pour que le serveur ne puisse pas déduire du téléchargement quel assistant la personne a choisi. Le navigateur oublie les coches au rechargement. Elles décrivent ce que la personne a fait. Seul l’éditeur peut confirmer l’effacement sur ses serveurs.
 
-## Essayer le guide avant de le publier
+## Essayer le guide
 
 Suivre les [instructions de lancement](../../README.fr.md). Pour contrôler les libellés, s’arrêter avant le bouton qui supprime les données.
 
-- [ ] Relire chaque procédure en français et en anglais, sur ordinateur puis sur téléphone. Préciser dans la fiche le support, la langue et la dernière étape que l’on a pu vérifier. Les notes actuelles signalent plusieurs libellés à confirmer.
+- [ ] Suivre chaque procédure sur ordinateur puis sur téléphone. L’équipe a lu les libellés de ChatGPT à l’écran le 20 décembre 2026. Ceux de Claude et de Mistral viennent de l’aide des éditeurs (`verifieSur: documentation`).
+- [ ] Faire relire l’allemand, le néerlandais, l’espagnol et l’italien par des personnes dont c’est la langue, et relever le nom des boutons dans ces langues. Le guide les cite en anglais.
 - [ ] Vérifier les liens directs et les liens d’aide pour chaque assistant. Si l’éditeur change ses menus, indiquer comment atteindre le réglage depuis l’accueil.
 - [ ] À 320 pixels de large et à 200 % de zoom, vérifier que les consignes restent lisibles. Parcourir le guide au clavier et écouter les changements de progression avec un lecteur d’écran.
 - [ ] Cocher une étape, changer d’assistant et revenir. Vérifier que la coche appartient au bon assistant. Recharger la page pour effacer le bilan.
-- [ ] Vérifier la charte du Digital Cleanup Day avec l’équipe et valider l’adresse publique. Servir uniquement le dossier `site/`.
-- [ ] Désigner une personne qui lancera `npm run fraicheur` chaque mois et signalera les fiches à revoir.
+- [ ] Désigner une personne qui recevra l’alerte mensuelle de GitHub et reverra les fiches signalées.
 
 La conception prévoit aussi la suppression des fichiers. Pour chaque assistant, vérifier où l’éditeur conserve les fichiers après la suppression d’une conversation avant de rédiger les consignes. Pour les réseaux sociaux, commencer par un service que l’équipe peut vérifier sur les deux supports.
 
