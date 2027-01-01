@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Mes comptes · Zéro Trace</title>
+<link rel="stylesheet" href="tri.css">
+</head><body>
+<main>
+<a href="./#comptes">Retour au guide</a>
+<strong>ZÉRO TRACE　 /　 ESSAI</strong>
+<h1>Retrouve tes comptes oubliés</h1>
+<p>Repère les services auxquels tu as pu t’inscrire. Tu décides ensuite lesquels garder ou fermer.</p>
+<section>
+<button class="primary" id="demo">Essayer avec 3 services fictifs</button>
+<p>Ou choisis des courriels enregistrés sur ton appareil. Dans ta messagerie, ouvre le menu d’un message et cherche « Télécharger le message » ou « Enregistrer sous ». Sélectionne plusieurs fichiers .eml à la fois.</p>
+<input aria-label="Courriels au format eml" type="file" multiple accept=".eml" id="files">
+<small>Seuls les débuts des fichiers sont lus sur cet appareil pour repérer les expéditeurs et les objets. Aucun transfert. Un nouvel essai remplace le tri en cours. Fermer la page efface le tri.</small>
+</section>
+<p role="status" id="status"></p>
+<div id="list"></div>
+<button id="clear" hidden>Effacer mon tri</button>
+</main>
+<script src="tri.js"></script></body></html>
