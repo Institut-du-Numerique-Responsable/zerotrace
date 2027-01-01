@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Effacer ses données chez les courtiers | Libroubli · Zéro Trace</title>
 <meta name="description" content="Prépare gratuitement une demande d’effacement RGPD auprès d’un courtier en données. Avec Libroubli, rédige ta lettre dans ton navigateur, sans compte.">
 <link rel="canonical" href="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">
@@ -35,9 +35,10 @@
   }
 }
 </script>
+<link rel="stylesheet" href="../../guide.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="registre.js"></script><script defer src="app.js"></script></head>
-<body><header>
+<body><header class="wrap">
 <a class="marque" href="../">Zéro Trace</a>
 <nav aria-label="Navigation principale">
 <a href="https://digital-cleanup-day.fr/">← Digital Cleanup Day</a>
@@ -48,9 +49,13 @@
 <a href="../#propos">À propos</a>
 <a lang="en" hreflang="en" href="../../en/">English</a>
 </nav></header>
-<main><small>LIBROUBLI &nbsp; / &nbsp; UNION EUROPÉENNE</small>
+<main>
+<div class="hero"><div class="wrap">
+<p class="kicker">Libroubli · Union européenne</p>
 <h1>Effacer mes données chez les courtiers</h1>
 <p>Les courtiers en données collectent et revendent des informations personnelles. Avec Libroubli, prépare gratuitement une demande d’effacement au titre du RGPD, sans compte. Relis ta lettre puis envoie-la depuis ta messagerie ou le formulaire du courtier.</p>
+</div></div>
+<div class="wrap formulaire">
 <p>Tes saisies restent sur cet appareil. Le serveur peut voir ton adresse IP. Ta messagerie et le destinataire verront les informations que tu leur confies.</p>
 <noscript>Active JavaScript pour préparer ta lettre.</noscript>
 <section><h2>1. Choisir un courtier</h2>
@@ -75,5 +80,6 @@
 <p>Seuls les courtiers, dates et états sont mémorisés si tu coches cette case. Les autres utilisateurs de ce navigateur et les scripts du même domaine pourraient y accéder. Décocher supprime la sauvegarde.</p>
 <div id="liste"></div><p role="status" id="etat"></p>
 <button id="effacer">Effacer mes saisies et mon suivi</button></section>
-<footer>Registre adapté de <a href="https://github.com/gridboy/libroubli/tree/68e45b5ae9ffba142a222c301701eb0b3d44d0bf">Libroubli</a> · <a href="licence.txt">EUPL 1.2</a> · <a href="credits.txt">Crédits</a></footer>
-</main></body></html>
+</div>
+</main>
+<footer class="wrap"><span>Registre adapté de <a href="https://github.com/gridboy/libroubli/tree/68e45b5ae9ffba142a222c301701eb0b3d44d0bf">Libroubli</a> · <a href="licence.txt">EUPL 1.2</a> · <a href="credits.txt">Crédits</a></span></footer></body></html>

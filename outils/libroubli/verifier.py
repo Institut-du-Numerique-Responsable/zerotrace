@@ -7,7 +7,8 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('request',lambda r: requests.append(r.url))
     p.goto(Path('../../site/fr/courtiers/index.html').resolve().as_uri())
-    assert len(requests)==4,requests
+    # Page, deux styles, deux scripts, image et police : rien hors du site.
+    assert len(requests)==7 and all(r.startswith('file:') for r in requests),requests
     requests.clear()
     ids=p.eval_on_selector_all('#choix option','opts=>opts.map(o=>o.value).filter(Boolean)')
     assert len(ids)==40

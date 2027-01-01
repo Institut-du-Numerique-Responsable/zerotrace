@@ -8,6 +8,8 @@ async function tester(page, url, langue, largeur) {
   await page.goto(url);
   await page.locator("#choix button").first().waitFor();
   await page.evaluate(() => document.fonts.ready);
+  const menu = await page.locator("header").boundingBox();
+  assert.ok(menu.height <= 190, `menu trop haut : ${menu.height} px`);
   const touche = (t) => page.keyboard.press(t);
   const focus = async (selecteur) => assert.equal(
     await page.evaluate(s => document.activeElement.matches(s), selecteur), true, selecteur
