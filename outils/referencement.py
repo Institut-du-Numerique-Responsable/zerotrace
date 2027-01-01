@@ -159,6 +159,13 @@ class Referencement(unittest.TestCase):
         self.assertIn("courtiers en données", courtiers.split("<h1>")[1].split("</div>")[0])
         self.assertTrue(Page(SITE / "fr/courtiers/index.html").trouver("link", href="../../guide.css"))
 
+    def test_sans_tiret_cadratin(self):
+        racine = SITE.parent
+        textes = [f for motif in ("*.html", "*.js", "*.json", "*.css") for f in SITE.rglob(motif)]
+        for fichier in [*textes, *racine.glob("*.md"), *(racine / "docs").rglob("*.md"), *(racine / "presentation").glob("*.html")]:
+            with self.subTest(fichier=fichier):
+                self.assertNotIn(chr(0x2014), fichier.read_text(encoding="utf-8"))
+
     def test_plan_du_site(self):
         racine = ElementTree.parse(SITE / "sitemap.xml").getroot()
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
