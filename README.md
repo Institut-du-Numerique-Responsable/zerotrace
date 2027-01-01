@@ -39,7 +39,7 @@ The tool prepares the letter in your browser. Optional tracking can persist acro
 
 After starting the local server, open [the broker tool](http://127.0.0.1:8000/fr/courtiers/). The standalone HTML file does not include it.
 
-Further reading in French — [User guide](docs/guide.md) · [Privacy](docs/confidentialite.md) · [Architecture and email](docs/architecture.md) · [Registry updates](outils/libroubli/README.md)
+Further reading in French: [User guide](docs/guide.md) · [Privacy](docs/confidentialite.md) · [Architecture and email](docs/architecture.md) · [Registry updates](outils/libroubli/README.md)
 
 ## Try the guide locally
 

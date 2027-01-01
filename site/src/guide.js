@@ -103,7 +103,7 @@ function procedure(service, geste, perime) {
     actualiser(service);
   });
   const label = element("label");
-  const precision = element("span", " — " + texte[geste.id]);
+  const precision = element("span", " : " + texte[geste.id]);
   precision.className = "sr";
   label.append(caseACocher, texte.fait, precision);
   article.append(reference, label);
