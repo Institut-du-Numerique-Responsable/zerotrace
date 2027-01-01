@@ -1,6 +1,6 @@
 // The two functions the INR implements with its own SMTP server.
-// Each one must reject when the email could not be handed over: callers rely on
-// it to avoid marking a request as sent.
+// For deletion requests, return a messageId on acceptance. Throw DeliveryRefusal
+// (sending.js) only for a definite rejection. Any other error needs human review.
 
 /**
  * Sends the code that proves the address belongs to the person.
