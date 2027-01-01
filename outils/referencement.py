@@ -111,6 +111,13 @@ class Referencement(unittest.TestCase):
                 accueil = "https://digital-cleanup-day.fr/" + ACCUEILS.get(fichier.parent.name, "")
                 self.assertTrue(Page(fichier).trouver("a", href=accueil))
 
+    def test_pages_legales(self):
+        for fichier in SITE.rglob("*.html"):
+            with self.subTest(fichier=fichier):
+                accueil = "https://digital-cleanup-day.fr/" + ACCUEILS.get(fichier.parent.name, "")
+                for page in ("mentions-legales/", "confidentialite/", "cookies/", "accessibilite/"):
+                    self.assertTrue(Page(fichier).trouver("a", href=accueil + page), page)
+
     def test_menu_des_courtiers(self):
         liens = {a["href"] for a in Page(SITE / "fr/courtiers/index.html").trouver("a")}
         self.assertLessEqual({"../#parcours", "../#comptes", "./", "#suivi", "../#propos", *(f"../../{l}/" for l in LANGUES)}, liens)
