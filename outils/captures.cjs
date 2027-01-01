@@ -13,11 +13,12 @@ const assert = require("node:assert/strict");
     await page.locator("#choix button").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     async function capturer(nom, selecteur, fin) {
+      await page.evaluate(() => window.scrollTo(0, 0));
       const debut = await page.locator(selecteur).boundingBox();
       const dernier = fin ? await page.locator(fin).boundingBox() : debut;
       const clip = {x: debut.x - 12, y: debut.y - 12, width: debut.width + 24,
         height: dernier.y + dernier.height - debut.y + 24};
-      await page.screenshot({clip, path: dossier + "/" + nom + ".png"});
+      await page.screenshot({fullPage: true, clip, path: dossier + "/" + nom + ".png"});
     }
     await page.getByRole("button", {name: "Claude", exact: true}).focus();
     await page.keyboard.press("Space");
