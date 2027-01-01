@@ -1,11 +1,10 @@
 <p align="center">
-  <a href="https://institutnr.org"><img src="docs/images/logo-inr.webp" alt="Institut du Numérique Responsable" height="72"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://isit-europe.org"><img src="docs/images/logo-isit.png" alt="ISIT Europe" height="72"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://digital-cleanup-day.fr"><img src="docs/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="72"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://les-enovateurs.com"><img src="docs/images/logo-enovateurs.svg" alt="Les e-novateurs" height="72"></a>
+  <a href="https://digital-cleanup-day.fr/"><img src="site/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="54"></a>
+  <a href="https://www.worldcleanupday.fr/"><img src="site/images/logo-world-cleanup-day-france.webp" alt="World Cleanup Day France" height="54"></a>
+  <a href="https://les-enovateurs.com/"><img src="site/images/logo-enovateurs.svg" alt="Les e-novateurs" height="54"></a>
+  <a href="https://institutnr.org/"><img src="site/images/logo-inr.webp" alt="Institut du Numérique Responsable, France" height="54"></a>
+  <a href="https://isit-be.org/"><img src="site/images/logo-isit-belgique.webp" alt="ISIT Belgium" height="54"></a>
+  <a href="https://isit-ch.org/"><img src="site/images/logo-isit-suisse.webp" alt="ISIT Switzerland" height="54"></a>
 </p>
 
 # Zero Trace
@@ -20,7 +19,7 @@ Zero Trace is a free, open source tool for the [Digital Cleanup Day](https://dig
 
 ## Project status
 
-The first guide covers conversations and memory in ChatGPT, Claude and Mistral. Visitors make each change on their assistant’s website. Work on forgotten accounts has started in `server/`. Email delivery remains disabled.
+The guide covers conversations and memory in ChatGPT, Claude and Mistral. The forgotten accounts checklist helps visitors find sign-up emails and review subscriptions before closing an account. Visitors carry out these steps in their own inbox and on the providers’ websites. The printable summary stays in page memory. Email delivery from the INR server remains disabled.
 
 ### Try the guide
 
@@ -34,6 +33,15 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --di
 | Service registry | Format, validation rules and tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
 | Website | AI guide ready to try in English and French |
 | Release | Planned on `isit-europe.org`, exact address to decide |
+
+### Offline preview
+
+Use Rust to build a single file you can open in your browser without a server. It includes both languages and all images. Links to the providers and their help pages still require a connection.
+
+```sh
+rustc --edition 2021 outils/apercu.rs -o apercu
+./apercu > zero-trace.html
+```
 
 ## Repository layout
 
@@ -89,3 +97,5 @@ English and French come first. Texts, procedures and legal references sit in sep
 ## Contributing
 
 To add a service, update a procedure or add a translation, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The Poppins font comes from the INR Digital Cleanup Day project. See the [font licence](site/fonts/Poppins-OFL.txt).

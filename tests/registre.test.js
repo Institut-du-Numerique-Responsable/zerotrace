@@ -98,3 +98,13 @@ test("la date doit exister et ne pas dépasser le jour courant en UTC", () => {
     assert.match(erreurs(date).join(" "), /verifieLe/);
   }
 });
+
+test("les étapes françaises tutoient la personne, comme les pages du guide", () => {
+  for (const { fichier, gestes } of SERVICES) {
+    for (const { id, etapes } of gestes) {
+      for (const etape of etapes.fr) {
+        assert.doesNotMatch(etape, /\b(vous|votre|vos|\p{L}+ez)\b/iu, `${fichier}, ${id}`);
+      }
+    }
+  }
+});

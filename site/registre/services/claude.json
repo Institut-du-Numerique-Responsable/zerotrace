@@ -9,10 +9,10 @@
       "lien": "https://claude.ai/recents",
       "etapes": {
         "fr": [
-          "Affichez l'onglet des conversations (« Chats »).",
-          "Survolez une conversation, ouvrez son menu et choisissez « Select ».",
-          "Cliquez sur « Select all » en haut de la liste.",
-          "Cliquez sur « Delete », puis confirmez."
+          "Affiche l'onglet des conversations (« Chats »).",
+          "Survole une conversation, ouvre son menu et choisis « Select ».",
+          "Clique sur « Select all » en haut de la liste.",
+          "Clique sur « Delete », puis confirme."
         ],
         "en": [
           "Show the \"Chats\" tab.",
@@ -33,9 +33,9 @@
       "lien": "https://claude.ai/settings/personalization",
       "etapes": {
         "fr": [
-          "Repérez le réglage « Generate memory from chats ».",
-          "Cliquez sur son interrupteur, puis choisissez « Reset memory ».",
-          "Confirmez : tous les souvenirs sont supprimés, ceux des projets compris."
+          "Repère le réglage « Generate memory from chats ».",
+          "Clique sur son interrupteur, puis choisis « Reset memory ».",
+          "Confirme : tous les souvenirs sont supprimés, ceux des projets compris."
         ],
         "en": [
           "Find the \"Generate memory from chats\" setting.",

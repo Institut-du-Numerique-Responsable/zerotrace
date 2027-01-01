@@ -9,9 +9,9 @@
       "lien": "https://chat.mistral.ai/work",
       "etapes": {
         "fr": [
-          "Dans la liste des conversations, cliquez sur « Plus d'options » à côté d'un titre.",
-          "Choisissez la suppression, puis confirmez.",
-          "Répétez pour chaque conversation : aucune suppression groupée n'a été trouvée."
+          "Dans la liste des conversations, clique sur « Plus d'options » à côté d'un titre.",
+          "Choisis la suppression, puis confirme.",
+          "Répète pour chaque conversation : aucune suppression groupée n'a été trouvée."
         ],
         "en": [
           "In the conversation list, click the three-dot menu next to a title.",
@@ -30,9 +30,9 @@
       "lien": "https://chat.mistral.ai/knowledge",
       "etapes": {
         "fr": [
-          "Ouvrez la page « Apprentissages ».",
-          "Ouvrez le menu à trois points et choisissez de tout supprimer.",
-          "Confirmez. Désactiver les apprentissages ne supprime pas ceux déjà enregistrés."
+          "Ouvre la page « Apprentissages ».",
+          "Ouvre le menu à trois points et choisis de tout supprimer.",
+          "Confirme. Désactiver les apprentissages ne supprime pas ceux déjà enregistrés."
         ],
         "en": [
           "Open the \"Knowledge\" page.",

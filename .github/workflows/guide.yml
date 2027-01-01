@@ -1,0 +1,43 @@
+name: Guide
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exporter le guide autonome
+        run: |
+          rustc --edition 2021 --test outils/apercu.rs -o "$RUNNER_TEMP/test-export"
+          "$RUNNER_TEMP/test-export"
+          rustc --edition 2021 outils/apercu.rs -o "$RUNNER_TEMP/apercu"
+          "$RUNNER_TEMP/apercu" > zero-trace.html
+      - name: Vérifier le référencement des pages et le plan du site
+        run: python3 outils/referencement.py zero-trace.html
+      - name: Vérifier les parcours au clavier et les contrastes
+        run: |
+          npm install --prefix "$RUNNER_TEMP/guide" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1 axe-core@4.11.0
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/clavier.cjs
+      - name: Vérifier les pages avec Nu Html Checker
+        run: |
+          curl -fsSL --retry 2 https://github.com/validator/validator/releases/download/latest/vnu.jar -o "$RUNNER_TEMP/vnu.jar"
+          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only site/index.html site/fr/index.html site/en/index.html zero-trace.html
+          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only --css site/guide.css
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zero-trace
+          path: zero-trace.html
+          retention-days: 7

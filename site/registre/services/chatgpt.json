@@ -9,8 +9,8 @@
       "lien": "https://chatgpt.com/settings/data-controls",
       "etapes": {
         "fr": [
-          "Ouvrez « Gestion des données ».",
-          "Cliquez sur « Tout supprimer », puis confirmez."
+          "Ouvre « Gestion des données ».",
+          "Clique sur « Tout supprimer », puis confirme."
         ],
         "en": [
           "Open \"Data controls\".",
@@ -29,9 +29,9 @@
       "lien": "https://chatgpt.com/settings/personalization",
       "etapes": {
         "fr": [
-          "Ouvrez « Personnalisation ».",
-          "Sur la ligne « Mémoire de ChatGPT », cliquez sur « Gérer ».",
-          "Supprimez les souvenirs un par un, ou tous à la fois."
+          "Ouvre « Personnalisation ».",
+          "Sur la ligne « Mémoire de ChatGPT », clique sur « Gérer ».",
+          "Supprime les souvenirs un par un, ou tous à la fois."
         ],
         "en": [
           "Open \"Personalization\".",
