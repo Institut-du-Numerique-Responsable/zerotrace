@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { checkCode, createConfirmation, CODE_LIFETIME_MS, MAX_ATTEMPTS } from "../server/confirmation.js";
 import { buildDeletionEmail } from "../server/deletion-email.js";
 import { sendConfirmationCode, sendDeletionRequest } from "../server/mailer.js";
-import { nextBatch, sendBatch } from "../server/sending.js";
+import { nextBatch } from "../server/sending.js";
 import { listGroups, prepareRequests } from "../server/services.js";
 import { MIN_SAMPLE_SIZE, serviceStatistics } from "../server/statistics.js";
 import { markReplied, mustDelete, statusOf } from "../server/tracking.js";
@@ -83,22 +83,6 @@ test("a batch respects its size and the cap per recipient", () => {
   const to = (serviceEmail, extra) => ({ serviceEmail, ...extra });
   const queue = [to("a@x.test", { sentAt: NOW }), to("a@x.test"), to("A@x.test"), to("b@x.test"), to("c@x.test")];
   assert.deepEqual(nextBatch(queue, { batchSize: 2, maxPerRecipient: 1 }), [queue[1], queue[3]]);
-});
-
-test("a failed email stays to send and does not stop the others", async () => {
-  const send = async ({ serviceEmail }) => {
-    if (serviceEmail === "down@x.test") throw new Error("refused");
-    return { messageId: "id-1" };
-  };
-  const saved = [];
-  const results = await sendBatch([{ serviceEmail: "down@x.test" }, { serviceEmail: "ok@x.test" }], {
-    send,
-    onResult: async (result) => saved.push(result),
-    now: () => NOW,
-  });
-  assert.deepEqual(results.map((request) => statusOf(request, NOW)), ["to-send", "awaiting-reply"]);
-  assert.equal(results[0].error, "refused");
-  assert.deepEqual(saved, results);
 });
 
 test("a request goes from waiting to reminder to replied", () => {

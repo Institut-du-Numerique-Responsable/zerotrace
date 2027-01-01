@@ -5,10 +5,10 @@ export const REMINDER_AFTER_DAYS = 30;
 export const RETENTION_MONTHS = 6;
 export const UNCONFIRMED_LIFETIME_MS = DAY;
 
-/** "to-send", "awaiting-reply", "reminder-due" or "replied". */
+/** Only a recorded acceptance starts the reminder clock. */
 export function statusOf(request, now = Date.now()) {
   if (request.repliedAt) return "replied";
-  if (!request.sentAt) return "to-send";
+  if (request.sentAt == null) return request.delivery ?? "to-send";
   return now - request.sentAt >= REMINDER_AFTER_DAYS * DAY ? "reminder-due" : "awaiting-reply";
 }
 
