@@ -6,7 +6,7 @@ Tu peux essayer le guide sans ouvrir un compte chez un fournisseur. Les captures
 
 ## 1. Vérifier ce qu’un assistant garde en mémoire
 
-Ouvre « Assistants IA ». Choisis ChatGPT, Claude ou Mistral. Dans l’exemple, Claude est sélectionné et aucune des deux étapes n’est cochée.
+Ouvre « Effacer mes traces IA ». Choisis ChatGPT, Claude ou Mistral. Dans l’exemple, Claude est sélectionné et aucune des deux étapes n’est cochée.
 
 ![Le bouton Claude porte une coche. Le contour violet indique où se trouve le clavier.](../presentation/images/assistants.png)
 
@@ -17,7 +17,7 @@ Ouvre « Assistants IA ». Choisis ChatGPT, Claude ou Mistral. Dans l’exemple,
 
 ## 2. Retrouver un ancien compte
 
-Dans « Comptes oubliés », le guide te propose trois vérifications. Tu fais les recherches toi-même. Zéro Trace ne demande aucun accès à ta messagerie.
+Dans « Supprimer mes vieux comptes », le guide te propose trois vérifications. Tu fais les recherches toi-même. Zéro Trace ne demande aucun accès à ta messagerie.
 
 1. Cherche « bienvenue », « confirme ton adresse » ou « création de compte » dans tes courriels. Un message publicitaire seul ne prouve pas que tu as un compte.
 2. Rends-toi directement sur le site concerné. Vérifie les abonnements, les commandes en cours et les autres services qui dépendent de ce compte. Télécharge les documents utiles.
@@ -33,9 +33,9 @@ Choisis « Voir mon bilan ». La liste réunit les actions cochées dans les deu
 
 Pour recommencer, choisis « Effacer mon bilan », puis « Effacer le bilan ». Cela décoche les étapes dans le guide. Tu peux annuler avec Échap.
 
-## 4. Demander à un courtier d’effacer tes données
+## 4. Demander l’effacement de tes données revendues
 
-Dans le guide français en ligne, ouvre [Courtiers en données](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript.
+Dans le guide français en ligne, ouvre [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript.
 
 1. Recherche un nom ou un domaine, ou filtre par activité. Choisis une société qui détient probablement tes données. Sa présence dans le registre ne prouve pas qu’elle te connaît.
 2. Lis les notes et vérifie le destinataire sur la source officielle. Si le contact paraît douteux, arrête-toi. Évite de révéler de nouvelles informations à la société.

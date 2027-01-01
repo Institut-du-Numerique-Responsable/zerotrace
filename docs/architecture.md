@@ -2,8 +2,8 @@
 
 | Partie | État | Dossier |
 |---|---|---|
-| Guide « Assistants IA » et « Comptes oubliés », en six langues | En ligne | `site/` |
-| Parcours « Courtiers en données » (Libroubli), en français | En ligne | `site/fr/courtiers/` |
+| Guide « Traces IA » et « Vieux comptes », en six langues | En ligne | `site/` |
+| Parcours « Données revendues » (Libroubli), en français | En ligne | `site/fr/courtiers/` |
 | Envoi de demandes depuis un serveur | En préparation, rien n’est déployé | `server/` |
 
 Nginx publie les fichiers de `site/` sans les transformer. Il n’y a ni base de données ni compte.
@@ -18,7 +18,7 @@ Les coches restent en mémoire : rien n’est enregistré ni envoyé.
 
 Le [fichier autonome](../outils/apercu.rs) réunit les guides français et anglais, les fiches, la police et les images. Il renvoie vers le site pour les autres langues et pour les courtiers.
 
-## Le parcours Courtiers en données
+## Le parcours Données revendues
 
 Le guide français ouvre une page distincte dans `site/fr/courtiers/`. Le serveur publie des fichiers statiques. Python intervient lors de la mise à jour du registre. La préparation des lettres ne nécessite ni serveur Python, ni compte, ni base de profils.
 

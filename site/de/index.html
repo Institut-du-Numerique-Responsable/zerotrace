@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>KI-Chatverläufe und vergessene Konten | Zero Trace</title>
-  <meta name="description" content="Lösche Unterhaltungen, prüfe, was ChatGPT, Claude oder Mistral gespeichert hat, und finde alte Konten über die Anmelde-E-Mails in deinem Postfach.">
+  <title>KI-Chats und alte Konten löschen | Zero Trace</title>
+  <meta name="description" content="Lösche deine Chats mit ChatGPT, Claude oder Mistral, leere ihren Speicher und schließe alte Konten, die du über die Anmelde-E-Mails wiederfindest.">
   <link rel="canonical" href="https://digital-cleanup-day.fr/zero-trace/de/">
   <link rel="alternate" hreflang="fr" href="https://digital-cleanup-day.fr/zero-trace/fr/">
   <link rel="alternate" hreflang="en" href="https://digital-cleanup-day.fr/zero-trace/en/">
@@ -18,11 +18,11 @@
   <meta property="og:site_name" content="Digital Cleanup Day">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://digital-cleanup-day.fr/zero-trace/de/">
-  <meta property="og:title" content="KI-Chatverläufe und vergessene Konten | Zero Trace">
-  <meta property="og:description" content="Lösche Unterhaltungen, prüfe, was ChatGPT, Claude oder Mistral gespeichert hat, und finde alte Konten über die Anmelde-E-Mails in deinem Postfach.">
+  <meta property="og:title" content="KI-Chats und alte Konten löschen | Zero Trace">
+  <meta property="og:description" content="Lösche deine Chats mit ChatGPT, Claude oder Mistral, leere ihren Speicher und schließe alte Konten, die du über die Anmelde-E-Mails wiederfindest.">
   <meta property="og:image" content="https://digital-cleanup-day.fr/assets/og-digital-cleanup-day-2027.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zero Trace", "url": "https://digital-cleanup-day.fr/zero-trace/de/", "description": "Lösche Unterhaltungen, prüfe, was ChatGPT, Claude oder Mistral gespeichert hat, und finde alte Konten über die Anmelde-E-Mails in deinem Postfach.", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "license": "https://eupl.eu/1.2/de/", "publisher": [{"@type": "Organization", "name": "Institut du Numérique Responsable", "url": "https://institutnr.org/"}, {"@type": "Organization", "name": "ISIT Europe"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zero Trace", "url": "https://digital-cleanup-day.fr/zero-trace/de/", "description": "Lösche deine Chats mit ChatGPT, Claude oder Mistral, leere ihren Speicher und schließe alte Konten, die du über die Anmelde-E-Mails wiederfindest.", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "license": "https://eupl.eu/1.2/de/", "publisher": [{"@type": "Organization", "name": "Institut du Numérique Responsable", "url": "https://institutnr.org/"}, {"@type": "Organization", "name": "ISIT Europe"}]}</script>
   <link rel="stylesheet" href="../guide.css">
   <script type="module" src="../src/guide.js"></script>
 </head>
@@ -40,8 +40,8 @@
     </nav>
     <nav aria-label="Hauptnavigation">
       <a href="https://digital-cleanup-day.fr/de/">← Digital Cleanup Day</a>
-      <a href="#parcours">KI-Assistenten</a>
-      <a href="#comptes">Vergessene Konten</a>
+      <a href="#parcours">KI-Spuren</a>
+      <a href="#comptes">Alte Konten</a>
       <a href="#resume">Meine Übersicht</a>
       <a href="#propos">Über das Projekt</a>
     </nav>
@@ -51,16 +51,17 @@
       <div class="wrap">
         <p class="kicker">Digital Cleanup Day</p>
         <h1>Verringere deine Spuren im Netz</h1>
-        <p>Finde Konten, die du nicht mehr nutzt, oder entscheide, was sich deine KI-Assistenten merken.</p>
-        <div class="actions">
-          <a href="#parcours">Meine KI-Assistenten aufräumen</a>
-          <a href="#comptes">Meine alten Konten finden</a>
-        </div>
+        <p>Lösche deine Unterhaltungen mit KI-Assistenten und schließe Konten, die du nicht mehr nutzt.</p>
+        <ul class="actions">
+          <li><a href="#parcours">Meine KI-Spuren löschen</a> <span>Lösche deine Unterhaltungen mit ChatGPT, Claude oder Mistral.</span></li>
+          <li><a href="#comptes">Meine alten Konten löschen</a> <span>Finde die Websites, auf denen du ein Konto hast, und schließe die Konten, die du nicht mehr brauchst.</span></li>
+        </ul>
+        <p class="info">Du behältst die Kontrolle: Zero Trace zeigt dir die Schritte, löschen musst du selbst.</p>
       </div>
     </div>
     <div class="wrap">
       <section id="parcours" tabindex="-1" aria-labelledby="question">
-        <h2 id="question">Wie löschst du deine Unterhaltungen mit einer KI?</h2>
+        <h2 id="question">Meine KI-Spuren löschen</h2>
         <p>Wähle ChatGPT, Claude oder Mistral, um zu sehen, wie du eine Unterhaltung löschst. Der Assistent kann sich danach noch an Einzelheiten erinnern. Prüfe auch, was er gespeichert hat.</p>
         <noscript>Aktiviere JavaScript, um Schritte abzuhaken und deine Übersicht zu sehen.</noscript>
         <div id="choix" role="group" aria-labelledby="question"></div>
@@ -131,7 +132,7 @@
         <a class="vers-bilan" href="#resume">Meine Übersicht ansehen</a>
       </section>
       <section id="comptes" tabindex="-1" aria-labelledby="retrouver">
-        <h2 id="retrouver">Meine vergessenen Konten finden</h2>
+        <h2 id="retrouver">Meine alten Konten löschen</h2>
         <p>Du durchsuchst dein eigenes Postfach. Zero Trace liest deine Nachrichten nicht und verschickt keine Löschanfragen.</p>
         <div class="suivi"><output id="suivi-comptes" aria-live="polite"></output><progress aria-label="Fortschritt bei den vergessenen Konten" value="0" max="3"></progress></div>
         <ol class="etapes">
