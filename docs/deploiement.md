@@ -2,7 +2,7 @@
 
 Le site Digital Cleanup Day sert le guide à l'adresse `https://digital-cleanup-day.fr/zero-trace/`. Nginx lit les fichiers dans `/applis/zerotrace/current`, un lien vers `releases/<identifiant>`. La configuration Nginx se trouve dans le dépôt `digital-cleanup-day`.
 
-**Le guide publié est ouvert à tous.** Pour un essai protégé par mot de passe, utilisez `zerotrace.isit-europe.org`. Cet essai lit un autre dossier, `/applis/zerotrace/site`, que le script de publication ne touche pas.
+**Le guide publié est ouvert à tous.**
 
 ## Publier une version
 

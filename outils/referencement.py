@@ -57,6 +57,11 @@ class Referencement(unittest.TestCase):
                 traductions = page.trouver("link", rel="alternate")
                 self.assertEqual(len(traductions), len(URLS))
                 self.assertEqual({t["hreflang"]: t["href"] for t in traductions}, URLS)
+                partage = {m["property"]: m["content"] for m in page.trouver("meta") if "property" in m}
+                self.assertEqual(partage["og:url"], url)
+                self.assertEqual(partage["og:title"], titre)
+                self.assertEqual(partage["og:description"], description["content"])
+                self.assertTrue(partage["og:image"].startswith("https://digital-cleanup-day.fr/"))
                 for nom in ("ChatGPT", "Claude", "Mistral"):
                     self.assertIn(nom, " ".join(page.texte["p"]))
                 if langue == "x-default":
@@ -69,6 +74,12 @@ class Referencement(unittest.TestCase):
                         self.assertTrue(page.trouver("a", hreflang=code, href=code + "/"))
                 else:
                     self.assertTrue(page.trouver("html", lang=langue))
+                    [script] = page.trouver("script", type="application/ld+json")
+                    outil = json.loads("".join(page.texte["script"]))
+                    self.assertEqual(outil["@type"], "WebApplication")
+                    self.assertEqual(outil["url"], url)
+                    self.assertEqual(outil["inLanguage"], langue)
+                    self.assertEqual(outil["description"], description["content"])
                     autre = "fr" if langue == "en" else "en"
                     self.assertTrue(page.trouver("a", hreflang=autre, href="../" + autre + "/"))
 
@@ -88,6 +99,8 @@ class Referencement(unittest.TestCase):
         self.assertTrue(page.trouver("meta", name="robots", content="noindex"))
         self.assertFalse(page.trouver("link", rel="canonical"))
         self.assertFalse(page.trouver("link", rel="alternate"))
+        self.assertFalse(page.trouver("script", type="application/ld+json"))
+        self.assertFalse([m for m in page.trouver("meta") if "property" in m])
 
 
 if __name__ == "__main__":

@@ -55,6 +55,8 @@ fn main() -> io::Result<()> {
                 "<link rel=\"canonical\"",
                 "<link rel=\"alternate\"",
                 "<meta name=\"description\"",
+                "<meta property=\"og:",
+                "<script type=\"application/ld+json\"",
             ]
             .iter()
             .any(|debut| ligne.trim_start().starts_with(debut))

@@ -10,6 +10,15 @@
   <link rel="alternate" hreflang="fr" href="https://digital-cleanup-day.fr/zero-trace/fr/">
   <link rel="alternate" hreflang="en" href="https://digital-cleanup-day.fr/zero-trace/en/">
   <link rel="alternate" hreflang="x-default" href="https://digital-cleanup-day.fr/zero-trace/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Cleanup Day">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://digital-cleanup-day.fr/zero-trace/fr/">
+  <meta property="og:title" content="Historique des assistants IA et comptes oubliés | Zéro Trace">
+  <meta property="og:description" content="Découvre comment supprimer tes conversations, vérifier la mémoire de ChatGPT, Claude ou Mistral et retrouver tes anciens comptes à partir de tes e-mails.">
+  <meta property="og:image" content="https://digital-cleanup-day.fr/assets/og-digital-cleanup-day-2027.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zéro Trace", "url": "https://digital-cleanup-day.fr/zero-trace/fr/", "description": "Découvre comment supprimer tes conversations, vérifier la mémoire de ChatGPT, Claude ou Mistral et retrouver tes anciens comptes à partir de tes e-mails.", "inLanguage": "fr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "license": "https://eupl.eu/1.2/fr/", "publisher": [{"@type": "Organization", "name": "Institut du Numérique Responsable", "url": "https://institutnr.org/"}, {"@type": "Organization", "name": "ISIT Europe"}]}</script>
   <link rel="stylesheet" href="../guide.css">
   <script type="module" src="../src/guide.js"></script>
 </head>
@@ -41,11 +50,72 @@
       <section id="parcours" tabindex="-1" aria-labelledby="question">
         <h2 id="question">Comment effacer tes conversations avec une IA ?</h2>
         <p>Choisis ChatGPT, Claude ou Mistral pour voir comment supprimer une conversation. L’assistant peut encore se souvenir de certains détails. Vérifie aussi ce qu’il garde en mémoire.</p>
-        <noscript>Active JavaScript pour afficher les étapes du guide.</noscript>
+        <noscript>Active JavaScript pour cocher les étapes et obtenir ton bilan.</noscript>
         <div id="choix" role="group" aria-labelledby="question"></div>
         <p class="info">Les liens du guide ouvrent un autre onglet. C’est toi qui confirmes chaque suppression chez ton assistant.</p>
         <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progression pour cet assistant" value="0" max="2"></progress></div>
-        <div id="guide"></div>
+        <div id="guide">
+          <article>
+            <h3>ChatGPT · Supprimer des conversations</h3>
+            <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
+            <ol>
+              <li>Ouvre « Gestion des données ».</li>
+              <li>Clique sur « Tout supprimer », puis confirme.</li>
+            </ol>
+            <p class="info">Vérification à l’écran · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Consulter l’aide</a></p>
+          </article>
+          <article>
+            <h3>ChatGPT · Effacer la mémoire</h3>
+            <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
+            <ol>
+              <li>Ouvre « Personnalisation ».</li>
+              <li>Sur la ligne « Mémoire de ChatGPT », clique sur « Gérer ».</li>
+              <li>Supprime les souvenirs un par un, ou tous à la fois.</li>
+            </ol>
+            <p class="info">Vérification à l’écran · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Consulter l’aide</a></p>
+          </article>
+          <article>
+            <h3>Claude · Supprimer des conversations</h3>
+            <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
+            <ol>
+              <li>Affiche l'onglet des conversations (« Chats »).</li>
+              <li>Survole une conversation, ouvre son menu et choisis « Select ».</li>
+              <li>Clique sur « Select all » en haut de la liste.</li>
+              <li>Clique sur « Delete », puis confirme.</li>
+            </ol>
+            <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Consulter l’aide</a></p>
+          </article>
+          <article>
+            <h3>Claude · Effacer la mémoire</h3>
+            <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
+            <ol>
+              <li>Repère le réglage « Generate memory from chats ».</li>
+              <li>Clique sur son interrupteur, puis choisis « Reset memory ».</li>
+              <li>Confirme : tous les souvenirs sont supprimés, ceux des projets compris.</li>
+            </ol>
+            <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Consulter l’aide</a></p>
+          </article>
+          <article>
+            <h3>Mistral (Vibe, ex-Le Chat) · Supprimer des conversations</h3>
+            <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
+            <ol>
+              <li>Dans la liste des conversations, clique sur « Plus d'options » à côté d'un titre.</li>
+              <li>Choisis la suppression, puis confirme.</li>
+              <li>Répète pour chaque conversation : aucune suppression groupée n'a été trouvée.</li>
+            </ol>
+            <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation">Consulter l’aide</a></p>
+          </article>
+          <article>
+            <h3>Mistral (Vibe, ex-Le Chat) · Effacer la mémoire</h3>
+            <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
+            <ol>
+              <li>Ouvre la page « Apprentissages ».</li>
+              <li>Ouvre le menu à trois points et choisis de tout supprimer.</li>
+              <li>Confirme. Désactiver les apprentissages ne supprime pas ceux déjà enregistrés.</li>
+            </ol>
+            <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-knowledge-feature">Consulter l’aide</a></p>
+          </article>
+        </div>
         <a class="vers-bilan" href="#resume">Voir mon bilan</a>
       </section>
       <section id="comptes" tabindex="-1" aria-labelledby="retrouver">

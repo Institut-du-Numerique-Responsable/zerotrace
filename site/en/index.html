@@ -10,6 +10,15 @@
   <link rel="alternate" hreflang="fr" href="https://digital-cleanup-day.fr/zero-trace/fr/">
   <link rel="alternate" hreflang="en" href="https://digital-cleanup-day.fr/zero-trace/en/">
   <link rel="alternate" hreflang="x-default" href="https://digital-cleanup-day.fr/zero-trace/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Cleanup Day">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://digital-cleanup-day.fr/zero-trace/en/">
+  <meta property="og:title" content="AI chat history and forgotten accounts | Zero Trace">
+  <meta property="og:description" content="Learn how to delete chats, check what ChatGPT, Claude or Mistral remembers and find old accounts by searching your inbox for sign-up emails.">
+  <meta property="og:image" content="https://digital-cleanup-day.fr/assets/og-digital-cleanup-day-2027.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zero Trace", "url": "https://digital-cleanup-day.fr/zero-trace/en/", "description": "Learn how to delete chats, check what ChatGPT, Claude or Mistral remembers and find old accounts by searching your inbox for sign-up emails.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "license": "https://eupl.eu/1.2/en/", "publisher": [{"@type": "Organization", "name": "Institut du Numérique Responsable", "url": "https://institutnr.org/"}, {"@type": "Organization", "name": "ISIT Europe"}]}</script>
   <link rel="stylesheet" href="../guide.css">
   <script type="module" src="../src/guide.js"></script>
 </head>
@@ -41,11 +50,72 @@
       <section id="parcours" tabindex="-1" aria-labelledby="question">
         <h2 id="question">How do you delete your AI chats?</h2>
         <p>Choose ChatGPT, Claude or Mistral to find your chat history and memory settings. Deleting a chat can leave information in memory. Check both settings before you confirm.</p>
-        <noscript>Enable JavaScript to view the steps.</noscript>
+        <noscript>Enable JavaScript to tick off the steps and see your progress.</noscript>
         <div id="choix" role="group" aria-labelledby="question"></div>
         <p class="info">Guide links open a new tab. You confirm each deletion on your assistant’s website.</p>
         <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progress for this assistant" value="0" max="2"></progress></div>
-        <div id="guide"></div>
+        <div id="guide">
+          <article>
+            <h3>ChatGPT · Delete conversations</h3>
+            <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
+            <ol>
+              <li>Open "Data controls".</li>
+              <li>Click "Delete all", then confirm.</li>
+            </ol>
+            <p class="info">Checked on screen · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Read the help page</a></p>
+          </article>
+          <article>
+            <h3>ChatGPT · Clear memory</h3>
+            <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
+            <ol>
+              <li>Open "Personalization".</li>
+              <li>Next to the ChatGPT memory line, click "Manage".</li>
+              <li>Delete memories one by one, or all at once.</li>
+            </ol>
+            <p class="info">Checked on screen · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Read the help page</a></p>
+          </article>
+          <article>
+            <h3>Claude · Delete conversations</h3>
+            <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
+            <ol>
+              <li>Show the "Chats" tab.</li>
+              <li>Hover over a conversation, open its menu and choose "Select".</li>
+              <li>Click "Select all" at the top of the list.</li>
+              <li>Click "Delete", then confirm.</li>
+            </ol>
+            <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Read the help page</a></p>
+          </article>
+          <article>
+            <h3>Claude · Clear memory</h3>
+            <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
+            <ol>
+              <li>Find the "Generate memory from chats" setting.</li>
+              <li>Click its toggle, then choose "Reset memory".</li>
+              <li>Confirm: this deletes all memories, including project memories.</li>
+            </ol>
+            <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Read the help page</a></p>
+          </article>
+          <article>
+            <h3>Mistral (Vibe, ex-Le Chat) · Delete conversations</h3>
+            <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
+            <ol>
+              <li>In the conversation list, click the three-dot menu next to a title.</li>
+              <li>Choose to delete, then confirm.</li>
+              <li>Repeat for each conversation: no bulk deletion was found.</li>
+            </ol>
+            <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation">Read the help page</a></p>
+          </article>
+          <article>
+            <h3>Mistral (Vibe, ex-Le Chat) · Clear memory</h3>
+            <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
+            <ol>
+              <li>Open the "Knowledge" page.</li>
+              <li>Open the three-dot menu and choose "Delete all knowledge".</li>
+              <li>Confirm. Turning Knowledge off does not delete what is already stored.</li>
+            </ol>
+            <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-knowledge-feature">Read the help page</a></p>
+          </article>
+        </div>
         <a class="vers-bilan" href="#resume">View my progress</a>
       </section>
       <section id="comptes" tabindex="-1" aria-labelledby="retrouver">
