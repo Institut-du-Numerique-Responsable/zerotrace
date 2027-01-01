@@ -188,7 +188,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
         <p class="info">Les liens du guide ouvrent un autre onglet. C’est toi qui confirmes chaque suppression chez ton assistant.</p>
         <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progression pour cet assistant" value="0" max="2"></progress></div>
         <div id="guide">
-          <article>
+          <article data-service="chatgpt">
             <h3>ChatGPT · Supprimer des conversations</h3>
             <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
             <ol>
@@ -197,7 +197,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Vérification à l’écran · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Consulter l’aide</a></p>
           </article>
-          <article>
+          <article data-service="chatgpt">
             <h3>ChatGPT · Effacer la mémoire</h3>
             <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
             <ol>
@@ -207,7 +207,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Vérification à l’écran · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Consulter l’aide</a></p>
           </article>
-          <article>
+          <article data-service="claude">
             <h3>Claude · Supprimer des conversations</h3>
             <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
             <ol>
@@ -218,7 +218,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Consulter l’aide</a></p>
           </article>
-          <article>
+          <article data-service="claude">
             <h3>Claude · Effacer la mémoire</h3>
             <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
             <ol>
@@ -228,7 +228,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Consulter l’aide</a></p>
           </article>
-          <article>
+          <article data-service="mistral">
             <h3>Mistral (Vibe, ex-Le Chat) · Supprimer des conversations</h3>
             <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
             <ol>
@@ -238,7 +238,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation">Consulter l’aide</a></p>
           </article>
-          <article>
+          <article data-service="mistral">
             <h3>Mistral (Vibe, ex-Le Chat) · Effacer la mémoire</h3>
             <strong>La suppression est définitive. Garde une copie de ce que tu veux conserver avant de confirmer.</strong>
             <ol>
@@ -339,7 +339,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
         <p class="info">Guide links open a new tab. You confirm each deletion on your assistant’s website.</p>
         <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Progress for this assistant" value="0" max="2"></progress></div>
         <div id="guide">
-          <article>
+          <article data-service="chatgpt">
             <h3>ChatGPT · Delete conversations</h3>
             <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
             <ol>
@@ -348,7 +348,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Checked on screen · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Read the help page</a></p>
           </article>
-          <article>
+          <article data-service="chatgpt">
             <h3>ChatGPT · Clear memory</h3>
             <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
             <ol>
@@ -358,7 +358,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Checked on screen · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Read the help page</a></p>
           </article>
-          <article>
+          <article data-service="claude">
             <h3>Claude · Delete conversations</h3>
             <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
             <ol>
@@ -369,7 +369,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Read the help page</a></p>
           </article>
-          <article>
+          <article data-service="claude">
             <h3>Claude · Clear memory</h3>
             <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
             <ol>
@@ -379,7 +379,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Read the help page</a></p>
           </article>
-          <article>
+          <article data-service="mistral">
             <h3>Mistral (Vibe, ex-Le Chat) · Delete conversations</h3>
             <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
             <ol>
@@ -389,7 +389,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
             </ol>
             <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation">Read the help page</a></p>
           </article>
-          <article>
+          <article data-service="mistral">
             <h3>Mistral (Vibe, ex-Le Chat) · Clear memory</h3>
             <strong>Deletion is permanent. Save a copy of anything you want to keep before confirming.</strong>
             <ol>
@@ -477,7 +477,7 @@ const fr = {
   ancien: "Cette procédure date de plus de six mois. Consulte l’aide avant de continuer.",
   fait: "J’ai terminé cette étape",
   bilan: (n, total) => "Étapes terminées : " + n + " sur " + total,
-  erreur: "Impossible de charger ce guide. Recharge la page pour réessayer.",
+  erreur: "Impossible de charger les cases à cocher. Les étapes restent lisibles ci-dessous. Recharge la page pour réessayer.",
 };
 const en = {
   conversations: "Delete conversations",
@@ -490,9 +490,9 @@ const en = {
   ancien: "These instructions are over six months old. Check the help page before continuing.",
   fait: "I’ve finished this step",
   bilan: (n, total) => n + " of " + total + " steps completed",
-  erreur: "Could not load this guide. Reload the page to try again.",
+  erreur: "Could not load the checkboxes. You can still read the steps below. Reload the page to try again.",
 };
-const {validerService, gestesPerimes} = (() => {
+const {gestesPerimes} = (() => {
 // Règles du registre des services : chaque fiche décrit un service et les
 // gestes de nettoyage qu'il offre. Fonctions pures, sans accès au réseau.
 
@@ -573,7 +573,7 @@ function gestesPerimes(services, maintenant, joursMax = 183) {
   }
   return perimes;
 }
-return {validerService, gestesPerimes}; })();
+return {gestesPerimes}; })();
 const registreLocal = Object.create(null);
 {const fiche = {
   "id": "chatgpt",
@@ -738,6 +738,8 @@ const langue = document.documentElement.lang;
 const texte = { fr, en }[langue];
 const assistants = ["chatgpt", "claude", "mistral"];
 const guide = document.querySelector("#guide");
+// Étapes écrites dans la page : elles reviennent quand une fiche ne charge pas.
+const statiques = Array.from(guide.children);
 const bilan = document.querySelector("#bilan");
 const progression = document.querySelector("#parcours progress");
 let serviceActif;
@@ -856,15 +858,14 @@ function afficher(service) {
 async function charger(id) {
   const reponse = await lireFiche("../registre/services/" + id + ".json");
   if (!reponse.ok) throw new Error(id);
-  const service = await reponse.json();
-  if (service.id !== id || validerService(service).length) throw new Error(id);
-  return service;
+  return reponse.json();
 }
 
 const fiches = await Promise.allSettled(assistants.map(charger));
 const choix = document.querySelector("#choix");
 for (const [index, fiche] of fiches.entries()) {
-  const bouton = element("button", fiche.value?.nom ?? assistants[index]);
+  const secours = statiques.filter(article => article.dataset.service === assistants[index]);
+  const bouton = element("button", fiche.value?.nom ?? secours[0].querySelector("h3").textContent.split(" · ")[0]);
   bouton.type = "button";
   bouton.setAttribute("aria-controls", "guide");
   bouton.setAttribute("aria-pressed", "false");
@@ -874,7 +875,7 @@ for (const [index, fiche] of fiches.entries()) {
     serviceActif = fiche.value;
     if (serviceActif) afficher(serviceActif);
     else {
-      guide.replaceChildren();
+      guide.replaceChildren(...secours);
       bilan.textContent = texte.erreur;
     }
   });
