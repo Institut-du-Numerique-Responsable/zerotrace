@@ -1,7 +1,9 @@
+import os
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
-    browser=pw.chromium.launch()
+    # NAVIGATEUR=chrome utilise le Chrome installé, sinon le Chromium de Playwright.
+    browser=pw.chromium.launch(channel=os.environ.get('NAVIGATEUR'))
     contexte=browser.new_context(viewport={'width':360,'height':790})
     p=contexte.new_page()
     errors=[]; requests=[]
