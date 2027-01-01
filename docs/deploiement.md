@@ -18,13 +18,18 @@ id="$(date +%Y%m%d)-$(git rev-parse --short HEAD)"
 tmp="$(mktemp -d)"
 git archive HEAD site | tar -x -C "$tmp"
 rsync -az --delete "$tmp/site/" ovh-rise:zerotrace-release/
-scp infra/publier.sh ovh-rise:scripts/zerotrace-publier.sh
-ssh ovh-rise "echo $id > zerotrace-release-id"
-ssh -t ovh-rise 'sudo /bin/bash ~/scripts/zerotrace-publier.sh'
+ssh ovh-rise "echo $id > zerotrace-release-id && sudo -n /usr/local/sbin/zerotrace-publier"
 curl -I https://digital-cleanup-day.fr/zero-trace/fr/
 ```
 
 La dernière commande doit répondre 200 une fois la configuration Nginx du site en place.
+
+Le serveur exécute sa propre copie de `infra/publier.sh`. Après une modification de ce script, un administrateur la réinstalle :
+
+```sh
+scp infra/publier.sh ovh-rise:zerotrace-publier.sh
+ssh -t ovh-rise 'sudo install -o root -g root -m 755 zerotrace-publier.sh /usr/local/sbin/zerotrace-publier'
+```
 
 Le script refuse un identifiant déjà publié, une page manquante ou un lien symbolique. Il garde la version active et la précédente.
 

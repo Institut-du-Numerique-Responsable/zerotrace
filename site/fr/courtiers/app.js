@@ -3,16 +3,17 @@ const el = id => document.getElementById(id);
 const key = 'zerotrace.libroubli.v1';
 const current = () => registre.find(r => r.id === el('choix').value);
 let suivi = {};
-try {
+// Un courtier retiré du registre reste dans le suivi : sa demande peut être en cours.
+function lire() {
   const saved = localStorage.getItem(key);
-  if (saved) {
-    const data = JSON.parse(saved);
-    for (const {id} of registre) {
-      if (Number.isFinite(data[id]?.date)) suivi[id] = data[id];
-    }
-    el('garder').checked = true;
-  }
-} catch { el('etat').textContent = 'Sauvegarde inaccessible.'; }
+  return saved && Object.fromEntries(Object.entries(JSON.parse(saved)).filter(([, row]) => Number.isFinite(row?.date)));
+}
+function recharger() {
+  const saved = lire();
+  suivi = saved || {};
+  el('garder').checked = Boolean(saved);
+}
+try { recharger(); } catch { el('etat').textContent = 'Sauvegarde inaccessible.'; }
 
 function save() {
   el('etat').textContent = '';
@@ -59,11 +60,10 @@ function filter() {
 function render() {
   const box = el('liste');
   box.replaceChildren();
-  for (const r of registre) {
-    const row = suivi[r.id];
-    if (!row) continue;
+  for (const [id, row] of Object.entries(suivi)) {
+    const nom = registre.find(r => r.id === id)?.nom ?? id;
     const p = document.createElement('p');
-    p.append(r.nom+' · '+(row.done?'Effacement confirmé':'En attente')+' · Envoi du '+new Date(row.date).toLocaleDateString('fr-FR'),document.createElement('br'));
+    p.append(nom+' · '+(row.done?'Effacement confirmé':'En attente')+' · Envoi du '+new Date(row.date).toLocaleDateString('fr-FR'),document.createElement('br'));
     function action(label,fn) {
       const b = document.createElement('button');
       b.textContent = label;
@@ -71,7 +71,7 @@ function render() {
       p.append(b);
     }
     action(row.done?'Rouvrir':'Effacement confirmé',()=>row.done=!row.done);
-    action('Retirer',()=>delete suivi[r.id]);
+    action('Retirer',()=>delete suivi[id]);
     box.append(p);
   }
   if (!box.childNodes.length) box.textContent = 'Aucun envoi confirmé.';
@@ -123,7 +123,18 @@ el('envoye').onclick = () => {
   render();
   el('suivi').scrollIntoView();
 };
-el('garder').onchange = save;
+el('garder').onchange = () => {
+  // Reprendre les demandes déjà enregistrées par un autre onglet avant d'écrire.
+  if (el('garder').checked) try { suivi = {...lire(), ...suivi}; } catch { /* save() signale l'erreur */ }
+  save();
+  render();
+};
+// Un autre onglet a modifié le suivi : sans cette relecture, le prochain envoi effacerait ses demandes.
+window.addEventListener('storage', e => {
+  if (!el('garder').checked || (e.key !== key && e.key !== null)) return;
+  try { recharger(); } catch { el('etat').textContent = 'Sauvegarde inaccessible.'; }
+  render();
+});
 function clearInputs() {
   for (const id of ['nom','mail','q','cat']) el(id).value = '';
   filter();

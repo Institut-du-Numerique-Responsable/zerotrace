@@ -4,8 +4,9 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { LANGUES } from "../site/src/registre.js";
 
-const PAGES = ["index.html", "fr/index.html", "en/index.html"];
+const PAGES = ["index.html", ...LANGUES.map(langue => langue + "/index.html"), "fr/courtiers/index.html"];
 
 // Un dossier personnel et un dossier serveur.
 function serveur(t) {
@@ -63,7 +64,7 @@ for (const [cas, preparer] of Object.entries({
   "sans identifiant": (s) => { deposer(s, "v2"); rmSync(join(s.depot, "zerotrace-release-id")); },
   "identifiant qui sort du dossier": (s) => { deposer(s, "v2"); writeFileSync(join(s.depot, "zerotrace-release-id"), "../autre\n"); },
   "version déjà publiée": (s) => deposer(s, "v1"),
-  "page anglaise absente": (s) => deposer(s, "v2", ["index.html", "fr/index.html"]),
+  ...Object.fromEntries(PAGES.map(absente => ["sans " + absente, (s) => deposer(s, "v2", PAGES.filter(page => page !== absente))])),
   "lien symbolique dans la version": (s) => { deposer(s, "v2"); symlinkSync("/etc/hostname", join(s.depot, "zerotrace-release/fuite")); },
 })) {
   test(`publier : refuse, ${cas}, et laisse la version en ligne`, (t) => {

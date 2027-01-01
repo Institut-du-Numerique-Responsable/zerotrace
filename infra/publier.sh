@@ -16,7 +16,7 @@ refuser() { echo "$1" >&2; exit 2; }
 version=$(head -n 1 "$id_fichier")
 [[ "$version" =~ ^[a-zA-Z0-9-]+$ ]] || refuser 'Identifiant de version invalide'
 [[ -d "$source" && ! -L "$source" ]] || refuser "Fichiers absents : $source"
-for page in index.html fr/index.html en/index.html; do
+for page in index.html {fr,en,de,nl,es,it}/index.html fr/courtiers/index.html; do
   [[ -f "$source/$page" ]] || refuser "Page absente : $page"
 done
 # Un lien symbolique pourrait exposer un fichier du serveur.

@@ -53,7 +53,7 @@ Open the [language selector](http://127.0.0.1:8000/), the [English guide](http:/
 
 ### Take the guide offline
 
-Use Rust to build a single file containing both languages, the instructions, font and images.
+Use Rust to build a single file containing the French and English guides, the instructions, font and images.
 
 ```sh
 rustc --edition 2021 outils/apercu.rs -o apercu
@@ -72,7 +72,7 @@ Open `zero-trace.html` in your browser. Provider websites and help pages still r
 | Registry validation and review dates | `site/src/registre.js` |
 | Assistant selection, checklists and progress | `site/src/guide.js` |
 
-Run `npm run prerendu` whenever you edit the assistant registry. This puts the instructions in both HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
+Run `npm run prerendu` whenever you edit the assistant registry. This puts the instructions in the six HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
 
 The browser loads all three service files at once. Selecting an assistant makes no further request. Serve only `site/`. The proposed email service in `server/` uses the Unlock My Data SDK and runs separately from the guide when tested.
 

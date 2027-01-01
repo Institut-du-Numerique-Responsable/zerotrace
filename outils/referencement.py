@@ -141,6 +141,8 @@ class Referencement(unittest.TestCase):
         self.assertFalse(page.trouver("link", rel="alternate"))
         self.assertFalse(page.trouver("script", type="application/ld+json"))
         self.assertFalse([m for m in page.trouver("meta") if "property" in m])
+        for lien in page.trouver("a"):
+            self.assertRegex(lien["href"], r"^(#|\?lang=|https://)")
 
 
 if __name__ == "__main__":
