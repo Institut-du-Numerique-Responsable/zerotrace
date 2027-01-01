@@ -38,7 +38,8 @@
 <link rel="stylesheet" href="../../guide.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="registre.js"></script><script defer src="app.js"></script></head>
-<body><header class="wrap">
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header class="wrap">
 <a class="marque" href="../">Zéro Trace</a>
 <nav class="langues" aria-label="Langue">
   <a lang="fr" hreflang="fr" href="../../fr/" aria-current="true">FR</a>
@@ -56,7 +57,7 @@
 <a href="#suivi">Mon suivi</a>
 <a href="../#propos">À propos</a>
 </nav></header>
-<main>
+<main id="contenu">
 <div class="hero"><div class="wrap">
 <p class="kicker">Libroubli · Union européenne</p>
 <h1>Effacer mes données chez les courtiers</h1>
@@ -73,8 +74,8 @@
 <div id="fiche" aria-live="polite"></div></section>
 <section id="profil" hidden><h2>2. Préparer ma lettre</h2>
 <p>Utilise uniquement les informations déjà connues du courtier. Tu peux modifier la lettre avant de la transmettre.</p>
-<label>Nom et prénom<input id="nom" maxlength="120" autocomplete="off"></label>
-<label>Adresse électronique concernée<input id="mail" type="email" required autocomplete="off" maxlength="254"></label>
+<label>Nom et prénom<input id="nom" maxlength="120" autocomplete="name"></label>
+<label>Adresse électronique concernée<input id="mail" type="email" required autocomplete="email" maxlength="254"></label>
 <button id="generer">Préparer la demande</button> <span role="alert" id="erreur"></span>
 <div id="lettre" hidden><h2>3. Relire et transmettre</h2>
 <p id="dest"></p><label>Lettre modifiable<textarea id="texte" rows="12" spellcheck="false"></textarea></label>
