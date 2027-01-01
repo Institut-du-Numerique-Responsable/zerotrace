@@ -89,3 +89,12 @@ test("le registre couvre ChatGPT, Claude et Mistral, conversations et mémoire",
     assert.deepEqual(trouve.gestes.map((g) => g.id).slice(0, 2), ["conversations", "memoire"]);
   }
 });
+
+test("la date doit exister et ne pas dépasser le jour courant en UTC", () => {
+  const maintenant = Date.UTC(2028, 1, 29, 23, 59);
+  const erreurs = (verifieLe) => validerService(service({ gestes: [geste({ verifieLe })] }), maintenant);
+  assert.deepEqual(erreurs("2028-02-29"), []);
+  for (const date of ["2026-02-31", "2027-02-29", "2028-03-01", "2099-12-31"]) {
+    assert.match(erreurs(date).join(" "), /verifieLe/);
+  }
+});

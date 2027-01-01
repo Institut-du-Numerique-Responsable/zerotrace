@@ -1,0 +1,39 @@
+:root {
+  --encre: #103c36;
+  --vert: #006451;
+  --ligne: #bbcfc6;
+  color: var(--encre);
+  background: #f6f7ee;
+  font: 110%/1.55 system-ui, sans-serif;
+  accent-color: var(--vert);
+}
+body { margin: auto; width: min(94% - 1rem, 50rem); overflow-wrap: anywhere; }
+header, footer, .suivi, nav, label { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+header, .suivi { justify-content: space-between; }
+header { border-bottom: 1px solid var(--ligne); padding: 1.2rem 0; }
+header strong { font-size: 1.35rem; letter-spacing: -.05em; }
+header strong::before { content: ""; display: inline-block; width: .65em; height: .65em; border: .22em solid var(--vert); border-right-style: dotted; border-radius: 50%; vertical-align: -.1em; margin-right: .4em; }
+main { margin: clamp(2rem, 6vw, 4rem) 0; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.04em; }
+h1 { font-size: clamp(2rem, 6vw, 3.65rem); max-width: 22ch; margin: .4em 0; }
+h2 { font-size: 1.7rem; margin-top: 1.4em; }
+h3 { font-size: 1.4rem; margin-top: 0; }
+.intro { max-width: 60ch; font-size: 1.1rem; }
+.kicker { text-transform: uppercase; font-weight: 700; font-size: .78rem; letter-spacing: .1em; color: var(--vert); }
+nav { margin: 2rem 0 1.2rem; }
+button, article > a { display: inline-block; font: inherit; font-weight: 650; color: var(--vert); border: 1px solid var(--vert); background: white; border-radius: 2rem; padding: .6rem 1rem; cursor: pointer; }
+button:hover, article > a:hover { background: #ddf3ce; }
+button[aria-pressed=true] { color: white; background: var(--vert); }
+a { color: var(--vert); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #873fb2; outline-offset: 4px; }
+progress { flex: 1; min-width: 5rem; max-width: 100%; }
+article { background: white; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--ligne); border-radius: 1rem; margin-bottom: 1.25rem; }
+article strong { display: block; color: #80331e; padding-left: 1rem; border-left: .25rem solid #d76939; }
+ol { padding-left: 1.6rem; }
+li { padding: .25rem 0 .25rem .4rem; }
+li::marker { font-weight: bold; color: var(--vert); }
+.info, footer { font-size: .9rem; color: #405d52; }
+label { border-top: 1px solid var(--ligne); padding-top: 1rem; cursor: pointer; flex-wrap: nowrap; }
+input { width: 1.35rem; height: 1.35rem; flex-shrink: 0; }
+footer { padding: 1.5rem 0; border-top: 1px solid var(--ligne); }
+@media (max-width: 34rem) { button { width: 100%; } }

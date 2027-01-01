@@ -20,13 +20,19 @@ Zero Trace is a free, open source tool for the [Digital Cleanup Day](https://dig
 
 ## Project status
 
-The project is at the design stage. The repository holds the structure, the registry rules and their tests; the website itself does not exist yet.
+The first guide covers conversations and memory in ChatGPT, Claude and Mistral. Visitors make each change on their assistant’s website. Work on forgotten accounts has started in `server/`. Email delivery remains disabled.
+
+### Try the guide
+
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Open the [English](http://127.0.0.1:8000/en/) or [French](http://127.0.0.1:8000/fr/) guide. The site needs no npm installation.
+
+[Release plan and checks in French](docs/conception/premiere-version.md)
 
 | Step | Status |
 |---|---|
 | Design | Written in French, awaiting approval; direction of the "Forgotten accounts" path agreed in [issue 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3): [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
-| Service registry | Format, validation rules and 13 tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
-| Website | To do |
+| Service registry | Format, validation rules and tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
+| Website | AI guide ready to try in English and French |
 | Release | Planned on `isit-europe.org`, exact address to decide |
 
 ## Repository layout
@@ -35,7 +41,7 @@ The project is at the design stage. The repository holds the structure, the regi
 |---|---|
 | `site/registre/services/` | One JSON file per service: cleanup actions, steps in French and English, source, date checked |
 | `site/src/registre.js` | Registry rules: validation of a service file, list of stale actions |
-| `tests/` | Tests, run with `npm test` (Node.js 20 or later, no dependency) |
+| `tests/` | With Node.js 22, run `npm ci` and then `npm test`. The server uses the Unlock My Data SDK. |
 | `outils/fraicheur.js` | `npm run fraicheur` lists the actions nobody has checked for six months |
 | `docs/conception/` | Design document, in French |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a service or fix a procedure |

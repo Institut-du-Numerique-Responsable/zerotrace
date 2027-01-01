@@ -21,7 +21,7 @@ function estHttps(adresse) {
 
 const texte = (valeur) => typeof valeur === "string" && valeur.trim().length > 0;
 
-function validerGeste(geste, prefixe) {
+function validerGeste(geste, prefixe, aujourdHui) {
   const erreurs = [];
   if (!texte(geste.id)) erreurs.push(`${prefixe}.id manquant`);
   // Un lien nul est admis : certains services n'ont pas d'adresse directe.
@@ -34,15 +34,22 @@ function validerGeste(geste, prefixe) {
   }
   if (typeof geste.definitif !== "boolean") erreurs.push(`${prefixe}.definitif doit valoir true ou false`);
   if (!estHttps(geste.source)) erreurs.push(`${prefixe}.source doit être une adresse https`);
-  if (!DATE.test(geste.verifieLe ?? "") || Number.isNaN(Date.parse(geste.verifieLe))) {
-    erreurs.push(`${prefixe}.verifieLe doit suivre AAAA-MM-JJ`);
+  // Date.parse transforme le 31 février en mars. Vérifier aussi la date obtenue.
+  const date = geste.verifieLe;
+  const instant = Date.parse(date);
+  if (typeof date !== "string" || !DATE.test(date) || !Number.isFinite(instant)
+      || new Date(instant).toISOString().slice(0, 10) !== date) {
+    erreurs.push(`${prefixe}.verifieLe doit être une date valide au format AAAA-MM-JJ`);
+  } else if (date > aujourdHui) {
+    erreurs.push(`${prefixe}.verifieLe est dans le futur`);
   }
   if (!VERIFICATIONS.includes(geste.verifieSur)) erreurs.push(`${prefixe}.verifieSur doit valoir ${VERIFICATIONS.join(" ou ")}`);
   return erreurs;
 }
 
 // Rend la liste des défauts d'une fiche ; vide si la fiche est valide.
-export function validerService(service) {
+export function validerService(service, maintenant = Date.now()) {
+  const aujourdHui = new Date(maintenant).toISOString().slice(0, 10);
   const erreurs = [];
   for (const champ of ["id", "nom", "editeur"]) {
     if (!texte(service[champ])) erreurs.push(`${champ} manquant`);
@@ -51,7 +58,7 @@ export function validerService(service) {
   if (!Array.isArray(service.gestes) || service.gestes.length === 0) return [...erreurs, "gestes manquants"];
   const vus = new Set();
   service.gestes.forEach((geste, rang) => {
-    erreurs.push(...validerGeste(geste, `gestes[${rang}]`));
+    erreurs.push(...validerGeste(geste, `gestes[${rang}]`, aujourdHui));
     if (vus.has(geste.id)) erreurs.push(`geste en double : ${geste.id}`);
     vus.add(geste.id);
   });

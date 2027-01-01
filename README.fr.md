@@ -20,13 +20,19 @@ Zéro Trace est un outil libre et gratuit du [Digital Cleanup Day](https://digit
 
 ## État du projet
 
-Le projet en est à la conception. Le dépôt contient la structure, les règles du registre et leurs tests ; le site lui-même n'existe pas encore.
+Le premier guide couvre les conversations et la mémoire de ChatGPT, Claude et Mistral. Les visiteurs effectuent chaque geste sur le site de leur assistant. L’INR prépare le parcours « Comptes oubliés » dans `server/`. L’envoi de courriels reste désactivé.
+
+### Essayer le guide
+
+Depuis la racine du dépôt, lancez `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Ouvrez [la version française](http://127.0.0.1:8000/fr/) ou [la version anglaise](http://127.0.0.1:8000/en/). Le site ne demande aucune installation npm.
+
+[Plan de travail et essais avant publication](docs/conception/premiere-version.md)
 
 | Étape | État |
 |---|---|
 | Conception | Rédigée, à valider ; direction du parcours « Comptes oubliés » acceptée dans l'[issue nº 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
-| Registre des services | Format, règles de validation et 13 tests en place. Trois assistants IA décrits : ChatGPT, Claude, Mistral |
-| Site | À faire |
+| Registre des services | Format, règles de validation et tests en place. Trois assistants IA décrits : ChatGPT, Claude, Mistral |
+| Site | Guide IA à tester en français et en anglais |
 | Mise en ligne | Prévue sur `isit-europe.org`, adresse exacte à décider |
 
 ## Organisation du dépôt
@@ -35,7 +41,7 @@ Le projet en est à la conception. Le dépôt contient la structure, les règles
 |---|---|
 | `site/registre/services/` | Un fichier JSON par service : gestes de nettoyage, étapes en français et en anglais, source, date de vérification |
 | `site/src/registre.js` | Les règles du registre : validation d'une fiche, liste des gestes à revérifier |
-| `tests/` | Les tests, lancés par `npm test` (Node.js 20 ou plus, aucune dépendance) |
+| `tests/` | Avec Node.js 22, lancez `npm ci` puis `npm test`. Le serveur utilise le SDK Unlock My Data. |
 | `outils/fraicheur.js` | `npm run fraicheur` liste les gestes que personne n'a vérifiés depuis six mois |
 | `docs/conception/` | La conception |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Ajouter un service ou corriger une marche à suivre |
