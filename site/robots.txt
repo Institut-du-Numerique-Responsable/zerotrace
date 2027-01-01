@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://digital-cleanup-day.fr/zero-trace/sitemap.xml
