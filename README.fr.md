@@ -33,7 +33,7 @@ Depuis la racine du dépôt, lancez `python3 -m http.server 8000 --bind 127.0.0.
 | Conception | Rédigée, à valider ; direction du parcours « Comptes oubliés » acceptée dans l'[issue nº 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) : [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
 | Registre des services | Format, règles de validation et tests en place. Trois assistants IA décrits : ChatGPT, Claude, Mistral |
 | Site | Guide IA à tester en français et en anglais |
-| Mise en ligne | Prévue sur `isit-europe.org`, adresse exacte à décider |
+| Mise en ligne | Prévue à l'adresse `digital-cleanup-day.fr/zero-trace/` ([marche à suivre](docs/deploiement.md)) |
 
 ## Organisation du dépôt
 
