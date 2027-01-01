@@ -32,7 +32,7 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --di
 | Design | Written in French, awaiting approval; direction of the "Forgotten accounts" path agreed in [issue 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3): [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
 | Service registry | Format, validation rules and tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
 | Website | AI guide ready to try in English and French |
-| Release | Planned on `isit-europe.org`, exact address to decide |
+| Release | Planned at `digital-cleanup-day.fr/zero-trace/` ([delivery steps, in French](docs/deploiement.md)) |
 
 ### Offline preview
 
