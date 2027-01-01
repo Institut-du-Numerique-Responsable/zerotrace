@@ -6,20 +6,20 @@
 
 > **Two-factor authentication (2FA) required.** The INR requires it from all members and collaborators of its repositories, and recommends it to everyone who contributes. Turn it on for your GitHub account: [instructions](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 
-Zero Trace relies on a registry: one JSON file per service in `site/registre/services/`. Each file lists the cleanup actions the service offers, with the steps in French and English.
+Zero Trace relies on a registry: one JSON file per service in `site/registre/services/`. Each file lists the cleanup actions the service offers, with the steps in the six languages of the guide: French, English, German, Dutch, Spanish and Italian.
 
 To add a service or fix a procedure:
 
 1. Copy an existing file, for example `site/registre/services/chatgpt.json`, and name it after the service `id`.
-2. Fill in each action: the settings link, the steps in both languages, whether the deletion is permanent, the publisher's help page (`source`) and the date you checked (`verifieLe`).
+2. Fill in each action: the settings link, the steps in all six languages, whether the deletion is permanent, the publisher's help page (`source`) and the date you checked (`verifieLe`).
 3. Set `verifieSur` to `ecran` if you read the labels on a real account, or `documentation` if you read them in the publisher's help pages.
-4. When adding an assistant to the guide, add it to `ASSISTANTS` in `site/src/registre.js`. Add new action titles to both files in `site/textes/`.
+4. When adding an assistant to the guide, add it to `ASSISTANTS` in `site/src/registre.js`. Add new action titles to every file in `site/textes/`.
 5. Run `npm run prerendu` to copy the steps into the pages, then `npm test`. The tests reject an action with no source, no date or a missing language.
 6. Open a pull request.
 
-Quote button labels exactly as the service displays them in each language. Never click a delete button to check a label: read it.
+Quote button labels exactly as the service displays them in each language. If you could not check a language, keep the English label: the page tells readers so. Never click a delete button to check a label: read it.
 
-`npm run fraicheur` lists the actions nobody has checked for six months.
+`npm run fraicheur` lists the actions nobody has checked for five months. GitHub runs it every month.
 
 ### Use of AI
 
@@ -35,20 +35,20 @@ If you used no AI, write "none". You remain responsible for the content you subm
 
 > **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 
-Zéro Trace repose sur un registre : un fichier JSON par service dans `site/registre/services/`. Chaque fichier liste les gestes de nettoyage du service, avec les étapes en français et en anglais.
+Zéro Trace repose sur un registre : un fichier JSON par service dans `site/registre/services/`. Chaque fichier liste les gestes de nettoyage du service, avec les étapes dans les six langues du guide : français, anglais, allemand, néerlandais, espagnol et italien.
 
 Pour ajouter un service ou corriger une marche à suivre :
 
 1. Copiez un fichier existant, par exemple `site/registre/services/chatgpt.json`, et donnez-lui le nom de l'`id` du service.
-2. Renseignez chaque geste : le lien vers les réglages, les étapes dans les deux langues, le caractère définitif de la suppression, la page d'aide de l'éditeur (`source`) et la date de votre vérification (`verifieLe`).
+2. Renseignez chaque geste : le lien vers les réglages, les étapes dans les six langues, le caractère définitif de la suppression, la page d'aide de l'éditeur (`source`) et la date de votre vérification (`verifieLe`).
 3. Donnez à `verifieSur` la valeur `ecran` si vous avez lu les libellés sur un compte réel, `documentation` si vous les avez lus dans l'aide de l'éditeur.
-4. Pour afficher un nouvel assistant, ajoutez-le à `ASSISTANTS` dans `site/src/registre.js`. Ajoutez les titres des nouveaux gestes aux deux fichiers de `site/textes/`.
-5. Lancez `npm run prerendu` pour recopier les étapes dans les pages, puis `npm test`. Les tests refusent un geste sans source, sans date ou sans l'une des deux langues.
+4. Pour afficher un nouvel assistant, ajoutez-le à `ASSISTANTS` dans `site/src/registre.js`. Ajoutez les titres des nouveaux gestes à chaque fichier de `site/textes/`.
+5. Lancez `npm run prerendu` pour recopier les étapes dans les pages, puis `npm test`. Les tests refusent un geste sans source, sans date ou sans l'une des six langues.
 6. Ouvrez une demande de fusion.
 
-Citez les libellés des boutons tels que le service les affiche dans chaque langue. Ne cliquez jamais sur un bouton de suppression pour vérifier un libellé : lisez-le.
+Citez les libellés des boutons tels que le service les affiche dans chaque langue. Si vous n'avez pas pu vérifier une langue, gardez le libellé anglais : la page le signale. Ne cliquez jamais sur un bouton de suppression pour vérifier un libellé : lisez-le.
 
-`npm run fraicheur` liste les gestes que personne n'a vérifiés depuis six mois.
+`npm run fraicheur` liste les gestes que personne n'a vérifiés depuis cinq mois. GitHub la lance chaque mois.
 
 ### Usage de l'IA
 

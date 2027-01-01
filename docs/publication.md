@@ -4,9 +4,9 @@ Trois supports répondent à des besoins différents.
 
 | Support | Contenu | Adresse ou fichier |
 |---|---|---|
-| Guide interactif | Les procédures en français et en anglais, plus Libroubli en français | [Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/) |
+| Guide interactif | Les procédures en six langues, plus Libroubli en français | [Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/) |
 | Présentation du projet | Présentation de l’INR, exemples et téléchargement | Branche `gh-pages`, dossier racine |
-| Guide autonome | Les deux langues et les fiches des assistants, sans le module Libroubli | `zero-trace.html` |
+| Guide autonome | Le français, l’anglais et les fiches des assistants, sans le module Libroubli | `zero-trace.html` |
 
 Ne mettre aucun identifiant dans les fichiers livrés.
 
@@ -15,8 +15,8 @@ Pour les courtiers, suivre la [procédure de synchronisation et de test](../outi
 ## Vérifier les procédures
 
 1. Lire la source de chaque geste. N’avancer la date de vérification qu’après relecture. Le champ `verifieSur` distingue les libellés vus à l’écran de ceux tirés de l’aide.
-2. Après modification d’une fiche, lancer `npm run prerendu`. Relire les deux pages modifiées. Les articles de `#guide` sont produits par `outils/prerendu.js`.
-3. Lancer les [tests du projet](../README.fr.md#vérifier-une-modification). Le rapport de `npm run fraicheur` signale les procédures de plus de 183 jours.
+2. Après modification d’une fiche, lancer `npm run prerendu`. Relire les six pages modifiées. Les articles de `#guide` sont produits par `outils/prerendu.js`.
+3. Lancer les [tests du projet](../README.fr.md#vérifier-une-modification). Le rapport de `npm run fraicheur` signale les procédures de plus de 150 jours ; GitHub le lance chaque mois. Après 183 jours, la page avertit les visiteurs.
 4. Suivre le [plan d’essai](conception/premiere-version.md) sans confirmer de suppression. Dans GitHub Actions, le contrôle Guide fournit les captures de démonstration. Après un changement d’interface, comparer ces images avec celles de `presentation/images/` et adapter les textes de remplacement.
 5. Pour le serveur du Digital Cleanup Day, suivre la [procédure de déploiement et de retour arrière](deploiement.md).
 
@@ -36,9 +36,9 @@ done
 curl -fsS https://digital-cleanup-day.fr/robots.txt
 ```
 
-- Vérifier le statut 200, le type de contenu et l’absence de consigne `noindex` sur les pages publiques. Ouvrir les deux langues avec JavaScript désactivé.
+- Vérifier le statut 200, le type de contenu et l’absence de consigne `noindex` sur les pages publiques. Ouvrir les six langues avec JavaScript désactivé.
 - Le fichier [robots.txt lu par les moteurs](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt?hl=fr) se situe à la racine du domaine. Le fichier du sous-dossier `/zero-trace/` ne commande pas l’exploration du domaine. Vérifier avec l’équipe du Digital Cleanup Day que sa configuration laisse explorer le guide. Signaler le [plan du site](https://digital-cleanup-day.fr/zero-trace/sitemap.xml) depuis la racine ou dans Search Console.
-- Dans la propriété Search Console du domaine, inspecter les deux pages et comparer les adresses canoniques déclarées avec celles retenues. Après publication, suivre les pages indexées et les requêtes par langue. Les tests locaux ne permettent pas de mesurer un classement.
+- Dans la propriété Search Console du domaine, inspecter les six pages et comparer les adresses canoniques déclarées avec celles retenues. Après publication, suivre les pages indexées et les requêtes par langue. Les tests locaux ne permettent pas de mesurer un classement.
 
 La présentation GitHub Pages a sa propre adresse et son propre contenu. Les ancres internes et le fichier autonome sont exclus des plans de site. Si l’organisation configure un domaine personnalisé, actualiser la page de présentation et son plan de site avant publication.
 

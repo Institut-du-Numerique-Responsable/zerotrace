@@ -1,0 +1,20 @@
+name: Fraîcheur des consignes
+# GitHub prévient par courriel quand ce contrôle échoue : relire alors les consignes listées.
+on:
+  schedule:
+    - cron: "0 7 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fraicheur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run fraicheur

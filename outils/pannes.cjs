@@ -5,6 +5,7 @@ const { chromium } = require("playwright-core");
 const etapes = page => page.locator("#guide h3").count();
 
 (async () => {
+  const { LANGUES } = await import("../site/src/registre.js");
   const browser = await chromium.launch({channel: "chrome"});
   const ouvrir = async (langue, preparer) => {
     const page = await browser.newPage();
@@ -14,7 +15,7 @@ const etapes = page => page.locator("#guide h3").count();
     return page;
   };
   try {
-    for (const langue of ["fr", "en", "de", "nl", "es", "it"]) {
+    for (const langue of LANGUES) {
       const retard = await ouvrir(langue, page => page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z")));
       assert.equal(await etapes(retard), 2, "horloge en retard");
       assert.equal(await retard.locator("#guide input").count(), 2, "horloge en retard : cases");

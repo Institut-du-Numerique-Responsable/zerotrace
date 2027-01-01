@@ -33,6 +33,12 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/clavier.cjs
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/pannes.cjs
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/captures.cjs
+      - name: Essayer les fiches des courtiers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install --quiet playwright==1.56.0
+          cd outils/libroubli
+          NAVIGATEUR=chrome "$RUNNER_TEMP/python/bin/python" verifier.py
       - name: Tester la présentation et le téléchargement
         run: |
           bash outils/presentation.sh "$RUNNER_TEMP/pages"

@@ -51,7 +51,7 @@ Ouvrez [l’accueil](http://127.0.0.1:8000/), [le guide français](http://127.0.
 
 ### Emporter le guide hors ligne
 
-Avec Rust, créez un fichier autonome qui contient les deux langues, les fiches, la police et les images.
+Avec Rust, créez un fichier autonome qui contient le guide en français et en anglais, les fiches, la police et les images.
 
 ```sh
 rustc --edition 2021 outils/apercu.rs -o apercu
@@ -70,7 +70,7 @@ Ouvrez `zero-trace.html` dans le navigateur. Les sites des fournisseurs et leurs
 | La validation des fiches et leur ancienneté | `site/src/registre.js` |
 | Le choix de l’assistant, les coches et le bilan | `site/src/guide.js` |
 
-Après chaque modification du registre des assistants, lancez `npm run prerendu`. Cette commande reporte les consignes dans les deux pages HTML pour que chacun puisse les lire sans JavaScript. Le suivi des étapes nécessite JavaScript.
+Après chaque modification du registre des assistants, lancez `npm run prerendu`. Cette commande reporte les consignes dans les six pages HTML pour que chacun puisse les lire sans JavaScript. Le suivi des étapes nécessite JavaScript.
 
 Le navigateur charge les trois fiches à l’ouverture. Choisir un assistant ne déclenche donc aucune requête supplémentaire. Seul le dossier `site/` est servi. Le code de `server/` utilise le SDK Unlock My Data pour un projet d’envoi de demandes. Il reste séparé du guide.
 

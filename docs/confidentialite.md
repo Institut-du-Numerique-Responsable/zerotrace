@@ -17,7 +17,7 @@ Le module ne dépose aucun cookie. Sans sauvegarde, le suivi reste en mémoire. 
 
 Il n’y a pas d’expiration programmée. D’autres personnes utilisant ton profil de navigateur et les scripts de même origine peuvent lire ces données. La navigation privée, les réglages du navigateur ou la suppression des données du site peuvent faire disparaître le suivi. En cas d’erreur de stockage, vérifie le message affiché avant de quitter la page.
 
-Pour retirer la sauvegarde, suis les [étapes du guide](guide.md). Si la suppression échoue, efface les données du site dans ton navigateur, en sachant que cela peut aussi affecter les autres services du même site. Ferme les autres onglets du module pour éviter qu’ils réenregistrent une ancienne liste.
+Pour retirer la sauvegarde, suis les [étapes du guide](guide.md). Si la suppression échoue, efface les données du site dans ton navigateur, en sachant que cela peut aussi affecter les autres services du même site. Les autres onglets du module suivent le changement.
 
 ## Traces sur le serveur
 

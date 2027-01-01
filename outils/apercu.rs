@@ -1,5 +1,5 @@
 // Exporte le guide français et anglais dans un seul fichier HTML sans serveur.
-// Les liens vers les autres langues ouvrent le guide en ligne.
+// Les liens vers les autres langues et vers Courtiers ouvrent le guide en ligne.
 // Usage, depuis la racine du dépôt : rustc --edition 2021 outils/apercu.rs -o apercu
 // ./apercu > zero-trace.html
 use std::{
@@ -124,7 +124,8 @@ if (new URLSearchParams(location.search).get("lang") === "en") {{
     }
     assert!(!script.to_lowercase().contains("</script"));
     page = page.replace("</body>", &format!("<template id=\"english\">{}</template>\n<script type=\"module\">{script}</script>\n</body>", entre(&en,"<body>","</body>")))
-        .replace("../fr/", "?lang=fr").replace("../en/", "?lang=en");
+        .replace("../fr/", "?lang=fr").replace("../en/", "?lang=en")
+        .replace("\"./courtiers/\"", "\"https://digital-cleanup-day.fr/zero-trace/fr/courtiers/\"");
     for langue in ["de", "nl", "es", "it"] {
         page = page.replace(
             &format!("../{langue}/"),

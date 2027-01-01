@@ -92,20 +92,21 @@ async function tester(page, url, langue, largeur) {
 }
 
 (async () => {
+  const { LANGUES } = await import("../site/src/registre.js");
   const browser = await chromium.launch({channel: "chrome"});
   try {
     const accueil = await browser.newPage({ viewport: { width: 320, height: 900 } });
     await accueil.goto("http://127.0.0.1:8000/");
-    for (const langue of ["fr", "en", "de", "nl", "es", "it"]) {
+    for (const langue of LANGUES) {
       await accueil.keyboard.press("Tab");
       assert.equal(await accueil.locator(":focus").getAttribute("hreflang"), langue);
     }
     assert.ok(await accueil.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await accueil.keyboard.press("Enter");
-    await accueil.waitForURL("http://127.0.0.1:8000/it/");
+    await accueil.waitForURL("http://127.0.0.1:8000/" + LANGUES.at(-1) + "/");
     await accueil.close();
 
-    for (const langue of ["fr", "en", "de", "nl", "es", "it"]) {
+    for (const langue of LANGUES) {
       for (const largeur of [320, 1280]) {
         const page = await browser.newPage();
         await tester(page, "http://127.0.0.1:8000/" + langue + "/", langue, largeur);

@@ -15,7 +15,7 @@ git diff --no-index -- outils/libroubli/amont/registre/courtiers "$LIBROUBLI/reg
 
 Le dernier contrôle compare la sélection au registre complet. Un code de sortie 1 indique des différences attendues. Examiner aussi les retraits, changements de domaine et identifiants renommés.
 
-1. Copier uniquement les YAML examinés dans `amont/registre/courtiers/`. Retirer les fiches obsolètes après vérification. Vérifier les adresses et formulaires sur les sources officielles. Un changement d’identifiant peut rendre une entrée de suivi inaccessible.
+1. Copier uniquement les YAML examinés dans `amont/registre/courtiers/`. Retirer les fiches obsolètes après vérification. Vérifier les adresses et formulaires sur les sources officielles. Le suivi d’une fiche retirée ou renommée reste affiché sous son ancien identifiant.
 2. L’importateur exige `vise_ue: true`, exclut les états `blocked`, `dead` et `drifted`, et accepte les méthodes `email`, `formulaire` et `portail`. Il contrôle les URL HTTPS, la syntaxe des courriels et les doublons d’identifiants. Ces contrôles ne prouvent pas que le contact appartient au courtier.
 3. Actualiser le commit cité ici et dans le pied de page HTML. Reporter les changements de licence, crédits et notices dans `amont/` et les fichiers publics `licence.txt` et `credits.txt`.
 4. Régénérer le fichier depuis ce dossier. Ne pas modifier le JavaScript produit à la main.
@@ -43,6 +43,6 @@ Le premier test simule le navigateur. Le second ouvre le fichier local sur écra
 
 ## Livrer sur Rise
 
-Suivre la [procédure du dépôt](../../docs/deploiement.md). Seul `site/` est public. Les scripts `integrer.py` et `livrer.sh` servent à ajouter le module à une ancienne copie qui en est dépourvue. Ils ne mettent pas à jour une version déjà intégrée.
+Suivre la [procédure du dépôt](../../docs/deploiement.md). Seul `site/` est public.
 
 [Architecture](../../docs/architecture.md) · [Confidentialité](../../docs/confidentialite.md)

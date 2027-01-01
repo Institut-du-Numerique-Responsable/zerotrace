@@ -1,8 +1,11 @@
+import os
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
-    browser=pw.chromium.launch()
-    p=browser.new_page(viewport={'width':360,'height':790})
+    # NAVIGATEUR=chrome utilise le Chrome installé, sinon le Chromium de Playwright.
+    browser=pw.chromium.launch(channel=os.environ.get('NAVIGATEUR'))
+    contexte=browser.new_context(viewport={'width':360,'height':790})
+    p=contexte.new_page()
     errors=[]; requests=[]
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('request',lambda r: requests.append(r.url))
@@ -27,9 +30,38 @@ with sync_playwright() as pw:
     assert not requests,requests
     p.reload()
     assert 'En attente' in p.inner_text('#liste') and not p.input_value('#mail')
+    # Un second onglet ajoute sa demande sans effacer celle du premier, et inversement.
+    cle='zerotrace.libroubli.v1'
+    def envoyer(page,id):
+        page.select_option('#choix',id)
+        page.fill('#nom','Alice Exemple')
+        page.fill('#mail','alice@example.org')
+        page.click('#generer')
+        page.click('#envoye')
+    def suivis(page): return set(page.evaluate('k=>Object.keys(JSON.parse(localStorage.getItem(k)))',cle))
+    q=contexte.new_page()
+    q.goto(p.url)
+    envoyer(q,ids[0])
+    p.locator('#liste p').nth(1).wait_for(timeout=3000)
+    envoyer(p,ids[1])
+    assert suivis(p)=={ids[-1],ids[0],ids[1]},suivis(p)
+    # Une demande faite avant de cocher la case rejoint le suivi déjà enregistré.
+    q.evaluate("document.getElementById('garder').checked=false")
+    envoyer(p,ids[2])
+    q.check('#garder')
+    assert ids[2] in suivis(q),suivis(q)
+    # Un courtier retiré du registre garde sa demande, même après un nouvel envoi.
+    p.evaluate("k=>{const d=JSON.parse(localStorage.getItem(k));d['courtier-retire']={date:0,done:false};localStorage.setItem(k,JSON.stringify(d))}",cle)
+    p.reload()
+    assert 'courtier-retire' in p.inner_text('#liste')
+    envoyer(p,ids[3])
+    assert 'courtier-retire' in suivis(p)
     p.on('dialog',lambda d:d.accept())
     p.click('#effacer')
     assert p.evaluate('localStorage.length')==0
+    # L'effacement vaut pour les deux onglets.
+    q.get_by_text('Aucun envoi confirmé.').wait_for(timeout=3000)
+    assert not q.is_checked('#garder')
     assert not errors,errors
     print('40 fiches, mobile, réseau, suivi, suppression OK')
     browser.close()
