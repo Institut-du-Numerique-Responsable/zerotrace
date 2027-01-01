@@ -19,7 +19,7 @@ summary { color: var(--bleu); font-weight: 650; padding-block: .5rem; cursor: po
 #exemple { white-space: pre-line; background: #e9f6fc; border-radius: .45rem; padding: 1rem; margin: 0; }
 textarea { margin-bottom: 1rem; }
 #externe:not([hidden]) { display: inline-block; font-weight: 650; border: 1px solid; border-radius: .55rem; padding: .68rem 1.2rem; margin-block: .25rem; }
-@media (max-width: 40rem) { .hero .wrap { background-image: none; padding-block: .8rem; } .formulaire section { margin-block: 1rem; } }
+@media (max-width: 40rem) { .hero .wrap { background-image: none; padding-block: .8rem; } .formulaire section { margin-block: 1rem; } .formulaire .champ { margin-block: .4rem; } }
 .formulaire input:not([type=checkbox]), select, textarea {
   display: block; width: 100%; height: auto; margin-top: .25rem; padding: .7rem;
   font: inherit; font-weight: 400; color: inherit; background: white; border: 1px solid #628180; border-radius: .45rem;
