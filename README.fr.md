@@ -13,7 +13,7 @@
 
 [English](README.md) · **Français**
 
-Zéro Trace aide à supprimer des conversations, à vérifier ce que mémorisent ChatGPT, Claude et Mistral et à retrouver des comptes oubliés. Chacun choisit ce qu’il souhaite garder et confirme lui-même les suppressions chez le fournisseur.
+Zéro Trace aide à effacer ses traces dans ChatGPT, Claude et Mistral, à supprimer ses vieux comptes et, en français, à demander l’effacement de ses données revendues. Chacun choisit ce qu’il souhaite garder et confirme lui-même les suppressions chez le fournisseur.
 
 L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europe](https://isit-europe.org/) maintiennent ce guide libre et gratuit pour le [Digital Cleanup Day](https://digital-cleanup-day.fr/). Il complète [Boîte Nette](https://boitenette.institutnr.org/), consacré à la messagerie.
 
