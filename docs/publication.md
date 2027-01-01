@@ -1,0 +1,51 @@
+# Publier et vérifier Zéro Trace
+
+Trois supports répondent à des besoins différents.
+
+| Support | Contenu | Adresse ou fichier |
+|---|---|---|
+| Guide interactif | Les procédures en français et en anglais | [Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/) |
+| Présentation du projet | Présentation de l’INR, exemples et téléchargement | Branche `gh-pages`, dossier racine |
+| Guide autonome | Les deux langues et les fiches dans un seul fichier | `zero-trace.html` |
+
+La préversion privée sur OVH reste séparée. Conserver son authentification et son en-tête `X-Robots-Tag: noindex`. Ne mettre aucun identifiant dans les fichiers livrés.
+
+## Vérifier les procédures
+
+1. Lire la source de chaque geste. N’avancer la date de vérification qu’après relecture. Le champ `verifieSur` distingue les libellés vus à l’écran de ceux tirés de l’aide.
+2. Après modification d’une fiche, lancer `npm run prerendu`. Relire les deux pages modifiées. Les articles de `#guide` sont produits par `outils/prerendu.js`.
+3. Lancer les [tests du projet](../README.fr.md#vérifier-une-modification). Le rapport de `npm run fraicheur` signale les procédures de plus de 183 jours.
+4. Suivre le [plan d’essai](conception/premiere-version.md) sans confirmer de suppression. Dans GitHub Actions, le contrôle Guide fournit les captures de démonstration. Après un changement d’interface, comparer ces images avec celles de `presentation/images/` et adapter les textes de remplacement.
+5. Pour le serveur du Digital Cleanup Day, suivre la [procédure de déploiement et de retour arrière](deploiement.md).
+
+## Contrôler le référencement
+
+Les trois pages du guide annoncent chacune leur URL canonique. Les liens `hreflang` relient les versions française et anglaise à la page de choix de langue, identifiée par `x-default`. Les fiches restent lisibles dans le HTML initial. Chaque page contient un titre et une description, ainsi que des données de partage et des données structurées.
+
+Après une mise en ligne, interroger les adresses publiques sans session ouverte.
+
+```sh
+base=https://digital-cleanup-day.fr/zero-trace
+for page in / /fr/ /en/ /sitemap.xml; do
+  curl -fsS -D - -o /dev/null "$base$page"
+done
+curl -fsS https://digital-cleanup-day.fr/robots.txt
+```
+
+- Vérifier le statut 200, le type de contenu et l’absence de consigne `noindex` sur les pages publiques. Ouvrir les deux langues avec JavaScript désactivé.
+- Le fichier [robots.txt lu par les moteurs](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt?hl=fr) se situe à la racine du domaine. Le fichier du sous-dossier `/zero-trace/` ne commande pas l’exploration du domaine. Vérifier avec l’équipe du Digital Cleanup Day que sa configuration laisse explorer le guide. Signaler le [plan du site](https://digital-cleanup-day.fr/zero-trace/sitemap.xml) depuis la racine ou dans Search Console.
+- Dans la propriété Search Console du domaine, inspecter les deux pages et comparer les adresses canoniques déclarées avec celles retenues. Après publication, suivre les pages indexées et les requêtes par langue. Les tests locaux ne permettent pas de mesurer un classement.
+
+La présentation GitHub Pages a sa propre adresse et son propre contenu. Les ancres internes et le fichier autonome sont exclus des plans de site. Si l’organisation configure un domaine personnalisé, actualiser la page de présentation et son plan de site avant publication.
+
+## Reproduire le site de présentation
+
+Depuis la racine du dépôt, avec Rust et Bash, choisir un dossier neuf. Le script y rassemble la page, les captures, la police sous licence, les logos et le guide autonome.
+
+```sh
+sortie="$(mktemp -d)"
+bash outils/presentation.sh "$sortie"
+python3 -m http.server 8001 --bind 127.0.0.1 --directory "$sortie"
+```
+
+Ouvrir [la présentation locale](http://127.0.0.1:8001/). Vérifier que le téléchargement ouvre un guide utilisable sans réseau. Le contenu de ce dossier est destiné à la racine de la branche `gh-pages`. Dans les [réglages Pages](https://github.com/Institut-du-Numerique-Responsable/zerotrace/settings/pages), la source correspondante est « Deploy from a branch », puis `gh-pages` et `/(root)`.
