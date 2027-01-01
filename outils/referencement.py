@@ -122,6 +122,13 @@ class Referencement(unittest.TestCase):
         liens = {a["href"] for a in Page(SITE / "fr/courtiers/index.html").trouver("a")}
         self.assertLessEqual({"../#parcours", "../#comptes", "./", "#suivi", "../#propos", *(f"../../{l}/" for l in LANGUES)}, liens)
 
+    def test_evitement_et_saisie_des_courtiers(self):
+        page = Page(SITE / "fr/courtiers/index.html")
+        self.assertEqual("skip", page.trouver("a")[0].get("class"))
+        self.assertTrue(page.trouver("main", id=page.trouver("a")[0]["href"].removeprefix("#")))
+        self.assertTrue(page.trouver("input", id="nom", autocomplete="name"))
+        self.assertTrue(page.trouver("input", id="mail", autocomplete="email"))
+
     def test_trois_parcours(self):
         guide = (SITE / "fr/index.html").read_text(encoding="utf-8")
         actions = guide.split('<div class="actions">')[1].split("</div>")[0]
