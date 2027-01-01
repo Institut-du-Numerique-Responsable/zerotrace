@@ -1,46 +1,57 @@
-name: Publier Zéro Trace 0.1.0 bêta 1
+name: Vérifier les téléchargements de Zéro Trace 0.1.0 bêta 1
 on:
   push:
     branches: [livraison-0.1.0-beta.1]
 permissions: {}
-concurrency: livraison-0.1.0-beta.1
 jobs:
-  publier:
-    if: github.repository == 'Institut-du-Numerique-Responsable/zerotrace'
+  verifier:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    env:
-      CIBLE: faf01250ee3e5f64447fd05b3b8355a148c897df
-      VERSION: v0.1.0-beta.1
+    timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: faf01250ee3e5f64447fd05b3b8355a148c897df
-          persist-credentials: false
-      - name: Préparer le guide et la documentation de la version testée
+      - name: Comparer le site public aux fichiers validés
         run: |
-          test "$(git rev-parse HEAD)" = "$CIBLE"
-          rustc --edition 2021 outils/apercu.rs -o "$RUNNER_TEMP/apercu"
-          "$RUNNER_TEMP/apercu" >zero-trace.html
-          echo "524ff2eaa27dd6fb7b880f34a96a5f6b691d57a7760ece882083ea19d4d44759  zero-trace.html" | sha256sum --check
-          python3 outils/referencement.py zero-trace.html
-          zip -X -q zero-trace-docs.zip docs/guide.md docs/version-0.1.0-beta.1.md presentation/images/*.png LICENSE
-          unzip -tq zero-trace-docs.zip
-          sha256sum zero-trace.html zero-trace-docs.zip >SHA256SUMS
-      - name: Publier la préversion et vérifier les pièces jointes
-        env:
-          GH_TOKEN: ${{ github.token }}
+          site=https://institut-du-numerique-responsable.github.io/zerotrace/
+          mkdir images fonts
+          cat > attendu <<'FICHIERS'
+          c3f6f94b09a64417b54cdf2c16528adb79da13e441c4492e14ff7005e9553f66  index.html
+          40c8a1d73d289546b28cb976c410baadc6285d5aa56ebed9ae1aa35f39d256bc  projet.css
+          90f6a278654addb2da8319218c59da48b2f823f4c6257c5676a7c4dc95682e72  images/assistants.png
+          6c2543bedbdc138552233b14c3a93875dca8b5033b086e80357b7e751afaca8a  images/bilan.png
+          9fc475232f8f27980d4dbcae7bb314bccb813e8ca8bc042e9714bf1b03eface2  images/comptes.png
+          ff7a340333d781638778f8bce3b614abcdd561fe3b5cc376b221ea39b6056a46  images/logo-dcd-tricolore.webp
+          098a8e0461d26021da03ec238ad001916f7109e75da0ae8c852dadb56af2cf36  images/logo-enovateurs.svg
+          5e682218818b5a3fb758002077fd640ce4d736fd73088b4dff9c7ad67c3cd643  images/logo-inr.webp
+          dbf93a9ae597539e26f57351c4c8468012aca88db5eac6b1a17afebd86720f49  images/logo-isit-belgique.webp
+          640b48916a7d638ef67e5b63f124533f0c1c1fbed662f6537c9d2c7d12420095  images/logo-isit-suisse.webp
+          893926301be7ae5c23f715150011b0b9e965ec15cdc7331eceb65c1ade9034c9  images/logo-world-cleanup-day-france.webp
+          b6a61ff22cc6748f462d38dd8de5bfb1c31c558a49e9276f68a40d7a275b0aef  images/recherche.svg
+          fbc4c9a72266d66689621c1c438f71e214c2141a6416b667f9c5e556bbc2e7b3  fonts/Poppins-OFL.txt
+          9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526  fonts/poppins-700.woff2
+          6ec0973798d09ec6cd743a8e8e7574b11346255b6c0432b7a16440599c14192d  sitemap.xml
+          524ff2eaa27dd6fb7b880f34a96a5f6b691d57a7760ece882083ea19d4d44759  zero-trace.html
+          57fb42fbcd0b037ce528ed8f72f1ec095d67bc6825ecf1448ff39be1fe68a4b4  LICENSE.txt
+          FICHIERS
+          while read -r somme fichier; do
+            chemin="$fichier"
+            if [[ "$fichier" = index.html ]]; then chemin=""; fi
+            curl -fsSL --retry 2 --max-time 20 "$site$chemin" -o "$fichier"
+          done < attendu
+          sha256sum --check attendu
+      - name: Vérifier le guide et les captures de la release
         run: |
-          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Cette version existe déjà. Aucun remplacement."
-            exit 0
-          fi
-          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$CIBLE" --prerelease --latest=false \
-            --title "Zéro Trace 0.1.0 bêta 1" --notes-file docs/version-0.1.0-beta.1.md \
-            zero-trace.html zero-trace-docs.zip SHA256SUMS
-          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets --jq '{url,isPrerelease,files:[.assets[].name]}'
-          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/controle"
-          cd "$RUNNER_TEMP/controle"
+          version=https://github.com/Institut-du-Numerique-Responsable/zerotrace/releases/download/v0.1.0-beta.1
+          mkdir version
+          cd version
+          for fichier in zero-trace.html zero-trace-docs.zip SHA256SUMS; do
+            curl -fsSL --retry 2 --max-time 30 "$version/$fichier" -o "$fichier"
+          done
           sha256sum --check SHA256SUMS
+          cmp zero-trace.html ../zero-trace.html
+          unzip -tq zero-trace-docs.zip
+          for image in assistants comptes bilan; do
+            unzip -p zero-trace-docs.zip "presentation/images/$image.png" | cmp - "../images/$image.png"
+          done
+      - name: Contrôler le lien vers le guide du Digital Cleanup Day
+        run: |
+          curl -fsSL --retry 2 --max-time 20 https://digital-cleanup-day.fr/zero-trace/ -o accueil
+          grep -qi 'Zéro Trace' accueil
