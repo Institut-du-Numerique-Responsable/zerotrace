@@ -26,6 +26,7 @@ fieldset { border: 0; padding: 0; margin: 1.2rem 0; }
 legend { font-weight: 600; padding: 0; }
 fieldset label { font-weight: 400; margin: .5rem 0; }
 #seule { margin-left: 1.9rem; }
+#formulaires { margin-top: 1.8rem; }
 button:disabled { opacity: 1; color: var(--secondaire); border-color: var(--bord); cursor: default; }
 @media (max-width: 40rem) { .hero .wrap { background-image: none; padding-block: .8rem; } .formulaire section { margin-block: 1rem; } .formulaire .champ { margin-block: .4rem; } }
 .formulaire input:not([type=checkbox],[type=radio]), select, textarea {
