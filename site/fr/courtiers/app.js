@@ -25,38 +25,52 @@ function save() {
 function resetLetter() {
   el('lettre').hidden = true;
   for (const id of ['info','erreur','dest']) el(id).textContent = '';
+  for (const id of ['choix','nom','mail']) el(id).ariaInvalid = null;
   el('texte').value = '';
 }
+function refuser(id, message) {
+  el('erreur').textContent = message;
+  el(id).ariaInvalid = 'true';
+  el(id).focus();
+}
+const lettre = (entreprise, nom, mail) => `Bonjour,
+
+Je souhaite exercer mon droit à l’effacement auprès de ${entreprise} au titre de l’article 17 du RGPD, dans les conditions prévues par cet article. Je m’oppose également à l’utilisation de mes données à des fins de prospection.
+
+Nom : ${nom}
+Adresse électronique : ${mail}
+
+Merci de me confirmer les suites données à ma demande et, si certaines données doivent être conservées, de m’en préciser les motifs.
+
+Cordialement,
+${nom}`;
 function detail() {
   resetLetter();
   const r = current(), box = el('fiche');
   box.replaceChildren();
-  el('profil').hidden = !r;
   if (!r) return;
   const source = document.createElement('a');
   source.href = r.source_url;
   source.target = '_blank';
   source.rel = 'noopener noreferrer';
-  source.textContent = 'Source externe';
-  box.append(r.nom+' · '+r.pays+' · '+(r.methode==='email'?r.email:'Formulaire externe'),
-    document.createElement('br'),source,' · Vérification du '+r.verifie_le);
+  source.textContent = 'page où figure ce contact';
+  const envoi = document.createElement('p');
+  envoi.append(r.nom+' ('+pays.of(r.pays)+') reçoit les demandes '
+    +(r.methode==='email'?'par e-mail : '+r.email:'sur son formulaire en ligne')+'. Vérifié le '
+    +new Date(r.verifie_le).toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'UTC'})+', ',source,'.');
   const note = document.createElement('p');
   note.textContent = r.notes || '';
-  box.append(note);
-  if (r.formulaire_url) {
-    const link = source.cloneNode();
-    link.href = r.formulaire_url;
-    link.textContent = 'Ouvrir le formulaire externe de '+r.nom;
-    box.append(link);
-  }
+  box.append(envoi,note);
 }
-function filter() {
-  const list = registre.filter(r => (!el('cat').value || el('cat').value===r.categorie)
-    && [r.nom,...r.domaines].join(' ').toLowerCase().includes(el('q').value.trim().toLowerCase()));
-  el('choix').replaceChildren(new Option(list.length+' résultat(s) · Choisir…',''),
-    ...list.map(r=>new Option(r.nom+' — '+(r.methode==='email'?'courriel':'formulaire'),r.id)));
-  detail();
-}
+const pays = new Intl.DisplayNames('fr',{type:'region'});
+const activites = {people_search:'Annuaires et recherche de personnes', b2b_contacts:'Contacts professionnels', marketing:'Publicité'};
+el('choix').replaceChildren(new Option('Choisis une entreprise',''), ...Object.entries(activites).map(([id, nom]) => {
+  const groupe = document.createElement('optgroup');
+  groupe.label = nom;
+  groupe.append(...registre.filter(r => r.categorie===id).map(r => new Option(r.nom,r.id)));
+  return groupe;
+}));
+el('exemple').textContent = lettre('PagesJaunes','Camille Martin','camille.martin@example.org');
 function render() {
   const box = el('liste');
   box.replaceChildren();
@@ -76,30 +90,23 @@ function render() {
   }
   if (!box.childNodes.length) box.textContent = 'Aucun envoi confirmé.';
 }
-el('q').oninput = el('cat').onchange = filter;
 el('choix').onchange = detail;
 el('nom').oninput = el('mail').oninput = resetLetter;
 el('generer').onclick = () => {
   resetLetter();
   const r = current(), nom = el('nom').value.trim(), mail = el('mail').value;
-  if (!nom || !el('mail').checkValidity()) {
-    el('erreur').textContent = 'Indique ton nom et une adresse électronique valide.';
-    return;
-  }
-  el('dest').textContent = r.nom+' · '+(r.methode==='email'?r.email:'Copie le texte dans le formulaire externe indiqué plus haut.');
-  el('texte').value = `Bonjour,
-
-Je souhaite exercer mon droit à l’effacement auprès de ${r.nom} au titre de l’article 17 du RGPD, dans les conditions prévues par cet article. Je m’oppose également à l’utilisation de mes données à des fins de prospection.
-
-Nom : ${nom}
-Adresse électronique : ${mail}
-
-Merci de me confirmer les suites données à ma demande et, si certaines données doivent être conservées, de m’en préciser les motifs.
-
-Cordialement,
-${nom}`;
+  if (!r) return refuser('choix','Choisis une entreprise dans la liste.');
+  if (!nom) return refuser('nom','Écris ton nom. Exemple : Camille Martin');
+  if (!el('mail').checkValidity()) return refuser('mail','Écris une adresse e-mail complète. Exemple : camille.martin@example.org');
+  el('dest').textContent = r.methode==='email' ? 'À envoyer à '+r.nom+' : '+r.email
+    : 'Copie ta lettre, puis colle-la dans le formulaire de '+r.nom+'.';
+  el('texte').value = lettre(r.nom, nom, mail);
   el('ouvrir').hidden = r.methode!=='email';
+  el('externe').hidden = r.methode==='email';
+  el('externe').href = r.formulaire_url ?? '';
+  el('externe').textContent = 'Ouvrir le formulaire de '+r.nom;
   el('lettre').hidden = false;
+  el('texte').selectionEnd = 0;
   el('texte').focus();
 };
 el('copier').onclick = async () => {
@@ -136,8 +143,8 @@ window.addEventListener('storage', e => {
   render();
 });
 function clearInputs() {
-  for (const id of ['nom','mail','q','cat']) el(id).value = '';
-  filter();
+  for (const id of ['nom','mail','choix']) el(id).value = '';
+  detail();
 }
 el('effacer').onclick = () => {
   if (!confirm('Supprimer les saisies et tout le suivi local ?')) return;

@@ -13,7 +13,7 @@ Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/cou
 | Action | Qui peut voir quoi ? |
 | --- | --- |
 | Ouvrir la page | Le serveur reçoit une requête avec ton adresse IP et des informations sur ton navigateur. La page charge le registre complet. |
-| Chercher, sélectionner, rédiger | Le module traite la recherche, le choix du courtier, ton nom, ton adresse électronique et le texte dans le navigateur. Il ne les envoie pas à Zéro Trace. |
+| Choisir une entreprise, rédiger | Le module traite le choix du courtier, ton nom, ton adresse électronique et le texte dans le navigateur. Il ne les envoie pas à Zéro Trace. |
 | Ouvrir une source ou un formulaire | Tu contactes un site externe qui voit ta connexion. Le module ne préremplit pas son formulaire. |
 | Copier une lettre | Le texte passe dans le presse-papiers. Son historique ou sa synchronisation peuvent en conserver une copie. |
 | Ouvrir la messagerie | Le gestionnaire de courrier reçoit le destinataire, l’objet et le texte. Un brouillon peut être enregistré ou synchronisé avant tout envoi. |
@@ -29,7 +29,7 @@ Pour retirer la sauvegarde, suis les [étapes du guide](guide.md). Si la suppres
 
 ## Traces sur le serveur
 
-Le site Digital Cleanup Day héberge Zéro Trace. Son serveur note chaque page ou fichier demandé, avec ton adresse IP, la date et ton navigateur. Il ne reçoit ni tes coches, ni tes recherches, ni le courtier choisi, ni ta lettre.
+Le site Digital Cleanup Day héberge Zéro Trace. Son serveur note chaque page ou fichier demandé, avec ton adresse IP, la date et ton navigateur. Il ne reçoit ni tes coches, ni le courtier choisi, ni ta lettre.
 
 Ces journaux servent à la mesure d’audience dans Matomo, sans cookie ni script, et à la sécurité. Le serveur les garde 15 jours au plus. La page [Protection des données](https://digital-cleanup-day.fr/confidentialite/) du site indique le responsable, le contact et les durées. Ton fournisseur d’accès et les autres intermédiaires réseau suivent leurs propres règles.
 

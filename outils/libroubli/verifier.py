@@ -10,9 +10,35 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('request',lambda r: requests.append(r.url))
     p.goto(Path('../../site/fr/courtiers/index.html').resolve().as_uri())
-    # Page, deux styles, deux scripts, image et police : rien hors du site.
-    assert len(requests)==7 and all(r.startswith('file:') for r in requests),requests
+    # Page, deux styles, deux scripts et police : rien hors du site.
+    assert len(requests)==6 and all(r.startswith('file:') for r in requests),requests
     requests.clear()
+    # À l'arrivée, les trois champs et le bouton tiennent dans l'écran, chaque champ avec son exemple.
+    for largeur,hauteur in ((1280,800),(390,844)):
+        p.set_viewport_size({'width':largeur,'height':hauteur})
+        for id in ('choix','nom','mail','generer'):
+            boite=p.locator('#'+id).bounding_box()
+            assert boite and boite['y']+boite['height']<=hauteur,(largeur,id,boite)
+    for id in ('choix','nom','mail'):
+        aide=p.get_attribute('#'+id,'aria-describedby').split()
+        assert 'Exemple' in p.inner_text('#'+aide[0]),id
+    p.set_viewport_size({'width':360,'height':790})
+    requests.clear()
+    # Une saisie incomplète mène au champ à corriger.
+    def erreur(id,mot):
+        p.click('#generer')
+        assert p.evaluate('document.activeElement.id')==id and mot in p.inner_text('#erreur'),id
+        assert p.get_attribute('#'+id,'aria-invalid')=='true' and p.is_hidden('#lettre')
+    erreur('choix','entreprise')
+    p.select_option('#choix','criteo')
+    erreur('nom','nom')
+    p.fill('#nom','Alice Exemple')
+    p.fill('#mail','alice')
+    erreur('mail','adresse')
+    p.fill('#mail','alice@example.org')
+    assert p.get_attribute('#mail','aria-invalid')!='true'
+    p.click('#voir')
+    assert 'Camille Martin' in p.inner_text('#exemple')
     ids=p.eval_on_selector_all('#choix option','opts=>opts.map(o=>o.value).filter(Boolean)')
     assert len(ids)==40
     for id in ids:
@@ -21,7 +47,9 @@ with sync_playwright() as pw:
         p.fill('#mail','alice@example.org')
         p.click('#generer')
         assert 'alice@example.org' in p.input_value('#texte')
+        assert p.evaluate("document.getElementById('texte').scrollTop")==0,'la lettre s’ouvre sur son début'
         assert p.is_visible('#ouvrir')==p.evaluate("current().methode==='email'")
+        assert p.is_visible('#externe')!=p.is_visible('#ouvrir'),id
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),id
     p.click('#envoye')
     assert p.evaluate('localStorage.length')==0

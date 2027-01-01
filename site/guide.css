@@ -82,7 +82,8 @@ article strong { background: #fff5db; color: #633d04; font-size: .95rem; padding
 ol { padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
 li { padding: .18rem 0; }
 li::marker { font-weight: bold; color: var(--bleu); }
-article > a { margin-top: auto; }
+article > a { margin-top: 1rem; }
+article > .info { margin-top: auto; }
 label { border-top: 1px solid var(--bord); padding-top: 1.1rem; display: flex; gap: .7rem; width: 100%; cursor: pointer; align-items: center; }
 input { width: 1.4rem; height: 1.4rem; margin: 0; flex-shrink: 0; }
 #resume { background: #e6f7f3; border-left: .4rem solid var(--menthe); padding: clamp(1rem,3vw,2rem); }

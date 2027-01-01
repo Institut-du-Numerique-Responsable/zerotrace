@@ -27,7 +27,7 @@ git diff -- ../../site/fr/courtiers/registre.js
 git status --short
 ```
 
-Si le nombre de fiches évolue, vérifier la liste avant de modifier les attentes et messages de `test.cjs` et `verifier.py`, puis les deux README et cette page. Pour une nouvelle catégorie, vérifier le filtre dans le HTML.
+Si le nombre de fiches évolue, vérifier la liste avant de modifier les attentes et messages de `test.cjs` et `verifier.py`, puis les deux README et cette page. Pour une nouvelle catégorie, ajouter son nom à `activites` dans `app.js`.
 
 ## Tester avant publication
 
