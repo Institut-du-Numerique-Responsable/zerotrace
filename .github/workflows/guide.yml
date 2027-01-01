@@ -31,6 +31,7 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/clavier.cjs
+          NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/pannes.cjs
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/captures.cjs
       - name: Tester la présentation et le téléchargement
         run: |

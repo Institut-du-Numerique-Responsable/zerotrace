@@ -1,5 +1,5 @@
 // Écrit dans les pages les étapes du registre, lisibles sans JavaScript (moteurs, assistants IA, lecteurs).
-// guide.js les remplace par la version à cocher. Usage : npm run prerendu, après chaque modification du registre.
+// guide.js les remplace par la version à cocher, et les remet si une fiche ne charge pas. Usage : npm run prerendu, après chaque modification du registre.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import fr from "../site/textes/fr.js";
@@ -12,7 +12,7 @@ const contenu = texte => echapper(texte).replaceAll("&quot;", '"');
 function procedure(service, geste, langue) {
   const texte = { fr, en }[langue];
   const date = new Date(geste.verifieLe).toLocaleDateString(langue, { dateStyle: "long", timeZone: "UTC" });
-  return `          <article>
+  return `          <article data-service="${service.id}">
             <h3>${contenu(service.nom + " · " + texte[geste.id])}</h3>
 ${geste.definitif ? `            <strong>${contenu(texte.avertissement)}</strong>\n` : ""}            <ol>
 ${geste.etapes[langue].map(etape => `              <li>${contenu(etape)}</li>`).join("\n")}

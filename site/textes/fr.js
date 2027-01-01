@@ -9,5 +9,5 @@ export default {
   ancien: "Cette procédure date de plus de six mois. Consulte l’aide avant de continuer.",
   fait: "J’ai terminé cette étape",
   bilan: (n, total) => "Étapes terminées : " + n + " sur " + total,
-  erreur: "Impossible de charger ce guide. Recharge la page pour réessayer.",
+  erreur: "Impossible de charger les cases à cocher. Les étapes restent lisibles ci-dessous. Recharge la page pour réessayer.",
 };
