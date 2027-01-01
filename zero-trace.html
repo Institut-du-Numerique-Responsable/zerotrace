@@ -492,11 +492,13 @@ const en = {
   bilan: (n, total) => n + " of " + total + " steps completed",
   erreur: "Could not load the checkboxes. You can still read the steps below. Reload the page to try again.",
 };
-const {gestesPerimes} = (() => {
+const {ASSISTANTS, gestesPerimes} = (() => {
 // Règles du registre des services : chaque fiche décrit un service et les
 // gestes de nettoyage qu'il offre. Fonctions pures, sans accès au réseau.
 
 const LANGUES = ["fr", "en"];
+// Assistants affichés par le guide, dans cet ordre. Chacun a sa fiche dans registre/services.
+const ASSISTANTS = ["chatgpt", "claude", "mistral"];
 const FAMILLES = ["assistant-ia", "reseau-social", "courtier-en-donnees"];
 
 // « ecran » : libellés lus sur un compte réel. « documentation » : lus dans
@@ -573,7 +575,7 @@ function gestesPerimes(services, maintenant, joursMax = 183) {
   }
   return perimes;
 }
-return {gestesPerimes}; })();
+return {ASSISTANTS, gestesPerimes}; })();
 const registreLocal = Object.create(null);
 {const fiche = {
   "id": "chatgpt",
@@ -736,7 +738,6 @@ const lireFiche = async url => ({ok:true, json:async () => registreLocal[url.spl
 
 const langue = document.documentElement.lang;
 const texte = { fr, en }[langue];
-const assistants = ["chatgpt", "claude", "mistral"];
 const guide = document.querySelector("#guide");
 // Étapes écrites dans la page : elles reviennent quand une fiche ne charge pas.
 const statiques = Array.from(guide.children);
@@ -861,10 +862,10 @@ async function charger(id) {
   return reponse.json();
 }
 
-const fiches = await Promise.allSettled(assistants.map(charger));
+const fiches = await Promise.allSettled(ASSISTANTS.map(charger));
 const choix = document.querySelector("#choix");
 for (const [index, fiche] of fiches.entries()) {
-  const secours = statiques.filter(article => article.dataset.service === assistants[index]);
+  const secours = statiques.filter(article => article.dataset.service === ASSISTANTS[index]);
   const bouton = element("button", fiche.value?.nom ?? secours[0].querySelector("h3").textContent.split(" · ")[0]);
   bouton.type = "button";
   bouton.setAttribute("aria-controls", "guide");
