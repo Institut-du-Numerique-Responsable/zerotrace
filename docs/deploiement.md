@@ -4,11 +4,6 @@ Le site Digital Cleanup Day sert le guide à l'adresse `https://digital-cleanup-
 
 **Le guide publié est ouvert à tous.** Pour un essai protégé par mot de passe, utilisez `zerotrace.isit-europe.org`. Cet essai lit un autre dossier, `/applis/zerotrace/site`, que le script de publication ne touche pas.
 
-## Avant la première publication
-
-- [ ] Terminer les vérifications de la [première version](conception/premiere-version.md).
-- [ ] Fusionner la PR nº 10 : le parcours « Comptes oubliés » et le bilan, annoncés par le site, n'existent que dans cette PR.
-
 ## Publier une version
 
 Depuis `main`, à jour et sans modification en cours :
@@ -28,6 +23,10 @@ curl -I https://digital-cleanup-day.fr/zero-trace/fr/
 La dernière commande doit répondre 200 une fois la configuration Nginx du site en place.
 
 Le script refuse un identifiant déjà publié, une page manquante ou un lien symbolique. Il garde la version active et la précédente.
+
+## Après la première publication
+
+L'équipe essaie le guide en ligne, selon la liste de la [première version](conception/premiere-version.md) : procédures sur de vrais comptes, téléphone, lecteur d'écran. Pour chaque libellé différent à l'écran, corrigez la fiche du service, puis publiez une nouvelle version.
 
 ## Revenir à la version précédente
 
