@@ -31,11 +31,24 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/clavier.cjs
+          NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/captures.cjs
+      - name: Tester la présentation et le téléchargement
+        run: |
+          bash outils/presentation.sh "$RUNNER_TEMP/pages"
+          python3 -m http.server 8001 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pages" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          NODE_PATH="$RUNNER_TEMP/guide/node_modules" node outils/page-projet.cjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: captures
+          path: captures/*.png
+          retention-days: 7
       - name: Vérifier les pages avec Nu Html Checker
         run: |
           curl -fsSL --retry 2 https://github.com/validator/validator/releases/download/latest/vnu.jar -o "$RUNNER_TEMP/vnu.jar"
-          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only site/index.html site/fr/index.html site/en/index.html zero-trace.html
-          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only --css site/guide.css
+          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only site/index.html site/fr/index.html site/en/index.html zero-trace.html presentation/index.html
+          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only --css site/guide.css presentation/projet.css
       - uses: actions/upload-artifact@v7
         with:
           name: zero-trace

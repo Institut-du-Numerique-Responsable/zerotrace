@@ -11,88 +11,72 @@
 
 **English** · [Français](README.fr.md)
 
-**Reduce the traces you leave online: with your AI assistants, on your social networks, with data brokers and in forgotten accounts.**
+Zero Trace helps you delete chats, review what ChatGPT, Claude and Mistral remember, and find accounts you no longer use. You decide what to keep and confirm any deletions on the provider’s website.
 
-[![EUPL 1.2 licence](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
+The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Europe](https://isit-europe.org/) maintain this free, open source guide for [Digital Cleanup Day](https://digital-cleanup-day.fr/). It complements [Boîte Nette](https://boitenette.institutnr.org/), which helps you clean up your inbox.
 
-Zero Trace is a free, open source tool for the [Digital Cleanup Day](https://digital-cleanup-day.fr), maintained by the [Institut du Numérique Responsable](https://institutnr.org) (INR) and [ISIT Europe](https://isit-europe.org). It complements [Boîte Nette](https://boitenette.institutnr.org/), which cleans up mailboxes.
+[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English and French. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears your progress.
 
-## Project status
+[User guide in French](docs/guide.md) · [Publishing and SEO in French](docs/publication.md) · [Contributing](CONTRIBUTING.md)
 
-The guide covers conversations and memory in ChatGPT, Claude and Mistral. The forgotten accounts checklist helps visitors find sign-up emails and review subscriptions before closing an account. Visitors carry out these steps in their own inbox and on the providers’ websites. The printable summary stays in page memory. Email delivery from the INR server remains disabled.
+## Try both checklists
 
-### Try the guide
+Run this command from the repository root with Python 3.
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Open the [English](http://127.0.0.1:8000/en/) or [French](http://127.0.0.1:8000/fr/) guide. The site needs no npm installation.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
 
-[Release plan and checks in French](docs/conception/premiere-version.md)
+Open the [language selector](http://127.0.0.1:8000/), the [English guide](http://127.0.0.1:8000/en/) or the [French guide](http://127.0.0.1:8000/fr/). Check one step in each section and open “My progress”. You can do this without deleting anything. Press Ctrl + C to stop the server.
 
-| Step | Status |
-|---|---|
-| Design | Written in French, awaiting approval; direction of the "Forgotten accounts" path agreed in [issue 3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3): [docs/conception/2026-12-20-conception.md](docs/conception/2026-12-20-conception.md) |
-| Service registry | Format, validation rules and tests in place. Three AI assistants described: ChatGPT, Claude, Mistral |
-| Website | AI guide ready to try in English and French |
-| Release | Planned at `digital-cleanup-day.fr/zero-trace/` ([delivery steps, in French](docs/deploiement.md)) |
+### Take the guide offline
 
-### Offline preview
-
-Use Rust to build a single file you can open in your browser without a server. It includes both languages and all images. Links to the providers and their help pages still require a connection.
+Use Rust to build a single file containing both languages, the instructions, font and images.
 
 ```sh
 rustc --edition 2021 outils/apercu.rs -o apercu
 ./apercu > zero-trace.html
 ```
 
-## Repository layout
+Open `zero-trace.html` in your browser. Provider websites and help pages still require a connection. Rebuild the file to pick up changes to the instructions.
 
-| Path | Content |
+## How it works
+
+| To change… | Edit… |
 |---|---|
-| `site/registre/services/` | One JSON file per service: cleanup actions, steps in French and English, source, date checked |
-| `site/src/registre.js` | Registry rules: validation of a service file, list of stale actions |
-| `tests/` | With Node.js 22, run `npm ci` and then `npm test`. The server uses the Unlock My Data SDK. |
-| `outils/fraicheur.js` | `npm run fraicheur` lists the actions nobody has checked for six months |
-| `docs/conception/` | Design document, in French |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a service or fix a procedure |
+| Page content and language links | `site/en/index.html`, `site/fr/index.html` and `site/index.html` |
+| Layout and printing | `site/guide.css` |
+| Instructions for an assistant | `site/registre/services/` and `site/textes/` |
+| Registry validation and review dates | `site/src/registre.js` |
+| Assistant selection, checklists and progress | `site/src/guide.js` |
 
-## What the tool will do
+Run `npm run prerendu` whenever you edit the registry. This puts the instructions in both HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
 
-Zero Trace guides you through one service at a time. It connects to none of your accounts: it opens the right settings page and tells you what to do there. You do the deletion yourself.
+The browser loads all three service files at once. Selecting an assistant makes no further request. Serve only `site/`. The proposed email service in `server/` uses the Unlock My Data SDK and runs separately from the guide when tested.
 
-The "Forgotten accounts" path works differently: you choose the services, confirm your email address, and Zero Trace sends them your erasure requests. Services reply to you directly.
+## Check a change
 
-| Path | What you clean up |
-|---|---|
-| AI assistants | Conversation history, memory and files sent to ChatGPT, Claude and Mistral |
-| Social networks | Old posts, activity history and abandoned accounts |
-| Data brokers | The records that resale sites hold about you, through a fork of [Libroubli](https://github.com/gridboy/libroubli) with a user interface |
-| Forgotten accounts | Accounts you no longer use, through erasure requests sent to the contacts listed by [Unlock My Data](https://unlock-my-data.com) |
+Use Node.js 22 for the tests and the registry review. Use Python 3.9 or later to check page metadata, the sitemap and the offline file you built above.
 
-## Limits
+```sh
+npm ci
+npm test
+npm run fraicheur
+python3 outils/referencement.py zero-trace.html
+```
 
-The tool shows you these limits:
+The [Guide workflow](.github/workflows/guide.yml) also checks the Rust export, keyboard navigation, contrast, HTML and CSS. Manual checks on phones and with a screen reader are still needed. See the [test plan in French](docs/conception/premiere-version.md).
 
-- **Erasure takes time.** OpenAI and Anthropic state that they remove deleted conversations from their servers within 30 days, with legal exceptions.
-- **Deletion is permanent.** These services have no recycle bin. The tool says so before each step.
-- **The gain counts conversations and posts, not megabytes.** These services do not display the size of your history. Privacy is the main benefit.
+## Under discussion
 
-## Principles taken from Boîte Nette
-
-- Static site in plain HTML, CSS and JavaScript, with no dependency and no build step. The registry is plain JSON.
-- No personal data leaves your browser, except in the "Forgotten accounts" path. That path needs a server, which keeps your email address and request tracking for six months after your last request. You can erase them at any time. The INR is the sole data controller.
-- Digital Cleanup Day visual identity.
-- Accessible (French RGAA standard), readable at 320 px.
-- Every procedure carries its source and the date someone last checked it.
-
-## Languages
-
-English and French come first. Texts, procedures and legal references sit in separate files per language and per country, so a new translation needs no code change.
+The [initial design](docs/conception/2026-12-20-conception.md) also covers social networks, data brokers and sending erasure requests. Issues [3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) and [7](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/7) discuss choosing recipients and resuming interrupted deliveries.
 
 ## Licence and reuse
 
 - Code, registry and texts: [EUPL 1.2](LICENSE). If you distribute a modified version, keep it under the EUPL 1.2 or a compatible licence.
 - No account, no payment, no advertising.
 - To cite the project, use [CITATION.cff](CITATION.cff).
-- The INR, ISIT Europe, Digital Cleanup Day and Les e-novateurs logos in `docs/images/` are trademarks. Replace them if you reuse the tool for another event.
+- The Digital Cleanup Day, World Cleanup Day France, Les e-novateurs, INR, ISIT Belgium and ISIT Switzerland logos in `site/images/` are trademarks. Replace them if you reuse the tool for another event.
 
 ## Contributing
 

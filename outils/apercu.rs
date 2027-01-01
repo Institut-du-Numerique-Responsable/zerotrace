@@ -95,8 +95,12 @@ if (new URLSearchParams(location.search).get("lang") === "en") {{
     script.push_str(&texte("src/registre.js").replace("export ", ""));
     script.push_str("return {validerService, gestesPerimes}; })();\n");
     script.push_str("const registreLocal = Object.create(null);\n");
-    for fichier in fs::read_dir("site/registre/services")? {
-        let chemin = fichier?.path();
+    // L'ordre de lecture du dossier varie selon le système de fichiers.
+    let mut fiches = fs::read_dir("site/registre/services")?
+        .map(|entree| entree.map(|fichier| fichier.path()))
+        .collect::<io::Result<Vec<_>>>()?;
+    fiches.sort();
+    for chemin in fiches {
         if chemin.extension().and_then(|e| e.to_str()) != Some("json") {
             continue;
         }
