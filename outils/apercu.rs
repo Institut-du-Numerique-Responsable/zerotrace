@@ -46,7 +46,25 @@ fn entre<'a>(source: &'a str, avant: &str, apres: &str) -> &'a str {
 fn main() -> io::Result<()> {
     let fr = texte("fr/index.html");
     let en = texte("en/index.html");
+    // L’export partage un seul fichier entre les deux langues. Les adresses
+    // et la description propres à la page française ne lui correspondent pas.
     let mut page = fr
+        .lines()
+        .filter(|ligne| {
+            ![
+                "<link rel=\"canonical\"",
+                "<link rel=\"alternate\"",
+                "<meta name=\"description\"",
+            ]
+            .iter()
+            .any(|debut| ligne.trim_start().starts_with(debut))
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+        .replace(
+            "</title>",
+            "</title>\n  <meta name=\"robots\" content=\"noindex\">",
+        )
         .replace(
             "  <script type=\"module\" src=\"../src/guide.js\"></script>",
             "",

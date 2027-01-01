@@ -1,0 +1,95 @@
+"""Contrôler les pages HTML telles qu'elles sont livrées, sans exécuter JavaScript."""
+import json
+import sys
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from xml.etree import ElementTree
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+ORIGINE = "https://zerotrace.isit-europe.org/"
+URLS = {"fr": ORIGINE + "fr/", "en": ORIGINE + "en/", "x-default": ORIGINE}
+
+
+class Page(HTMLParser):
+    def __init__(self, fichier):
+        super().__init__()
+        self.balises = []
+        self.texte = {}
+        self.courante = None
+        self.feed(fichier.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.balises.append((tag, dict(attrs)))
+        self.courante = tag
+
+    def handle_endtag(self, tag):
+        self.courante = None
+
+    def handle_data(self, data):
+        if self.courante in ("title", "script", "p"):
+            self.texte.setdefault(self.courante, []).append(data.strip())
+
+    def trouver(self, tag, **attendus):
+        return [attrs for nom, attrs in self.balises
+                if nom == tag and attendus.items() <= attrs.items()]
+
+
+class Referencement(unittest.TestCase):
+    def test_pages(self):
+        titres, descriptions = set(), set()
+        for langue, url in URLS.items():
+            with self.subTest(url=url):
+                page = Page(SITE / url.removeprefix(ORIGINE) / "index.html")
+                self.assertEqual(len(page.trouver("h1")), 1)
+                self.assertEqual(len(page.trouver("title")), 1)
+                titre = "".join(page.texte["title"])
+                [description] = page.trouver("meta", name="description")
+                self.assertTrue(titre and description["content"].strip())
+                self.assertNotIn(titre, titres)
+                self.assertNotIn(description["content"], descriptions)
+                titres.add(titre)
+                descriptions.add(description["content"])
+                self.assertFalse(page.trouver("meta", name="robots"))
+                [canonique] = page.trouver("link", rel="canonical")
+                self.assertEqual(canonique["href"], url)
+                traductions = page.trouver("link", rel="alternate")
+                self.assertEqual(len(traductions), len(URLS))
+                self.assertEqual({t["hreflang"]: t["href"] for t in traductions}, URLS)
+                for nom in ("ChatGPT", "Claude", "Mistral"):
+                    self.assertIn(nom, " ".join(page.texte["p"]))
+                if langue == "x-default":
+                    [script] = page.trouver("script")
+                    self.assertEqual(script["type"], "application/ld+json")
+                    site = json.loads("".join(page.texte["script"]))
+                    self.assertEqual(site["@type"], "WebSite")
+                    self.assertEqual(site["url"], url)
+                    for code in ("fr", "en"):
+                        self.assertTrue(page.trouver("a", hreflang=code, href=code + "/"))
+                else:
+                    self.assertTrue(page.trouver("html", lang=langue))
+                    autre = "fr" if langue == "en" else "en"
+                    self.assertTrue(page.trouver("a", hreflang=autre, href="../" + autre + "/"))
+
+    def test_plan_du_site(self):
+        racine = ElementTree.parse(SITE / "sitemap.xml").getroot()
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        self.assertEqual(racine.tag, ns + "urlset")
+        self.assertCountEqual([e.text for e in racine.findall(f"{ns}url/{ns}loc")], URLS.values())
+        lignes = (SITE / "robots.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual([l for l in lignes if l and not l.startswith("#")],
+                         ["User-agent: *", "Allow: /", "Sitemap: " + ORIGINE + "sitemap.xml"])
+
+    def test_export(self):
+        if not export:
+            self.skipTest("Passer le chemin du fichier autonome pour le contrôler")
+        page = Page(export)
+        self.assertTrue(page.trouver("meta", name="robots", content="noindex"))
+        self.assertFalse(page.trouver("link", rel="canonical"))
+        self.assertFalse(page.trouver("link", rel="alternate"))
+
+
+if __name__ == "__main__":
+    export = Path(sys.argv.pop(1)) if len(sys.argv) > 1 else None
+    unittest.main()

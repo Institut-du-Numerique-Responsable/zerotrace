@@ -47,6 +47,7 @@ header a[hreflang] { border-left: 1px solid var(--bord); padding-left: 1.4rem; }
   background-size: 32% auto; padding-block: clamp(2.2rem,4vw,3.8rem);
 }
 .hero p { max-width: min(65%, 40rem); font-size: 1.14rem; margin: 0; }
+.hero p + p[lang] { margin-top: 1rem; }
 .hero .kicker { color: var(--bleu); text-transform: uppercase; font-size: .9rem; font-weight: 750; letter-spacing: .1em; }
 h1 { margin: .3em 0; font-size: clamp(2.15rem,4.35vw,3.7rem); max-width: min(65%,17ch); }
 h2 { font-size: clamp(1.55rem,3vw,2.1rem); margin: 0 0 1.2rem; }

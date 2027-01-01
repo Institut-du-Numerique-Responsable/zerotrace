@@ -22,6 +22,8 @@ jobs:
           "$RUNNER_TEMP/test-export"
           rustc --edition 2021 outils/apercu.rs -o "$RUNNER_TEMP/apercu"
           "$RUNNER_TEMP/apercu" > zero-trace.html
+      - name: Vérifier le référencement des pages et le plan du site
+        run: python3 outils/referencement.py zero-trace.html
       - name: Vérifier les parcours au clavier et les contrastes
         run: |
           npm install --prefix "$RUNNER_TEMP/guide" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1 axe-core@4.11.0
