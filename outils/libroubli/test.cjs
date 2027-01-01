@@ -14,7 +14,7 @@ for(const f of ['registre','app']) vm.runInContext(fs.readFileSync(__dirname+'/.
 const rows=vm.runInContext('registre',ctx), emails=rows.filter(r=>r.methode==='email');
 assert.equal(rows.length,40);
 const remplir=()=>{nodes.nom.value='Alice Exemple';nodes.mail.value='alice@example.org'};
-const cible=id=>{for(const c of ['cochees','toutes','une'])nodes[c].checked=c===id;nodes[id].onchange()};
+const cible=id=>{for(const c of ['toutes','une','autre','retard'])nodes[c].checked=c===id;nodes[id].onchange()};
 remplir();cible('une');
 for(const r of rows){
  nodes.choix.value=r.id;nodes.choix.onchange();nodes.generer.onclick();

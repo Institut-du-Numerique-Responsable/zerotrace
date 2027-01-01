@@ -2,26 +2,29 @@
 const el = id => document.getElementById(id);
 const key = 'zerotrace.libroubli.v1';
 const fiche = id => registre.find(r => r.id === id);
-const saisies = ['nom','ville','mail','connue','choix'];
+const saisies = ['nom','connue','mail','choix','autrenom','autremail'];
 const parEmail = liste => liste.filter(r => r.methode === 'email');
 const parFormulaire = liste => liste.filter(r => r.methode !== 'email');
-// Sans « lien », l'annuaire n'accepte pas de nom dans son adresse : la personne le tape sur place.
-const annuaires = [
-  {id:'pagesjaunes', lien:(nom, ville) => 'https://www.pagesjaunes.fr/pagesblanches/recherche?quoiqui='+nom+'&ou='+ville},
-  {id:'yasni', lien:nom => 'https://www.yasni.de/'+nom.replaceAll('%20','+')+'/person+information'},
-  {id:'pappers', site:'https://www.pappers.fr/'},
-  {id:'societe-com', site:'https://www.societe.com/'},
-];
+// Une entreprise hors registre garde son nom et son contact dans le suivi, pour la relance.
+const entreprise = ([id, row]) => fiche(id) ?? {id, nom:row.nom ?? id, email:row.email, methode:'email'};
+const enRetard = depuis => Object.entries(suivi).filter(([, row]) => !row.etat && echeance(depuis(row)) < new Date());
+const aRelancer = () => enRetard(row => row.relance ?? row.date).map(entreprise).filter(r => r.email || r.formulaire_url);
 function destinataires() {
   if (el('toutes').checked) return registre;
+  if (el('retard').checked) return aRelancer();
   if (el('une').checked) return registre.filter(r => r.id === el('choix').value);
-  return annuaires.filter(a => a.coche.checked).map(a => fiche(a.id));
+  const nom = el('autrenom').value.trim();
+  return [{id:'autre:'+nom, nom, email:el('autremail').value.trim(), methode:'email'}];
 }
+// Figé quand la lettre est écrite : noter une réponse ne change pas les destinataires affichés.
+let cibles = [];
 let suivi = {};
 // Un courtier retiré du registre reste dans le suivi : sa demande peut être en cours.
 function lire() {
   const saved = localStorage.getItem(key);
-  return saved && Object.fromEntries(Object.entries(JSON.parse(saved)).filter(([, row]) => Number.isFinite(row?.date)));
+  // « done » vient de la première version du suivi.
+  return saved && Object.fromEntries(Object.entries(JSON.parse(saved)).filter(([, row]) => Number.isFinite(row?.date))
+    .map(([id, {done, ...row}]) => [id, done ? {...row, etat:'efface'} : row]));
 }
 function recharger() {
   const saved = lire();
@@ -39,30 +42,36 @@ function save() {
 }
 function resetLetter() {
   el('lettre').hidden = true;
-  for (const id of ['info','erreur','oubli','dest']) el(id).textContent = '';
+  for (const id of ['info','erreur','dest']) el(id).textContent = '';
   for (const id of saisies) el(id).ariaInvalid = null;
   el('texte').value = '';
 }
 function refuser(id, message) {
-  el(id==='nom' ? 'oubli' : 'erreur').textContent = message;
+  el('erreur').textContent = message;
   el(id).ariaInvalid = 'true';
   el(id).focus();
 }
-const lettre = (nom, mail, connue) => `Bonjour,
+const lettre = (nom, mail, connue, relance) => `Bonjour,
 
-Si vous détenez des données à mon sujet, je demande leur effacement (article 17 du RGPD). Je m’oppose aussi à leur usage pour la prospection (article 21).
+${relance ? `Je vous ai demandé il y a plus d’un mois si vous détenez des données à mon sujet, qui vous les a fournies et à qui vous les avez transmises, puis leur effacement (articles 15 et 17 du RGPD). Je n’ai pas reçu de réponse.
 
-Nom : ${nom}
-Réponse à : ${mail}${connue ? '\nAutre adresse : '+connue : ''}
+Répondez-moi sous quinze jours. Sinon, je pourrai saisir la CNIL.`
+: `Détenez-vous des données à mon sujet (article 15 du RGPD) ? Si oui, envoyez-moi une copie et dites-moi qui vous les a fournies et à qui vous les avez transmises. Si vous n’avez rien, dites-le-moi.
 
-Utilisez ces informations pour traiter ma demande seulement. Répondez-moi sous un mois et, si vous gardez des données, dites-moi pourquoi.
+Après votre réponse, effacez-les (article 17). Je m’oppose à leur usage pour la prospection (article 21).
 
-Cordialement,
+Répondez-moi sous un mois.`}
+
+Nom : ${nom}${connue ? '\nÀ rechercher : '+connue : ''}
+Réponse à : ${mail}
+
+Ces informations servent seulement à traiter ma demande.
+
 ${nom}`;
 function detail() {
   resetLetter();
   el('seule').hidden = !el('une').checked;
-  el('prudence').hidden = !el('toutes').checked;
+  el('ailleurs').hidden = !el('autre').checked;
   const r = el('une').checked && fiche(el('choix').value), box = el('fiche');
   box.replaceChildren();
   if (!r) return;
@@ -87,7 +96,7 @@ el('choix').replaceChildren(new Option('Choisis une entreprise',''), ...Object.e
   groupe.append(...registre.filter(r => r.categorie===id).map(r => new Option(r.nom,r.id)));
   return groupe;
 }));
-el('exemple').textContent = lettre('Camille Martin','camille.effacement@example.org','');
+el('exemple').textContent = lettre('Camille Martin','camille.reponses@example.org','camille.martin@example.org');
 el('compte').textContent = 'Aux '+registre.length+' entreprises de notre liste : un seul e-mail pour '+parEmail(registre).length+', un formulaire pour '+parFormulaire(registre).length;
 function lien(texte, adresse) {
   const a = document.createElement('a');
@@ -97,27 +106,6 @@ function lien(texte, adresse) {
   a.rel = 'noopener noreferrer';
   return a;
 }
-el('annuaires').append(...annuaires.map(a => {
-  const ligne = document.createElement('li'), label = document.createElement('label'), nom = fiche(a.id).nom.replace(/ \(.*/,'');
-  a.ancre = lien('Chercher sur '+nom, a.site ?? 'https://'+fiche(a.id).domaines[0]+'/');
-  a.ancre.onclick = e => {
-    if (!a.lien || el('nom').value.trim()) return;
-    e.preventDefault();
-    resetLetter();
-    refuser('nom','Écris d’abord ton nom. Exemple : Camille Martin');
-  };
-  a.coche = document.createElement('input');
-  a.coche.type = 'checkbox';
-  a.coche.onchange = detail;
-  label.append(a.coche,' J’y suis');
-  a.coche.ariaLabel = 'J’y suis, '+nom;
-  ligne.append(a.ancre,' ',a.lien ? '' : '(tape ton nom sur le site) ',label);
-  return ligne;
-}));
-function prefiller() {
-  const [nom, ville] = ['nom','ville'].map(id => encodeURIComponent(el(id).value.trim()));
-  for (const a of annuaires) if (a.lien) a.ancre.href = a.lien(nom, ville);
-}
 // Un mois après l'envoi, sans déborder sur le mois suivant (31 janvier : 28 février).
 function echeance(date) {
   const d = new Date(date), jour = d.getDate();
@@ -125,58 +113,84 @@ function echeance(date) {
   if (d.getDate() !== jour) d.setDate(0);
   return d;
 }
+const etats = {'':'Pas encore de réponse', oui:'A mes données', non:'N’a rien', efface:'A effacé'};
+function bilan() {
+  const lignes = Object.entries(suivi), noms = etat => lignes.filter(([, row]) => row.etat===etat).map(l => entreprise(l).nom);
+  const attente = lignes.filter(([, row]) => !row.etat), relances = aRelancer().length;
+  const textes = [['Ont mes données','oui'],['N’ont rien','non'],['Ont effacé','efface']]
+    .filter(([, etat]) => noms(etat).length).map(([titre, etat]) => titre+' : '+noms(etat).join(', ')+'.');
+  if (attente.length) textes.push(attente.length+' sans réponse. Première réponse due avant le '
+    +echeance(Math.min(...attente.map(([, row]) => row.date))).toLocaleDateString('fr-FR')+'.');
+  el('bilan').replaceChildren(...(textes.length ? textes : ['Aucune demande envoyée.']).map(texte => {
+    const p = document.createElement('p');
+    p.textContent = texte;
+    return p;
+  }));
+  el('piste').hidden = !noms('oui').length;
+  el('retards').hidden = !enRetard(row => row.date).length;
+  el('relance').hidden = el('relancer').hidden = !relances;
+  el('combien').textContent = 'À celles qui n’ont pas répondu sous un mois ('+relances+')';
+  if (!relances && el('retard').checked) el('toutes').checked = true;
+}
 function render() {
-  const box = el('liste'), lignes = Object.entries(suivi), attente = lignes.filter(([, row]) => !row.done);
+  const box = el('liste'), lignes = Object.entries(suivi);
+  bilan();
   box.replaceChildren();
-  if (!lignes.length) { box.textContent = 'Aucune demande envoyée.'; return; }
-  const total = document.createElement('p'), detailSuivi = document.createElement('details'), titre = document.createElement('summary'), liste = document.createElement('ul');
-  total.textContent = attente.length ? attente.length+(attente.length>1?' demandes':' demande')+' en attente. Première réponse due avant le '
-    +echeance(Math.min(...attente.map(([, row]) => row.date))).toLocaleDateString('fr-FR')+', en principe.' : 'Tous les effacements sont confirmés.';
-  titre.textContent = 'Voir chaque demande';
+  if (!lignes.length) return;
+  const detailSuivi = document.createElement('details'), titre = document.createElement('summary'), liste = document.createElement('ul');
+  titre.textContent = 'Noter la réponse de chaque entreprise';
   detailSuivi.open = ouvert || lignes.length < 6;
   titre.onclick = () => { ouvert = !detailSuivi.open; };
   for (const [id, row] of lignes) {
-    const ligne = document.createElement('li'), nom = fiche(id)?.nom ?? id;
-    ligne.append(nom+' · '+(row.done?'Effacement confirmé':'En attente')+' · Envoi du '+new Date(row.date).toLocaleDateString('fr-FR')+' ');
-    function action(label,fn) {
-      const b = document.createElement('button');
-      b.textContent = label;
-      b.ariaLabel = label+', '+nom;
-      b.onclick = () => { fn(); save(); render(); };
-      ligne.append(b);
-    }
-    action(row.done?'Rouvrir':'Effacement confirmé',()=>row.done=!row.done);
-    action('Retirer',()=>delete suivi[id]);
+    const ligne = document.createElement('li'), texte = document.createElement('span'), {nom} = entreprise([id, row]);
+    const choix = document.createElement('select'), retirer = document.createElement('button'), jour = date => new Date(date).toLocaleDateString('fr-FR');
+    texte.textContent = nom+', demande du '+jour(row.date)+(row.relance ? ', relance du '+jour(row.relance) : '');
+    choix.append(...Object.entries(etats).map(([valeur, label]) => new Option(label, valeur)));
+    choix.value = row.etat ?? '';
+    choix.ariaLabel = 'Réponse de '+nom;
+    // Seul le bilan change : refaire la liste ferait perdre le focus clavier.
+    choix.onchange = () => { row.etat = choix.value; save(); bilan(); };
+    retirer.textContent = 'Retirer';
+    retirer.ariaLabel = 'Retirer, '+nom;
+    retirer.onclick = () => { delete suivi[id]; save(); render(); };
+    ligne.append(texte,choix,retirer);
     liste.append(ligne);
   }
   detailSuivi.append(titre,liste);
-  box.append(total,detailSuivi);
+  box.append(detailSuivi);
 }
 let ouvert = false;
 function noter(liste) {
-  for (const r of liste) suivi[r.id] = {date:Date.now(), done:false};
+  // Un second envoi est une relance : la première date et la réponse notée restent.
+  for (const r of liste) suivi[r.id] = suivi[r.id] ? {...suivi[r.id], relance:Date.now()}
+    : {date:Date.now(), ...(!fiche(r.id) && {nom:r.nom, email:r.email})};
   save();
   render();
 }
-for (const id of ['cochees','toutes','une','choix']) el(id).onchange = detail;
-el('mail').oninput = el('connue').oninput = resetLetter;
-el('nom').oninput = el('ville').oninput = () => { resetLetter(); prefiller(); };
+for (const id of ['toutes','retard','une','autre','choix']) el(id).onchange = detail;
+for (const id of ['nom','connue','mail','autrenom','autremail']) el(id).oninput = resetLetter;
+el('relancer').onclick = () => {
+  el('retard').checked = true;
+  detail();
+  el('generer').focus();
+};
 function brouillon() {
-  const emails = parEmail(destinataires()).map(r => r.email), objet = 'subject=Demande%20d%27effacement%20RGPD&body='+encodeURIComponent(el('texte').value);
+  const emails = parEmail(cibles).map(r => r.email), objet = 'subject=Mes%20donn%C3%A9es%20personnelles%20(RGPD)&body='+encodeURIComponent(el('texte').value);
   return emails.length>1 ? 'mailto:?bcc='+emails.join(',')+'&'+objet : 'mailto:'+emails[0]+'?'+objet;
 }
 el('generer').onclick = () => {
   resetLetter();
-  const nom = el('nom').value.trim(), mail = el('mail').value.trim(), connue = el('connue').value.trim(), cibles = destinataires();
+  const nom = el('nom').value.trim(), mail = el('mail').value.trim(), connue = el('connue').value.trim();
   if (!nom) return refuser('nom','Écris ton nom. Exemple : Camille Martin');
-  if (!el('mail').checkValidity()) return refuser('mail','Écris une adresse e-mail complète. Exemple : camille.effacement@example.org');
-  if (!el('connue').checkValidity()) return refuser('connue','Complète cette adresse ou laisse la case vide. Exemple : camille.martin@example.org');
-  if (!cibles.length) return el('une').checked ? refuser('choix','Choisis une entreprise dans la liste.')
-    : refuser('cochees','Coche au moins un annuaire à l’étape 1, ou choisis d’autres entreprises.');
+  if (!el('mail').checkValidity()) return refuser('mail','Écris une adresse e-mail complète. Exemple : camille.reponses@example.org');
+  if (el('une').checked && !el('choix').value) return refuser('choix','Choisis une entreprise dans la liste.');
+  if (el('autre').checked && !el('autrenom').value.trim()) return refuser('autrenom','Écris le nom de l’entreprise. Exemple : Fichiers Dupont');
+  if (el('autre').checked && !el('autremail').checkValidity()) return refuser('autremail','Écris l’adresse e-mail complète de l’entreprise. Exemple : dpo@example.org');
+  cibles = destinataires();
   const emails = parEmail(cibles), formulaires = parFormulaire(cibles);
   el('dest').textContent = !emails.length ? '' : emails.length>1 ? 'Un seul e-mail pour '+emails.length+' entreprises, en copie cachée : '+emails.map(r => r.nom).join(', ')+'.'
     : 'À envoyer à '+emails[0].nom+' : '+emails[0].email;
-  el('texte').value = lettre(nom, mail, connue);
+  el('texte').value = lettre(nom, mail, connue, el('retard').checked);
   for (const id of ['ouvrir','adresses','envoye','conseil']) el(id).hidden = !emails.length;
   el('formulaires').hidden = !formulaires.length;
   el('liens').replaceChildren(...formulaires.map(r => {
@@ -200,14 +214,14 @@ async function copier(texte, message) {
   }
 }
 el('copier').onclick = () => copier(el('texte').value,'Lettre copiée.');
-el('adresses').onclick = () => copier(parEmail(destinataires()).map(r => r.email).join(', '),'Adresses copiées. Colle-les en copie cachée (Cci).');
+el('adresses').onclick = () => copier(parEmail(cibles).map(r => r.email).join(', '),'Adresses copiées. Colle-les en copie cachée (Cci).');
 el('ouvrir').onclick = () => {
   const url = brouillon();
   if (url.length>1800) el('info').textContent = 'Lettre trop longue pour s’ouvrir seule. Copie la lettre et les adresses dans ta messagerie.';
   else location.href = url;
 };
 el('envoye').onclick = () => {
-  noter(parEmail(destinataires()));
+  noter(parEmail(cibles));
   el('envoye').hidden = true;
   el('info').textContent = 'Ajouté à ton suivi.';
   if (el('formulaires').hidden) el('suivi').scrollIntoView();
@@ -226,9 +240,7 @@ window.addEventListener('storage', e => {
 });
 function clearInputs() {
   for (const id of saisies) el(id).value = '';
-  for (const a of annuaires) a.coche.checked = false;
-  el('cochees').checked = true;
-  prefiller();
+  el('toutes').checked = true;
   detail();
 }
 el('effacer').onclick = () => {

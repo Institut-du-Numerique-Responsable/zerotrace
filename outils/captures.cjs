@@ -32,7 +32,7 @@ const assert = require("node:assert/strict");
 
     await page.goto("http://127.0.0.1:8000/fr/courtiers/");
     await page.mouse.move(0, 0);
-    await capturer("courtiers", "#recherche");
+    await capturer("courtiers", "#demande");
     await page.locator("#nom").fill("Camille Exemple");
     await page.locator("#mail").fill("camille@example.org");
     await page.locator("#toutes").check();
