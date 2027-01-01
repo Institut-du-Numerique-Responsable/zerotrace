@@ -4,11 +4,13 @@ Trois supports répondent à des besoins différents.
 
 | Support | Contenu | Adresse ou fichier |
 |---|---|---|
-| Guide interactif | Les procédures en français et en anglais | [Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/) |
+| Guide interactif | Les procédures en français et en anglais, plus Libroubli en français | [Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/) |
 | Présentation du projet | Présentation de l’INR, exemples et téléchargement | Branche `gh-pages`, dossier racine |
-| Guide autonome | Les deux langues et les fiches dans un seul fichier | `zero-trace.html` |
+| Guide autonome | Les deux langues et les fiches des assistants, sans le module Libroubli | `zero-trace.html` |
 
 Ne mettre aucun identifiant dans les fichiers livrés.
+
+Pour les courtiers, suivre la [procédure de synchronisation et de test](../outils/libroubli/README.md). Le pré-rendu des assistants ne régénère pas le registre Libroubli.
 
 ## Vérifier les procédures
 

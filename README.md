@@ -15,11 +15,21 @@ Zero Trace helps you delete chats, review what ChatGPT, Claude and Mistral remem
 
 The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Europe](https://isit-europe.org/) maintain this free, open source guide for [Digital Cleanup Day](https://digital-cleanup-day.fr/). It complements [Boîte Nette](https://boitenette.institutnr.org/), which helps you clean up your inbox.
 
-[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English and French. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears your progress.
+[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English and French. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
 
 [User guide in French](docs/guide.md) · [Publishing and SEO in French](docs/publication.md) · [Contributing](CONTRIBUTING.md)
 
-## Try both checklists
+## Prepare an erasure request with Libroubli
+
+The [data broker tool](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) is available in French and requires JavaScript. It lists 40 brokers flagged as targeting the EU, wherever they are based. Pick one recipient and review the letter. You send it through your own email app or the broker’s external form.
+
+The tool prepares the letter in your browser. Optional tracking can persist across visits, separately from checklist progress. It stores broker IDs, dates and status in this browser. The host can see your IP address. Your email provider or the external form receives the information you share.
+
+After starting the local server, open [the broker tool](http://127.0.0.1:8000/fr/courtiers/). The standalone HTML file does not include it.
+
+Further reading in French — [User guide](docs/guide.md) · [Privacy](docs/confidentialite.md) · [Architecture and email](docs/architecture.md) · [Registry updates](outils/libroubli/README.md)
+
+## Try the guide locally
 
 Run this command from the repository root with Python 3.
 
@@ -50,7 +60,7 @@ Open `zero-trace.html` in your browser. Provider websites and help pages still r
 | Registry validation and review dates | `site/src/registre.js` |
 | Assistant selection, checklists and progress | `site/src/guide.js` |
 
-Run `npm run prerendu` whenever you edit the registry. This puts the instructions in both HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
+Run `npm run prerendu` whenever you edit the assistant registry. This puts the instructions in both HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
 
 The browser loads all three service files at once. Selecting an assistant makes no further request. Serve only `site/`. The proposed email service in `server/` uses the Unlock My Data SDK and runs separately from the guide when tested.
 
@@ -69,7 +79,7 @@ The [Guide workflow](.github/workflows/guide.yml) also checks the Rust export, k
 
 ## Under discussion
 
-The [initial design](docs/conception/2026-12-20-conception.md) also covers social networks, data brokers and sending erasure requests. Issues [3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) and [7](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/7) discuss choosing recipients and resuming interrupted deliveries.
+The [initial design](docs/conception/2026-12-20-conception.md) also covers social networks and automated delivery scenarios that are not implemented. Issues [3](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/3) and [7](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues/7) discuss choosing recipients and resuming interrupted deliveries.
 
 ## Licence and reuse
 
