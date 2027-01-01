@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ASSISTANTS } from "../site/src/registre.js";
+import { ASSISTANTS, LANGUES } from "../site/src/registre.js";
 import { prerendre } from "../outils/prerendu.js";
 
-for (const langue of ["fr", "en"]) {
+for (const langue of LANGUES) {
   const html = readFileSync(new URL(`../site/${langue}/index.html`, import.meta.url), "utf8");
 
   test(`${langue} : les étapes de chaque service se lisent sans JavaScript`, () => {

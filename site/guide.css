@@ -33,8 +33,9 @@ header, footer, nav, #choix, .suivi {
 header, footer, .suivi { justify-content: space-between; }
 header { padding: 1rem 0; }
 header a, footer a, #resume a { display: inline-block; padding-block: .55rem; font-weight: 600; }
-header a:not(:hover) { text-decoration: none; }
-header a[hreflang] { border-left: 1px solid var(--bord); padding-left: 1.4rem; }
+header a:not(:hover):not([aria-current]) { text-decoration: none; }
+header nav:last-child { flex-basis: 100%; }
+header .langues { gap: .4rem .85rem; }
 .marque, h1, h2, h3 { font-family: Poppins, system-ui, sans-serif; line-height: 1.18; letter-spacing: -.035em; }
 .marque { display: flex; align-items: center; gap: .55rem; font-size: 1.5rem; }
 .marque::before {
@@ -91,7 +92,6 @@ footer { border-top: 1px solid var(--bord); padding: 1.4rem 0; }
   .partenaires { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem 1.2rem; }
   #guide { grid-template-columns: minmax(0,1fr); }
   nav { gap: .4rem 1rem; }
-  header a[hreflang] { padding-left: 1rem; }
 }
 @media (max-width: 40rem) {
   .hero .wrap { background-size: 5rem auto; background-position: right 1rem; }
@@ -103,6 +103,9 @@ footer { border-top: 1px solid var(--bord); padding: 1.4rem 0; }
   header { gap: .35rem; padding: .7rem 0; }
   nav { font-size: .9rem; gap: 0 1rem; }
   header nav a { padding-block: .3rem; }
+  header .marque { font-size: 1.15rem; }
+  header .langues { gap: 0; font-size: .8rem; }
+  header .langues a { min-width: 24px; text-align: center; }
 }
 @media print {
   header nav, footer, .skip, .hero, .partenaires, #parcours, #propos, #resume a, #imprimer { display: none; }

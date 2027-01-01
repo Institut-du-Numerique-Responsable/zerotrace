@@ -1,7 +1,7 @@
 // Règles du registre des services : chaque fiche décrit un service et les
 // gestes de nettoyage qu'il offre. Fonctions pures, sans accès au réseau.
 
-export const LANGUES = ["fr", "en"];
+export const LANGUES = ["fr", "en", "de", "nl", "es", "it"];
 // Assistants affichés par le guide, dans cet ordre. Chacun a sa fiche dans registre/services.
 export const ASSISTANTS = ["chatgpt", "claude", "mistral"];
 export const FAMILLES = ["assistant-ia", "reseau-social", "courtier-en-donnees"];

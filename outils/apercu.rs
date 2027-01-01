@@ -1,4 +1,5 @@
-// Exporte les deux langues du guide dans un seul fichier HTML sans serveur.
+// Exporte le guide français et anglais dans un seul fichier HTML sans serveur.
+// Les liens vers les autres langues ouvrent le guide en ligne.
 // Usage, depuis la racine du dépôt : rustc --edition 2021 outils/apercu.rs -o apercu
 // ./apercu > zero-trace.html
 use std::{
@@ -113,12 +114,23 @@ if (new URLSearchParams(location.search).get("lang") === "en") {{
     assert!(guide.contains("await fetch("));
     script.push_str("const lireFiche = async url => ({ok:true, json:async () => registreLocal[url.split('/').pop().slice(0,-5)]});\n");
     for ligne in guide.lines().filter(|ligne| !ligne.starts_with("import ")) {
+        // Les textes sont déjà dans le fichier : pas de chargement à la demande.
+        if ligne.contains("await import(") {
+            script.push_str("const texte = { fr, en }[langue];\n");
+            continue;
+        }
         script.push_str(&ligne.replace("await fetch(", "await lireFiche("));
         script.push('\n');
     }
     assert!(!script.to_lowercase().contains("</script"));
     page = page.replace("</body>", &format!("<template id=\"english\">{}</template>\n<script type=\"module\">{script}</script>\n</body>", entre(&en,"<body>","</body>")))
         .replace("../fr/", "?lang=fr").replace("../en/", "?lang=en");
+    for langue in ["de", "nl", "es", "it"] {
+        page = page.replace(
+            &format!("../{langue}/"),
+            &format!("https://digital-cleanup-day.fr/zero-trace/{langue}/"),
+        );
+    }
     for dossier in ["images", "fonts"] {
         for fichier in fs::read_dir(Path::new("site").join(dossier))? {
             let chemin = fichier?.path();

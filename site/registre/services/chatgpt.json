@@ -15,6 +15,22 @@
         "en": [
           "Open \"Data controls\".",
           "Click \"Delete all\", then confirm."
+        ],
+        "de": [
+          "Öffne „Data controls“.",
+          "Klicke auf „Delete all“ und bestätige."
+        ],
+        "nl": [
+          "Open ‘Data controls’.",
+          "Klik op ‘Delete all’ en bevestig."
+        ],
+        "es": [
+          "Abre «Data controls».",
+          "Haz clic en «Delete all» y confirma."
+        ],
+        "it": [
+          "Apri «Data controls».",
+          "Fai clic su «Delete all» e conferma."
         ]
       },
       "definitif": true,
@@ -22,7 +38,7 @@
       "source": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
       "verifieLe": "2026-12-20",
       "verifieSur": "ecran",
-      "note": "Libellés français lus à l'écran. Libellés anglais lus dans l'aide d'OpenAI."
+      "note": "Libellés français lus à l'écran. Libellés anglais lus dans l'aide d'OpenAI. Libellés anglais repris dans les étapes allemandes, néerlandaises, espagnoles et italiennes."
     },
     {
       "id": "memoire",
@@ -37,6 +53,26 @@
           "Open \"Personalization\".",
           "Next to the ChatGPT memory line, click \"Manage\".",
           "Delete memories one by one, or all at once."
+        ],
+        "de": [
+          "Öffne „Personalization“.",
+          "Klicke in der Zeile zum Gedächtnis von ChatGPT auf „Manage“.",
+          "Lösche die Erinnerungen einzeln oder alle auf einmal."
+        ],
+        "nl": [
+          "Open ‘Personalization’.",
+          "Klik op de regel over het geheugen van ChatGPT op ‘Manage’.",
+          "Verwijder de herinneringen een voor een of allemaal tegelijk."
+        ],
+        "es": [
+          "Abre «Personalization».",
+          "En la línea de la memoria de ChatGPT, haz clic en «Manage».",
+          "Elimina los recuerdos uno a uno o todos a la vez."
+        ],
+        "it": [
+          "Apri «Personalization».",
+          "Nella riga della memoria di ChatGPT, fai clic su «Manage».",
+          "Elimina i ricordi uno alla volta o tutti insieme."
         ]
       },
       "definitif": true,
@@ -44,7 +80,7 @@
       "source": "https://help.openai.com/en/articles/8590148-memory-faq",
       "verifieLe": "2026-12-20",
       "verifieSur": "ecran",
-      "note": "Page et bouton « Gérer » lus à l'écran. Le libellé du bouton de suppression reste à relever dans les deux langues."
+      "note": "Page et bouton « Gérer » lus à l'écran. Le libellé du bouton de suppression reste à relever dans les deux langues. Libellés anglais repris dans les étapes allemandes, néerlandaises, espagnoles et italiennes."
     }
   ]
 }

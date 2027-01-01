@@ -14,7 +14,7 @@ const etapes = page => page.locator("#guide h3").count();
     return page;
   };
   try {
-    for (const langue of ["fr", "en"]) {
+    for (const langue of ["fr", "en", "de", "nl", "es", "it"]) {
       const retard = await ouvrir(langue, page => page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z")));
       assert.equal(await etapes(retard), 2, "horloge en retard");
       assert.equal(await retard.locator("#guide input").count(), 2, "horloge en retard : cases");

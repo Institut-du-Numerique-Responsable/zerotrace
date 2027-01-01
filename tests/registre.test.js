@@ -11,7 +11,7 @@ const SERVICES = readdirSync(DOSSIER)
 const geste = (champs = {}) => ({
   id: "conversations",
   lien: "https://exemple.test/reglages",
-  etapes: { fr: ["Ouvrez les réglages."], en: ["Open the settings."] },
+  etapes: Object.fromEntries(LANGUES.map(langue => [langue, ["Ouvrez les réglages."]])),
   definitif: true,
   source: "https://exemple.test/aide",
   verifieLe: "2026-12-20",
@@ -22,8 +22,8 @@ const service = (champs = {}) => ({
   id: "exemple", nom: "Exemple", editeur: "Exemple SA", famille: "assistant-ia", gestes: [geste()], ...champs,
 });
 
-test("les langues de départ sont le français et l'anglais", () => {
-  assert.deepEqual(LANGUES, ["fr", "en"]);
+test("le guide existe en six langues", () => {
+  assert.deepEqual(LANGUES, ["fr", "en", "de", "nl", "es", "it"]);
 });
 
 test("les trois familles de services sont déclarées", () => {

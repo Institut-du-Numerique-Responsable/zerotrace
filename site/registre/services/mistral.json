@@ -17,13 +17,33 @@
           "In the conversation list, click the three-dot menu next to a title.",
           "Choose to delete, then confirm.",
           "Repeat for each conversation: no bulk deletion was found."
+        ],
+        "de": [
+          "Klicke in der Liste der Unterhaltungen auf das Drei-Punkte-Menü neben einem Titel.",
+          "Wähle das Löschen und bestätige.",
+          "Wiederhole das für jede Unterhaltung: Wir haben keine Sammellöschung gefunden."
+        ],
+        "nl": [
+          "Klik in de lijst met gesprekken op het menu met drie puntjes naast een titel.",
+          "Kies voor verwijderen en bevestig.",
+          "Herhaal dit voor elk gesprek: we hebben geen manier gevonden om alles tegelijk te verwijderen."
+        ],
+        "es": [
+          "En la lista de conversaciones, haz clic en el menú de tres puntos junto a un título.",
+          "Elige eliminar y confirma.",
+          "Repite con cada conversación: no hemos encontrado ninguna opción para eliminarlas todas a la vez."
+        ],
+        "it": [
+          "Nell’elenco delle conversazioni, fai clic sul menu a tre punti accanto a un titolo.",
+          "Scegli di eliminare e conferma.",
+          "Ripeti per ogni conversazione: non abbiamo trovato un modo per eliminarle tutte insieme."
         ]
       },
       "definitif": true,
       "source": "https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation",
       "verifieLe": "2026-12-20",
       "verifieSur": "documentation",
-      "note": "Bouton « Plus d'options » lu à l'écran, menu non ouvert. Mistral ne publie pas de délai d'effacement de ses serveurs."
+      "note": "Bouton « Plus d'options » lu à l'écran, menu non ouvert. Mistral ne publie pas de délai d'effacement de ses serveurs. Libellés anglais repris dans les étapes allemandes, néerlandaises, espagnoles et italiennes."
     },
     {
       "id": "memoire",
@@ -38,13 +58,33 @@
           "Open the \"Knowledge\" page.",
           "Open the three-dot menu and choose \"Delete all knowledge\".",
           "Confirm. Turning Knowledge off does not delete what is already stored."
+        ],
+        "de": [
+          "Öffne die Seite „Knowledge“.",
+          "Öffne das Drei-Punkte-Menü und wähle „Delete all knowledge“.",
+          "Bestätige. Wenn du „Knowledge“ nur ausschaltest, bleibt bereits Gespeichertes erhalten."
+        ],
+        "nl": [
+          "Open de pagina ‘Knowledge’.",
+          "Open het menu met drie puntjes en kies ‘Delete all knowledge’.",
+          "Bevestig. Als je ‘Knowledge’ alleen uitschakelt, blijft wat al is opgeslagen bewaard."
+        ],
+        "es": [
+          "Abre la página «Knowledge».",
+          "Abre el menú de tres puntos y elige «Delete all knowledge».",
+          "Confirma. Desactivar «Knowledge» no elimina lo que ya está guardado."
+        ],
+        "it": [
+          "Apri la pagina «Knowledge».",
+          "Apri il menu a tre punti e scegli «Delete all knowledge».",
+          "Conferma. Disattivare «Knowledge» non elimina ciò che è già salvato."
         ]
       },
       "definitif": true,
       "source": "https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-knowledge-feature",
       "verifieLe": "2026-12-20",
       "verifieSur": "documentation",
-      "note": "Page « Apprentissages » lue à l'écran. Libellé français du bouton de suppression à relever."
+      "note": "Page « Apprentissages » lue à l'écran. Libellé français du bouton de suppression à relever. Libellés anglais repris dans les étapes allemandes, néerlandaises, espagnoles et italiennes."
     }
   ]
 }
