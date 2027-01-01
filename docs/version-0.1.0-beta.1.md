@@ -1,6 +1,6 @@
 # Zéro Trace 0.1.0 bêta 1
 
-Cette première version d’essai du Digital Cleanup Day est disponible en français et en anglais.
+Cette première version d’essai du Digital Cleanup Day est disponible en français et en anglais. Depuis, le [guide en ligne](https://digital-cleanup-day.fr/zero-trace/) existe aussi en allemand, néerlandais, espagnol et italien.
 
 Télécharge **zero-trace.html**, puis ouvre-le dans ton navigateur. Aucune installation n’est nécessaire. Le fichier contient les consignes, les images et les textes dans les deux langues. Les liens vers les réglages des services et leur aide nécessitent une connexion.
 

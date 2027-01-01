@@ -17,9 +17,9 @@ Zéro Trace aide à supprimer des conversations, à vérifier ce que mémorisent
 
 L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europe](https://isit-europe.org/) maintiennent ce guide libre et gratuit pour le [Digital Cleanup Day](https://digital-cleanup-day.fr/). Il complète [Boîte Nette](https://boitenette.institutnr.org/), consacré à la messagerie.
 
-[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Il ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
+[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Le parcours Courtiers en données existe en français. Le guide ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
 
-[Utiliser le guide](docs/guide.md) · [Publication et référencement](docs/publication.md) · [Contribuer](CONTRIBUTING.md)
+[Utiliser le guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Publication et référencement](docs/publication.md) · [Mise en ligne](docs/deploiement.md) · [Contribuer](CONTRIBUTING.md)
 
 ## Zéro Trace en images
 
@@ -47,7 +47,7 @@ Depuis la racine du dépôt, lancez le serveur local avec Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Ouvrez [l’accueil](http://127.0.0.1:8000/), [le guide français](http://127.0.0.1:8000/fr/) ou [le guide anglais](http://127.0.0.1:8000/en/). Pour tester le bilan, cochez une étape dans chaque parcours, puis ouvrez « Mon bilan ». Vous pouvez faire cet essai sans supprimer de données. Arrêtez le serveur avec Ctrl + C.
+Ouvrez [l’accueil](http://127.0.0.1:8000/), [le guide français](http://127.0.0.1:8000/fr/) ou une autre langue : [en](http://127.0.0.1:8000/en/), [de](http://127.0.0.1:8000/de/), [nl](http://127.0.0.1:8000/nl/), [es](http://127.0.0.1:8000/es/), [it](http://127.0.0.1:8000/it/). Pour tester le bilan, cochez une étape dans chaque parcours, puis ouvrez « Mon bilan ». Vous pouvez faire cet essai sans supprimer de données. Arrêtez le serveur avec Ctrl + C.
 
 ### Emporter le guide hors ligne
 
@@ -85,7 +85,7 @@ npm run fraicheur
 python3 outils/referencement.py zero-trace.html
 ```
 
-Le [contrôle Guide](.github/workflows/guide.yml) vérifie aussi l’export Rust, les parcours au clavier, les contrastes et la validité du HTML et du CSS. Il reste à essayer le guide avec un lecteur d’écran et sur téléphone. Voir le [plan d’essai](docs/conception/premiere-version.md).
+Le [contrôle Guide](.github/workflows/guide.yml) vérifie aussi l’export Rust, les parcours au clavier, les pannes de chargement, les 40 fiches des courtiers, les contrastes et la validité du HTML et du CSS. Chaque mois, le [contrôle Fraîcheur](.github/workflows/fraicheur.yml) signale les consignes à revérifier. Il reste à essayer le guide avec un lecteur d’écran et sur téléphone. Voir le [plan d’essai](docs/conception/premiere-version.md).
 
 ## Pistes à l’étude
 
@@ -100,6 +100,6 @@ La [conception initiale](docs/conception/2026-12-20-conception.md) décrit aussi
 
 ## Contribuer
 
-Pour ajouter un service, corriger une marche à suivre ou proposer une traduction, consultez [CONTRIBUTING.md](CONTRIBUTING.md).
+Pour ajouter un service, corriger une marche à suivre ou ajouter une langue, consultez [CONTRIBUTING.md](CONTRIBUTING.md).
 
 La police Poppins provient du projet Digital Cleanup Day de l’INR. Voir sa [licence](site/fonts/Poppins-OFL.txt).

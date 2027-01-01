@@ -1,4 +1,12 @@
-# Confidentialité du parcours Courtiers en données
+# Confidentialité de Zéro Trace
+
+Zéro Trace ne demande ni compte ni accès à ta messagerie et ne dépose aucun cookie.
+
+## Le guide des assistants IA et des comptes oubliés
+
+Tes coches et ton bilan restent dans la page. Ils disparaissent quand tu la recharges ou changes de langue. Ton navigateur télécharge les fiches des trois assistants à l’ouverture : le serveur ne sait pas laquelle tu choisis. Les liens vers un assistant ou son aide ouvrent un site externe, qui voit ta connexion.
+
+## Le parcours Courtiers en données
 
 Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) sans compte Zéro Trace. Le service ne garantit pas l’anonymat. Voici ce qui se passe à chaque étape.
 
@@ -11,16 +19,18 @@ Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/cou
 | Ouvrir la messagerie | Le gestionnaire de courrier reçoit le destinataire, l’objet et le texte. Un brouillon peut être enregistré ou synchronisé avant tout envoi. |
 | Envoyer | Le destinataire reçoit les informations transmises. Sa propre politique de confidentialité s’applique. |
 
-## Traces sur ton appareil
+### Traces sur ton appareil
 
-Le module ne dépose aucun cookie. Sans sauvegarde, le suivi reste en mémoire. Si tu actives la conservation, le navigateur enregistre en clair l’identifiant du courtier, la date de confirmation de l’envoi et l’état de la demande. Le nom, l’adresse électronique et la lettre ne figurent pas dans cette sauvegarde.
+Sans sauvegarde, le suivi reste en mémoire. Si tu actives la conservation, le navigateur enregistre en clair l’identifiant du courtier, la date de confirmation de l’envoi et l’état de la demande. Le nom, l’adresse électronique et la lettre ne figurent pas dans cette sauvegarde.
 
 Il n’y a pas d’expiration programmée. D’autres personnes utilisant ton profil de navigateur et les scripts de même origine peuvent lire ces données. La navigation privée, les réglages du navigateur ou la suppression des données du site peuvent faire disparaître le suivi. En cas d’erreur de stockage, vérifie le message affiché avant de quitter la page.
 
-Pour retirer la sauvegarde, suis les [étapes du guide](guide.md). Si la suppression échoue, efface les données du site dans ton navigateur, en sachant que cela peut aussi affecter les autres services du même site. Les autres onglets du module suivent le changement.
+Pour retirer la sauvegarde, suis les [étapes du guide](guide.md). Si la suppression échoue, efface les données du site dans ton navigateur, en sachant que cela peut aussi affecter les autres services du même site. Les autres onglets qui conservaient le suivi se vident aussi.
 
 ## Traces sur le serveur
 
-La préparation locale ne permet pas de déduire ce que conservent les journaux du serveur, les intermédiaires réseau ou les outils de mesure du site. La durée de conservation de ces traces reste à vérifier sur l’infrastructure. Cette notice décrit le module et complète les informations du site qui l’héberge.
+Le site Digital Cleanup Day héberge Zéro Trace. Son serveur note chaque page ou fichier demandé, avec ton adresse IP, la date et ton navigateur. Il ne reçoit ni tes coches, ni tes recherches, ni le courtier choisi, ni ta lettre.
 
-[Architecture du module](architecture.md) · [Contrôles de publication](deploiement.md)
+Ces journaux servent à la mesure d’audience dans Matomo, sans cookie ni script, et à la sécurité. Le serveur les garde 15 jours au plus. La page [Protection des données](https://digital-cleanup-day.fr/confidentialite/) du site indique le responsable, le contact et les durées. Ton fournisseur d’accès et les autres intermédiaires réseau suivent leurs propres règles.
+
+[Architecture](architecture.md) · [Contrôles de publication](deploiement.md)

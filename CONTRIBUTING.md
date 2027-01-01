@@ -21,6 +21,18 @@ Quote button labels exactly as the service displays them in each language. If yo
 
 `npm run fraicheur` lists the actions nobody has checked for five months. GitHub runs it every month.
 
+### Improve or add a language
+
+Address readers informally (`tu`, `du`, `tú`) in every language except Dutch, which uses `u` and Belgian usage, like the Digital Cleanup Day website.
+
+To add a language, for example `pt`:
+
+1. Add the code to `LANGUES` in `site/src/registre.js`. The tests then list most of what is missing.
+2. Copy `site/en/index.html` to `site/pt/` and `site/textes/en.js` to `site/textes/pt.js`, then translate them. Add the steps to each file in `site/registre/services/`.
+3. Add the language link to the menu of every page and to `site/index.html`, the `hreflang` tags, and the address to `site/sitemap.xml`.
+4. Add the code to `tests/registre.test.js`, `outils/referencement.py`, `outils/apercu.rs` and `infra/publier.sh`. An administrator then reinstalls that last script on the server.
+5. Run `npm run prerendu`, `npm test` and `python3 outils/referencement.py`.
+
 ### Use of AI
 
 Did you use an AI tool to prepare an issue, a pull request or an analysis (audit, report, scan result)? State in the description:
@@ -49,6 +61,18 @@ Pour ajouter un service ou corriger une marche à suivre :
 Citez les libellés des boutons tels que le service les affiche dans chaque langue. Si vous n'avez pas pu vérifier une langue, gardez le libellé anglais : la page le signale. Ne cliquez jamais sur un bouton de suppression pour vérifier un libellé : lisez-le.
 
 `npm run fraicheur` liste les gestes que personne n'a vérifiés depuis cinq mois. GitHub la lance chaque mois.
+
+### Améliorer ou ajouter une langue
+
+Le guide tutoie (`tu`, `du`, `tú`) dans toutes les langues sauf en néerlandais, qui emploie `u` et l'usage de Belgique, comme le site Digital Cleanup Day.
+
+Pour ajouter une langue, par exemple `pt` :
+
+1. Ajoutez le code à `LANGUES` dans `site/src/registre.js`. Les tests signalent alors l'essentiel de ce qui manque.
+2. Copiez `site/en/index.html` dans `site/pt/` et `site/textes/en.js` vers `site/textes/pt.js`, puis traduisez-les. Ajoutez les étapes à chaque fiche de `site/registre/services/`.
+3. Ajoutez le lien de la langue au menu de chaque page et à `site/index.html`, les balises `hreflang`, et l'adresse à `site/sitemap.xml`.
+4. Ajoutez le code à `tests/registre.test.js`, `outils/referencement.py`, `outils/apercu.rs` et `infra/publier.sh`. Un administrateur réinstalle ensuite ce dernier script sur le serveur.
+5. Lancez `npm run prerendu`, `npm test` et `python3 outils/referencement.py`.
 
 ### Usage de l'IA
 

@@ -1,6 +1,17 @@
 # Zéro Trace : conception
 
-Date : 20 décembre 2026, complétée le 28 décembre 2026 (parcours « Comptes oubliés »). Statut : proposition, à valider. La structure du dépôt et le registre sont en place ; le site attend la validation.
+Date : 20 décembre 2026, complétée le 28 décembre 2026 (parcours « Comptes oubliés »). Ce document garde les choix de départ. Certains ont changé depuis.
+
+**État au 1er janvier 2027**
+
+| Parcours | État |
+|---|---|
+| Assistants IA | En ligne en six langues, pour ChatGPT, Claude et Mistral. Deux gestes sur trois : conversations et mémoire. Les fichiers envoyés restent à traiter |
+| Comptes oubliés | En ligne en six langues, sous forme de conseils : chacun cherche dans sa messagerie. L’envoi depuis un serveur n’est pas déployé |
+| Courtiers en données | En ligne en français, selon la voie B, avec 40 courtiers sur les 514 de Libroubli |
+| Réseaux sociaux | Pas commencé |
+
+Le bilan liste les étapes cochées, sans nombre de conversations ni liste de ce qui reste. La page d’entrée propose les langues et ne choisit pas à la place du visiteur. Voir l’[architecture](../architecture.md) et le [plan d’essai](premiere-version.md).
 
 ## Intention
 
