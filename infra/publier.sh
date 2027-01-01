@@ -2,7 +2,7 @@
 set -euo pipefail
 # Publie une version de Zéro Trace sur le serveur. À lancer en root, par sudo.
 # Copie ~/zerotrace-release dans releases/<identifiant>, puis bascule le lien « current ».
-# L'identifiant vient de ~/zerotrace-release-id. Le dossier « site » des essais privés ne change pas.
+# L'identifiant vient de ~/zerotrace-release-id.
 # Arguments facultatifs, pour les tests : dossier de l'opérateur, puis dossier de l'application.
 depot=${1:-$(getent passwd "${SUDO_USER:?À lancer par sudo}" | cut -d: -f6)}
 base=${2:-/applis/zerotrace}
@@ -24,11 +24,15 @@ done
 cible=$base/releases/$version
 [[ ! -e "$cible" ]] || refuser "La version $version existe déjà"
 
-mkdir -p "$cible"
+# La version n'apparaît sous son nom qu'une fois complète : une copie interrompue ne bloque pas la suivante.
+copie=$base/releases/.copie
+rm -rf -- "$copie"
+mkdir -p "$copie"
 # Sans conservation du propriétaire : lancés par root, les fichiers appartiennent à root.
-cp -R --no-preserve=ownership "$source/." "$cible/"
-find "$cible" -type d -exec chmod 755 {} +
-find "$cible" -type f -exec chmod 644 {} +
+cp -R --no-preserve=ownership "$source/." "$copie/"
+find "$copie" -type d -exec chmod 755 {} +
+find "$copie" -type f -exec chmod 644 {} +
+mv -T "$copie" "$cible"
 precedente=$(readlink "$base/current" || true)
 ln -sfn "$cible" "$base/current-suivant"
 mv -Tf "$base/current-suivant" "$base/current"

@@ -47,11 +47,44 @@ jobs:
           retention-days: 7
       - name: Vérifier les pages avec Nu Html Checker
         run: |
-          curl -fsSL --retry 2 https://github.com/validator/validator/releases/download/latest/vnu.jar -o "$RUNNER_TEMP/vnu.jar"
-          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only site/index.html site/fr/index.html site/en/index.html zero-trace.html presentation/index.html
-          java -jar "$RUNNER_TEMP/vnu.jar" --errors-only --css site/guide.css presentation/projet.css
+          npm install --prefix "$RUNNER_TEMP/vnu" --ignore-scripts --no-audit --no-fund vnu-jar@27.1.1
+          vnu="$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
+          java -jar "$vnu" --errors-only site/index.html site/fr/index.html site/en/index.html zero-trace.html presentation/index.html
+          java -jar "$vnu" --errors-only --css site/guide.css presentation/projet.css
+      - uses: actions/upload-artifact@v7
+        with:
+          name: presentation
+          path: ${{ runner.temp }}/pages
+          include-hidden-files: true
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         with:
           name: zero-trace
           path: zero-trace.html
           retention-days: 7
+  # La présentation publiée suit « main » : le guide à télécharger ne vieillit pas.
+  pages:
+    if: github.event_name == 'push'
+    needs: guide
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+      - name: Vider la branche
+        run: git rm -rq .
+      - uses: actions/download-artifact@v8
+        with:
+          name: presentation
+      - name: Publier si le contenu change
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publier la présentation de ${GITHUB_SHA::7}"
+          git push

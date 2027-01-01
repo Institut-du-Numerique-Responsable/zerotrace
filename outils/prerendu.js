@@ -2,6 +2,7 @@
 // guide.js les remplace par la version à cocher, et les remet si une fiche ne charge pas. Usage : npm run prerendu, après chaque modification du registre.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { ASSISTANTS } from "../site/src/registre.js";
 import fr from "../site/textes/fr.js";
 import en from "../site/textes/en.js";
 
@@ -24,7 +25,7 @@ ${geste.etapes[langue].map(etape => `              <li>${contenu(etape)}</li>`).
 export function prerendre(html, langue) {
   const zone = /(<div id="guide">)[^]*?(<\/div>\n\s*<a class="vers-bilan")/;
   if (!zone.test(html)) throw new Error("Zone du guide introuvable : " + langue);
-  const articles = ["chatgpt", "claude", "mistral"].flatMap(id => {
+  const articles = ASSISTANTS.flatMap(id => {
     const service = JSON.parse(readFileSync(new URL(`registre/services/${id}.json`, SITE), "utf8"));
     return service.gestes.map(geste => procedure(service, geste, langue));
   });

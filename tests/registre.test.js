@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { FAMILLES, LANGUES, gestesPerimes, validerService } from "../site/src/registre.js";
+import { ASSISTANTS, FAMILLES, LANGUES, gestesPerimes, validerService } from "../site/src/registre.js";
 
 const DOSSIER = new URL("../site/registre/services/", import.meta.url);
 const SERVICES = readdirSync(DOSSIER)
@@ -82,7 +82,7 @@ test("chaque fichier du registre est valide et porte le nom de son identifiant",
 });
 
 test("le registre couvre ChatGPT, Claude et Mistral, conversations et mémoire", () => {
-  for (const id of ["chatgpt", "claude", "mistral"]) {
+  for (const id of ASSISTANTS) {
     const trouve = SERVICES.find((s) => s.id === id);
     assert.ok(trouve, id);
     assert.equal(trouve.famille, "assistant-ia");
