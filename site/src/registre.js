@@ -2,6 +2,8 @@
 // gestes de nettoyage qu'il offre. Fonctions pures, sans accès au réseau.
 
 export const LANGUES = ["fr", "en"];
+// Assistants affichés par le guide, dans cet ordre. Chacun a sa fiche dans registre/services.
+export const ASSISTANTS = ["chatgpt", "claude", "mistral"];
 export const FAMILLES = ["assistant-ia", "reseau-social", "courtier-en-donnees"];
 
 // « ecran » : libellés lus sur un compte réel. « documentation » : lus dans

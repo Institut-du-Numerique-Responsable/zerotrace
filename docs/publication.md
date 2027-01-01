@@ -8,7 +8,7 @@ Trois supports répondent à des besoins différents.
 | Présentation du projet | Présentation de l’INR, exemples et téléchargement | Branche `gh-pages`, dossier racine |
 | Guide autonome | Les deux langues et les fiches dans un seul fichier | `zero-trace.html` |
 
-La préversion privée sur OVH reste séparée. Conserver son authentification et son en-tête `X-Robots-Tag: noindex`. Ne mettre aucun identifiant dans les fichiers livrés.
+Ne mettre aucun identifiant dans les fichiers livrés.
 
 ## Vérifier les procédures
 
@@ -48,4 +48,4 @@ bash outils/presentation.sh "$sortie"
 python3 -m http.server 8001 --bind 127.0.0.1 --directory "$sortie"
 ```
 
-Ouvrir [la présentation locale](http://127.0.0.1:8001/). Vérifier que le téléchargement ouvre un guide utilisable sans réseau. Le contenu de ce dossier est destiné à la racine de la branche `gh-pages`. Dans les [réglages Pages](https://github.com/Institut-du-Numerique-Responsable/zerotrace/settings/pages), la source correspondante est « Deploy from a branch », puis `gh-pages` et `/(root)`.
+Ouvrir [la présentation locale](http://127.0.0.1:8001/). Vérifier que le téléchargement ouvre un guide utilisable sans réseau. Après chaque fusion dans `main`, le contrôle Guide place ce contenu à la racine de la branche `gh-pages` si ses vérifications passent. Ne pas modifier cette branche à la main. Dans les [réglages Pages](https://github.com/Institut-du-Numerique-Responsable/zerotrace/settings/pages), la source correspondante est « Deploy from a branch », puis `gh-pages` et `/(root)`.

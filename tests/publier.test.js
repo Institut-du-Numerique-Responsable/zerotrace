@@ -7,14 +7,13 @@ import { test } from "node:test";
 
 const PAGES = ["index.html", "fr/index.html", "en/index.html"];
 
-// Un dossier personnel et un dossier serveur, avec un essai privé déjà en place.
+// Un dossier personnel et un dossier serveur.
 function serveur(t) {
   const racine = mkdtempSync(join(tmpdir(), "zerotrace-"));
   t.after(() => rmSync(racine, { recursive: true, force: true }));
   const depot = join(racine, "depot");
   const base = join(racine, "zerotrace");
-  mkdirSync(join(base, "site"), { recursive: true });
-  writeFileSync(join(base, "site/index.html"), "essai privé");
+  mkdirSync(base);
   mkdirSync(depot);
   return { depot, base };
 }
@@ -29,7 +28,7 @@ function deposer({ depot }, version, pages = PAGES) {
 
 const publier = ({ depot, base }) => spawnSync("bash", ["infra/publier.sh", depot, base], { encoding: "utf8" });
 
-test("publier : la version devient current, l'essai privé ne change pas", (t) => {
+test("publier : la version devient current", (t) => {
   const s = serveur(t);
   deposer(s, "20270101-aaaaaaa");
   const r = publier(s);
@@ -37,7 +36,6 @@ test("publier : la version devient current, l'essai privé ne change pas", (t) =
   assert.equal(readlinkSync(join(s.base, "current")), join(s.base, "releases/20270101-aaaaaaa"));
   assert.equal(readFileSync(join(s.base, "current/fr/index.html"), "utf8"), "20270101-aaaaaaa");
   assert.equal(statSync(join(s.base, "current/fr/index.html")).mode & 0o777, 0o644);
-  assert.equal(readFileSync(join(s.base, "site/index.html"), "utf8"), "essai privé");
   assert.ok(!existsSync(join(s.depot, "zerotrace-release")), "dossier de transfert à vider");
 });
 
@@ -50,9 +48,20 @@ test("publier : garde la version active et la précédente", (t) => {
   assert.deepEqual(readdirSync(join(s.base, "releases")).sort(), ["v2", "v3"]);
 });
 
+test("publier : reprend après une copie interrompue", (t) => {
+  const s = serveur(t);
+  mkdirSync(join(s.base, "releases/.copie/fr"), { recursive: true });
+  writeFileSync(join(s.base, "releases/.copie/fr/reste.html"), "copie interrompue");
+  deposer(s, "v1");
+  const r = publier(s);
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(readdirSync(join(s.base, "releases")), ["v1"]);
+  assert.ok(!existsSync(join(s.base, "current/fr/reste.html")));
+});
+
 for (const [cas, preparer] of Object.entries({
   "sans identifiant": (s) => { deposer(s, "v2"); rmSync(join(s.depot, "zerotrace-release-id")); },
-  "identifiant qui sort du dossier": (s) => { deposer(s, "v2"); writeFileSync(join(s.depot, "zerotrace-release-id"), "../site\n"); },
+  "identifiant qui sort du dossier": (s) => { deposer(s, "v2"); writeFileSync(join(s.depot, "zerotrace-release-id"), "../autre\n"); },
   "version déjà publiée": (s) => deposer(s, "v1"),
   "page anglaise absente": (s) => deposer(s, "v2", ["index.html", "fr/index.html"]),
   "lien symbolique dans la version": (s) => { deposer(s, "v2"); symlinkSync("/etc/hostname", join(s.depot, "zerotrace-release/fuite")); },

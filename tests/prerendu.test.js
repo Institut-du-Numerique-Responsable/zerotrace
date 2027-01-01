@@ -1,13 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { ASSISTANTS } from "../site/src/registre.js";
 import { prerendre } from "../outils/prerendu.js";
 
 for (const langue of ["fr", "en"]) {
   const html = readFileSync(new URL(`../site/${langue}/index.html`, import.meta.url), "utf8");
 
   test(`${langue} : les étapes de chaque service se lisent sans JavaScript`, () => {
-    for (const id of ["chatgpt", "claude", "mistral"]) {
+    for (const id of ASSISTANTS) {
       const service = JSON.parse(readFileSync(new URL(`../site/registre/services/${id}.json`, import.meta.url), "utf8"));
       for (const geste of service.gestes) {
         assert.ok(html.includes(`href="${geste.source}"`), `${id}/${geste.id} : source`);

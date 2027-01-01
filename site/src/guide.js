@@ -1,10 +1,9 @@
-import { gestesPerimes } from "./registre.js";
+import { ASSISTANTS, gestesPerimes } from "./registre.js";
 import fr from "../textes/fr.js";
 import en from "../textes/en.js";
 
 const langue = document.documentElement.lang;
 const texte = { fr, en }[langue];
-const assistants = ["chatgpt", "claude", "mistral"];
 const guide = document.querySelector("#guide");
 // Étapes écrites dans la page : elles reviennent quand une fiche ne charge pas.
 const statiques = Array.from(guide.children);
@@ -129,10 +128,10 @@ async function charger(id) {
   return reponse.json();
 }
 
-const fiches = await Promise.allSettled(assistants.map(charger));
+const fiches = await Promise.allSettled(ASSISTANTS.map(charger));
 const choix = document.querySelector("#choix");
 for (const [index, fiche] of fiches.entries()) {
-  const secours = statiques.filter(article => article.dataset.service === assistants[index]);
+  const secours = statiques.filter(article => article.dataset.service === ASSISTANTS[index]);
   const bouton = element("button", fiche.value?.nom ?? secours[0].querySelector("h3").textContent.split(" · ")[0]);
   bouton.type = "button";
   bouton.setAttribute("aria-controls", "guide");

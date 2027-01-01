@@ -13,7 +13,7 @@ To add a service or fix a procedure:
 1. Copy an existing file, for example `site/registre/services/chatgpt.json`, and name it after the service `id`.
 2. Fill in each action: the settings link, the steps in both languages, whether the deletion is permanent, the publisher's help page (`source`) and the date you checked (`verifieLe`).
 3. Set `verifieSur` to `ecran` if you read the labels on a real account, or `documentation` if you read them in the publisher's help pages.
-4. When adding an assistant to the guide, update the lists in `site/src/guide.js`, `outils/prerendu.js` and `tests/guide.test.js`. Add new action titles to both files in `site/textes/`.
+4. When adding an assistant to the guide, add it to `ASSISTANTS` in `site/src/registre.js`. Add new action titles to both files in `site/textes/`.
 5. Run `npm run prerendu` to copy the steps into the pages, then `npm test`. The tests reject an action with no source, no date or a missing language.
 6. Open a pull request.
 
@@ -42,7 +42,7 @@ Pour ajouter un service ou corriger une marche à suivre :
 1. Copiez un fichier existant, par exemple `site/registre/services/chatgpt.json`, et donnez-lui le nom de l'`id` du service.
 2. Renseignez chaque geste : le lien vers les réglages, les étapes dans les deux langues, le caractère définitif de la suppression, la page d'aide de l'éditeur (`source`) et la date de votre vérification (`verifieLe`).
 3. Donnez à `verifieSur` la valeur `ecran` si vous avez lu les libellés sur un compte réel, `documentation` si vous les avez lus dans l'aide de l'éditeur.
-4. Pour afficher un nouvel assistant, ajoutez-le aux listes de `site/src/guide.js`, `outils/prerendu.js` et `tests/guide.test.js`. Ajoutez les titres des nouveaux gestes aux deux fichiers de `site/textes/`.
+4. Pour afficher un nouvel assistant, ajoutez-le à `ASSISTANTS` dans `site/src/registre.js`. Ajoutez les titres des nouveaux gestes aux deux fichiers de `site/textes/`.
 5. Lancez `npm run prerendu` pour recopier les étapes dans les pages, puis `npm test`. Les tests refusent un geste sans source, sans date ou sans l'une des deux langues.
 6. Ouvrez une demande de fusion.
 
