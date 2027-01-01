@@ -91,9 +91,9 @@ if (new URLSearchParams(location.search).get("lang") === "en") {{
         let module = texte(&format!("textes/{langue}.js"));
         script.push_str(&module.replacen("export default", &format!("const {langue} ="), 1));
     }
-    script.push_str("const {validerService, gestesPerimes} = (() => {\n");
+    script.push_str("const {gestesPerimes} = (() => {\n");
     script.push_str(&texte("src/registre.js").replace("export ", ""));
-    script.push_str("return {validerService, gestesPerimes}; })();\n");
+    script.push_str("return {gestesPerimes}; })();\n");
     script.push_str("const registreLocal = Object.create(null);\n");
     // L'ordre de lecture du dossier varie selon le système de fichiers.
     let mut fiches = fs::read_dir("site/registre/services")?

@@ -9,5 +9,5 @@ export default {
   ancien: "These instructions are over six months old. Check the help page before continuing.",
   fait: "I’ve finished this step",
   bilan: (n, total) => n + " of " + total + " steps completed",
-  erreur: "Could not load this guide. Reload the page to try again.",
+  erreur: "Could not load the checkboxes. You can still read the steps below. Reload the page to try again.",
 };

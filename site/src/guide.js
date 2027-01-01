@@ -1,4 +1,4 @@
-import { gestesPerimes, validerService } from "./registre.js";
+import { gestesPerimes } from "./registre.js";
 import fr from "../textes/fr.js";
 import en from "../textes/en.js";
 
@@ -6,6 +6,8 @@ const langue = document.documentElement.lang;
 const texte = { fr, en }[langue];
 const assistants = ["chatgpt", "claude", "mistral"];
 const guide = document.querySelector("#guide");
+// Étapes écrites dans la page : elles reviennent quand une fiche ne charge pas.
+const statiques = Array.from(guide.children);
 const bilan = document.querySelector("#bilan");
 const progression = document.querySelector("#parcours progress");
 let serviceActif;
@@ -124,15 +126,14 @@ function afficher(service) {
 async function charger(id) {
   const reponse = await fetch("../registre/services/" + id + ".json");
   if (!reponse.ok) throw new Error(id);
-  const service = await reponse.json();
-  if (service.id !== id || validerService(service).length) throw new Error(id);
-  return service;
+  return reponse.json();
 }
 
 const fiches = await Promise.allSettled(assistants.map(charger));
 const choix = document.querySelector("#choix");
 for (const [index, fiche] of fiches.entries()) {
-  const bouton = element("button", fiche.value?.nom ?? assistants[index]);
+  const secours = statiques.filter(article => article.dataset.service === assistants[index]);
+  const bouton = element("button", fiche.value?.nom ?? secours[0].querySelector("h3").textContent.split(" · ")[0]);
   bouton.type = "button";
   bouton.setAttribute("aria-controls", "guide");
   bouton.setAttribute("aria-pressed", "false");
@@ -142,7 +143,7 @@ for (const [index, fiche] of fiches.entries()) {
     serviceActif = fiche.value;
     if (serviceActif) afficher(serviceActif);
     else {
-      guide.replaceChildren();
+      guide.replaceChildren(...secours);
       bilan.textContent = texte.erreur;
     }
   });
