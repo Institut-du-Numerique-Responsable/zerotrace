@@ -53,6 +53,7 @@ function actualiserBilan() {
 }
 
 for (const caseCompte of casesComptes) {
+  caseCompte.checked = false;
   caseCompte.addEventListener("change", () => {
     const cle = "comptes/" + caseCompte.id;
     if (caseCompte.checked) coches.set(cle, caseCompte.labels[0].textContent);
