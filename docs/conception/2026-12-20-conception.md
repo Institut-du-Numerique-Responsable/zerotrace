@@ -160,7 +160,7 @@ Décision du 20 décembre 2026 : l'outil vise un public international et paraît
 - **Services par région.** Le registre note les pays où un service compte. Une personne voit d'abord les services de sa région.
 - **Droit applicable.** Le parcours des courtiers en données reprend le choix de la loi de Libroubli : RGPD en Europe, CCPA en Californie. D'autres lois s'ajouteront par fichier.
 - **Adresses.** Une adresse par langue (`/fr/`, `/en/`), pour le référencement et le partage. La page d'entrée choisit selon la langue du navigateur et laisse changer.
-- **Porteurs.** Décision du 20 décembre 2026 : l'INR et ISIT Europe portent le projet ensemble, et l'outil sera en ligne sur `isit-europe.org`.
+- **Porteurs.** Décision du 20 décembre 2026 : l'INR et ISIT Europe portent le projet ensemble, et l'outil sera en ligne sur `isit-europe.org`. Mise à jour du 1er janvier 2027 : l'outil sera en ligne sur `digital-cleanup-day.fr/zero-trace/` ; `zerotrace.isit-europe.org` sert aux essais.
 - **Nom.** « Zéro Trace » en français, « Zero Trace » en anglais.
 - **Documentation du dépôt.** `README.md` en anglais, `README.fr.md` en français. La conception reste en français pour l'instant.
 
@@ -172,7 +172,7 @@ Le parcours « Comptes oubliés » ajoute un service côté serveur pour les cod
 
 ## Points à décider
 
-0. L'adresse exacte sur `isit-europe.org` : `zerotrace.isit-europe.org` ?
+0. Réglé le 1er janvier 2027 : l'adresse publique est `digital-cleanup-day.fr/zero-trace/`.
 
 1. Le nom « Zéro Trace » promet plus que l'outil ne peut tenir. Sous-titre proposé : « Réduisez vos traces en ligne ».
 2. Où placer la bifurcation de Libroubli : un dépôt à part dans l'organisation de l'INR, ou un dossier de Zéro Trace ?

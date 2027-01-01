@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zerotrace.isit-europe.org/sitemap.xml
+Sitemap: https://digital-cleanup-day.fr/zero-trace/sitemap.xml

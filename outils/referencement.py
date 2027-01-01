@@ -7,7 +7,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 SITE = Path(__file__).resolve().parents[1] / "site"
-ORIGINE = "https://zerotrace.isit-europe.org/"
+ORIGINE = "https://digital-cleanup-day.fr/zero-trace/"
 URLS = {"fr": ORIGINE + "fr/", "en": ORIGINE + "en/", "x-default": ORIGINE}
 
 
