@@ -1,0 +1,46 @@
+name: Publier Zéro Trace 0.1.0 bêta 1
+on:
+  push:
+    branches: [livraison-0.1.0-beta.1]
+permissions: {}
+concurrency: livraison-0.1.0-beta.1
+jobs:
+  publier:
+    if: github.repository == 'Institut-du-Numerique-Responsable/zerotrace'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      CIBLE: faf01250ee3e5f64447fd05b3b8355a148c897df
+      VERSION: v0.1.0-beta.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: faf01250ee3e5f64447fd05b3b8355a148c897df
+          persist-credentials: false
+      - name: Préparer le guide et la documentation de la version testée
+        run: |
+          test "$(git rev-parse HEAD)" = "$CIBLE"
+          rustc --edition 2021 outils/apercu.rs -o "$RUNNER_TEMP/apercu"
+          "$RUNNER_TEMP/apercu" >zero-trace.html
+          echo "524ff2eaa27dd6fb7b880f34a96a5f6b691d57a7760ece882083ea19d4d44759  zero-trace.html" | sha256sum --check
+          python3 outils/referencement.py zero-trace.html
+          zip -X -q zero-trace-docs.zip docs/guide.md docs/version-0.1.0-beta.1.md presentation/images/*.png LICENSE
+          unzip -tq zero-trace-docs.zip
+          sha256sum zero-trace.html zero-trace-docs.zip >SHA256SUMS
+      - name: Publier la préversion et vérifier les pièces jointes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Cette version existe déjà. Aucun remplacement."
+            exit 0
+          fi
+          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$CIBLE" --prerelease --latest=false \
+            --title "Zéro Trace 0.1.0 bêta 1" --notes-file docs/version-0.1.0-beta.1.md \
+            zero-trace.html zero-trace-docs.zip SHA256SUMS
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets --jq '{url,isPrerelease,files:[.assets[].name]}'
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/controle"
+          cd "$RUNNER_TEMP/controle"
+          sha256sum --check SHA256SUMS
