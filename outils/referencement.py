@@ -1,4 +1,5 @@
 """Contrôler les pages HTML telles qu'elles sont livrées, sans exécuter JavaScript."""
+import re
 import json
 import sys
 import unittest
@@ -57,7 +58,8 @@ class Referencement(unittest.TestCase):
                 self.assertEqual(len(page.trouver("title")), 1)
                 titre = "".join(page.texte["title"])
                 [description] = page.trouver("meta", name="description")
-                self.assertTrue(titre and description["content"].strip())
+                self.assertTrue(20 <= len(titre) <= 60, titre)
+                self.assertTrue(110 <= len(description["content"]) <= 160, description["content"])
                 self.assertNotIn(titre, titres)
                 self.assertNotIn(description["content"], descriptions)
                 titres.add(titre)
@@ -129,11 +131,32 @@ class Referencement(unittest.TestCase):
         self.assertTrue(page.trouver("input", id="nom", autocomplete="name"))
         self.assertTrue(page.trouver("input", id="mail", autocomplete="email"))
 
-    def test_trois_parcours(self):
-        guide = (SITE / "fr/index.html").read_text(encoding="utf-8")
-        actions = guide.split('<div class="actions">')[1].split("</div>")[0]
-        for lien in ("#parcours", "#comptes", "./courtiers/"):
-            self.assertIn(f'href="{lien}"', actions)
+    def test_noms_des_parcours(self):
+        noms = {
+            "fr": [("#parcours", "Traces IA", "Effacer mes traces IA"), ("#comptes", "Vieux comptes", "Supprimer mes vieux comptes"),
+                   ("./courtiers/", "Données revendues", "Effacer mes données revendues")],
+            "en": [("#parcours", "AI traces", "Delete my AI traces"), ("#comptes", "Old accounts", "Close my old accounts")],
+            "nl": [("#parcours", "AI-sporen", "Mijn AI-sporen wissen"), ("#comptes", "Oude accounts", "Mijn oude accounts verwijderen")],
+            "de": [("#parcours", "KI-Spuren", "Meine KI-Spuren löschen"), ("#comptes", "Alte Konten", "Meine alten Konten löschen")],
+            "es": [("#parcours", "Rastros en la IA", "Borrar mis rastros en la IA"), ("#comptes", "Cuentas antiguas", "Eliminar mis cuentas antiguas")],
+            "it": [("#parcours", "Tracce IA", "Cancella le mie tracce IA"), ("#comptes", "Vecchi account", "Elimina i miei vecchi account")],
+        }
+        self.assertCountEqual(noms, LANGUES)
+        for langue, parcours in noms.items():
+            guide = (SITE / langue / "index.html").read_text(encoding="utf-8")
+            menu, accueil = guide.split("<main>")[0], guide.split('<ul class="actions">')[1].split('<div class="wrap">')[0]
+            self.assertEqual(accueil.count("<li>"), len(parcours), langue)
+            self.assertIn('<p class="info">', accueil, langue)
+            for lien, court, nom in parcours:
+                with self.subTest(langue=langue, nom=nom):
+                    self.assertIn(f'<a href="{lien}">{court}</a>', menu)
+                    self.assertRegex(accueil, f'<li><a href="{re.escape(lien)}">{nom}</a> <span>[^<]+</span></li>')
+                    titres = guide if lien.startswith("#") else (SITE / "fr/courtiers/index.html").read_text(encoding="utf-8")
+                    self.assertRegex(titres, f"<h[12][^>]*>{nom}</h[12]>")
+        courtiers = (SITE / "fr/courtiers/index.html").read_text(encoding="utf-8")
+        for lien, court in (("../#parcours", "Traces IA"), ("../#comptes", "Vieux comptes"), ("./", "Données revendues")):
+            self.assertRegex(courtiers, f'<a href="{re.escape(lien)}"[^>]*>{court}</a>')
+        self.assertIn("courtiers en données", courtiers.split("<h1>")[1].split("</div>")[0])
         self.assertTrue(Page(SITE / "fr/courtiers/index.html").trouver("link", href="../../guide.css"))
 
     def test_plan_du_site(self):

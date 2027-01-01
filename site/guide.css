@@ -117,6 +117,10 @@ footer { border-top: 1px solid var(--bord); padding: 1.4rem 0; }
   font-weight: 650; color: var(--bleu); background: white; border: 1px solid var(--bleu);
   border-radius: .55rem; padding: .68rem 1rem; text-decoration: none; text-align: center;
 }
+ul.actions { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(13rem,1fr)); gap: .5rem .75rem; }
+.actions li { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin-bottom: .5rem; }
+.actions li a { display: grid; place-content: center; }
+.hero ul + .info { margin-top: 1.2rem; }
 .actions a:first-child, #confirmer { background: var(--bleu); color: white; }
 .actions a:hover, #imprimer:hover, #confirmer:hover { text-decoration: underline; }
 #choix button::before { content: ""; display: inline-block; width: .32em; margin-right: .8em; border-right: 2px solid transparent; }

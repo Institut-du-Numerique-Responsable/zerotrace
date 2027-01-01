@@ -27,7 +27,7 @@ These examples show the French interface with sample progress. Checking a step d
 
 [![Choosing Claude and reviewing the suggested steps](presentation/images/assistants.png)](https://digital-cleanup-day.fr/zero-trace/en/#parcours)
 
-| Find forgotten accounts | Review your progress |
+| Close old accounts | Review your progress |
 | --- | --- |
 | [![Account search checklist with one step checked](presentation/images/comptes.png)](presentation/images/comptes.png) | [![Two completed steps and print options](presentation/images/bilan.png)](presentation/images/bilan.png) |
 

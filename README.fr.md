@@ -17,7 +17,7 @@ Zéro Trace aide à supprimer des conversations, à vérifier ce que mémorisent
 
 L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europe](https://isit-europe.org/) maintiennent ce guide libre et gratuit pour le [Digital Cleanup Day](https://digital-cleanup-day.fr/). Il complète [Boîte Nette](https://boitenette.institutnr.org/), consacré à la messagerie.
 
-[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Le parcours Courtiers en données existe en français. Le guide ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
+[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Le parcours « Effacer mes données revendues » existe en français. Le guide ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
 
 [Utiliser le guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Publication et référencement](docs/publication.md) · [Mise en ligne](docs/deploiement.md) · [Contribuer](CONTRIBUTING.md)
 
@@ -27,13 +27,13 @@ Ces captures montrent une simulation. Cocher une étape ne supprime aucune donn�
 
 [![Choisir un assistant et vérifier les étapes proposées pour Claude](presentation/images/assistants.png)](https://digital-cleanup-day.fr/zero-trace/fr/#parcours)
 
-| Retrouver ses comptes oubliés | Consulter son bilan |
+| Supprimer ses vieux comptes | Consulter son bilan |
 | --- | --- |
 | [![Recherche de comptes avec une étape cochée](presentation/images/comptes.png)](presentation/images/comptes.png) | [![Bilan des deux actions cochées et options d’impression](presentation/images/bilan.png)](presentation/images/bilan.png) |
 
 ## Demander un effacement avec Libroubli
 
-Le [parcours Courtiers en données](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) est disponible en français avec JavaScript. Les 40 fiches sélectionnées signalent des sociétés qui ciblent l’Union européenne, quel que soit leur siège. Choisissez un destinataire, relisez la lettre puis envoyez-la depuis votre messagerie ou utilisez le formulaire du courtier.
+Le parcours [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) est disponible en français avec JavaScript. Les 40 fiches sélectionnées signalent des sociétés qui ciblent l’Union européenne, quel que soit leur siège. Choisissez un destinataire, relisez la lettre puis envoyez-la depuis votre messagerie ou utilisez le formulaire du courtier.
 
 La saisie reste dans le navigateur. Le suivi facultatif des demandes peut survivre au rechargement. Il est indépendant du bilan du guide. Pour tester en local, ouvrez [le module](http://127.0.0.1:8000/fr/courtiers/) après le démarrage du serveur. Le fichier autonome seul ne contient pas ce module.
 

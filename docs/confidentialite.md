@@ -6,7 +6,7 @@ Zéro Trace ne demande ni compte ni accès à ta messagerie et ne dépose aucun 
 
 Tes coches et ton bilan restent dans la page. Ils disparaissent quand tu la recharges ou changes de langue. Ton navigateur télécharge les fiches des trois assistants à l’ouverture : le serveur ne sait pas laquelle tu choisis. Les liens vers un assistant ou son aide ouvrent un site externe, qui voit ta connexion.
 
-## Le parcours Courtiers en données
+## Le parcours Données revendues
 
 Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) sans compte Zéro Trace. Le service ne garantit pas l’anonymat. Voici ce qui se passe à chaque étape.
 
