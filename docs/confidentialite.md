@@ -13,11 +13,12 @@ Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/cou
 | Action | Qui peut voir quoi ? |
 | --- | --- |
 | Ouvrir la page | Le serveur reçoit une requête avec ton adresse IP et des informations sur ton navigateur. La page charge le registre complet. |
-| Choisir une entreprise, rédiger | Le module traite le choix du courtier, ton nom, ton adresse électronique et le texte dans le navigateur. Il ne les envoie pas à Zéro Trace. |
+| Ouvrir un annuaire | L’annuaire reçoit ta connexion. PagesJaunes reçoit aussi ton nom et ta ville dans le lien, Yasni ton nom. |
+| Choisir des entreprises, rédiger | Le module traite le choix du courtier, ton nom, ton adresse électronique et le texte dans le navigateur. Il ne les envoie pas à Zéro Trace. |
 | Ouvrir une source ou un formulaire | Tu contactes un site externe qui voit ta connexion. Le module ne préremplit pas son formulaire. |
 | Copier une lettre | Le texte passe dans le presse-papiers. Son historique ou sa synchronisation peuvent en conserver une copie. |
-| Ouvrir la messagerie | Le gestionnaire de courrier reçoit le destinataire, l’objet et le texte. Un brouillon peut être enregistré ou synchronisé avant tout envoi. |
-| Envoyer | Le destinataire reçoit les informations transmises. Sa propre politique de confidentialité s’applique. |
+| Ouvrir la messagerie | Le gestionnaire de courrier reçoit les destinataires, l’objet et le texte. Un brouillon peut être enregistré ou synchronisé avant tout envoi. |
+| Envoyer | Chaque destinataire reçoit ton nom et les adresses que tu as écrites, même s’il ne te connaissait pas. En copie cachée, il ne voit pas les autres. Sa propre politique de confidentialité s’applique. |
 
 ### Traces sur ton appareil
 
