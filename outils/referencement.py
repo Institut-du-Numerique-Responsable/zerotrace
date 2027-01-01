@@ -111,6 +111,13 @@ class Referencement(unittest.TestCase):
         liens = {a["href"] for a in Page(SITE / "fr/courtiers/index.html").trouver("a")}
         self.assertLessEqual({"../#parcours", "../#comptes", "./", "#suivi", "../#propos", "../../en/"}, liens)
 
+    def test_trois_parcours(self):
+        guide = (SITE / "fr/index.html").read_text(encoding="utf-8")
+        actions = guide.split('<div class="actions">')[1].split("</div>")[0]
+        for lien in ("#parcours", "#comptes", "./courtiers/"):
+            self.assertIn(f'href="{lien}"', actions)
+        self.assertTrue(Page(SITE / "fr/courtiers/index.html").trouver("link", href="../../guide.css"))
+
     def test_plan_du_site(self):
         racine = ElementTree.parse(SITE / "sitemap.xml").getroot()
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
