@@ -29,6 +29,17 @@ const assert = require("node:assert/strict");
     await capturer("comptes", "#comptes", "#comptes li:first-child");
     assert.equal(await page.locator("#liste li").count(), 2);
     await capturer("bilan", "#resume");
+
+    await page.goto("http://127.0.0.1:8000/fr/courtiers/");
+    await page.locator("#q").fill("Criteo");
+    await page.locator("#choix").selectOption("criteo");
+    await page.mouse.move(0, 0);
+    await capturer("courtiers", "main section:first-of-type");
+    await page.locator("#nom").fill("Camille Exemple");
+    await page.locator("#mail").fill("camille@example.org");
+    await page.locator("#generer").click();
+    await page.locator("#texte").blur();
+    await capturer("lettre", "#lettre");
   } finally {
     await navigateur.close();
   }

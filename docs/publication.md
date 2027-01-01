@@ -22,13 +22,15 @@ Pour les courtiers, suivre la [procédure de synchronisation et de test](../outi
 
 ## Contrôler le référencement
 
-Les trois pages du guide annoncent chacune leur URL canonique. Les liens `hreflang` relient les versions française et anglaise à la page de choix de langue, identifiée par `x-default`. Les fiches restent lisibles dans le HTML initial. Chaque page contient un titre et une description, ainsi que des données de partage et des données structurées.
+Les quatre pages du guide ont une URL canonique, un titre, une description, des balises de partage et des données structurées. Les liens `hreflang` relient les guides français et anglais au choix de langue (`x-default`). [Libroubli](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) existe uniquement en français et reste en dehors de ce groupe.
+
+À chaque ajout de page, inscrire son URL dans `site/sitemap.xml`. Depuis la racine, lancer `python3 outils/referencement.py` pour comparer le plan aux fichiers HTML publics. Le fichier `robots.txt` généré par [Digital Cleanup Day](https://github.com/Institut-du-Numerique-Responsable/digital-cleanup-day/blob/main/scripts/postbuild.ts) annonce les deux plans de site séparément. Vérifier ce point après livraison.
 
 Après une mise en ligne, interroger les adresses publiques sans session ouverte.
 
 ```sh
 base=https://digital-cleanup-day.fr/zero-trace
-for page in / /fr/ /en/ /sitemap.xml; do
+for page in / /fr/ /en/ /fr/courtiers/ /sitemap.xml; do
   curl -fsS -D - -o /dev/null "$base$page"
 done
 curl -fsS https://digital-cleanup-day.fr/robots.txt

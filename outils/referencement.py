@@ -9,6 +9,14 @@ from xml.etree import ElementTree
 SITE = Path(__file__).resolve().parents[1] / "site"
 ORIGINE = "https://digital-cleanup-day.fr/zero-trace/"
 URLS = {"fr": ORIGINE + "fr/", "en": ORIGINE + "en/", "x-default": ORIGINE}
+COURTIERS = ORIGINE + "fr/courtiers/"
+
+
+def url_publique(fichier):
+    chemin = fichier.relative_to(SITE).as_posix()
+    if fichier.name == "index.html":
+        chemin = chemin.removesuffix("index.html")
+    return ORIGINE + chemin
 
 
 class Page(HTMLParser):
@@ -39,7 +47,7 @@ class Page(HTMLParser):
 class Referencement(unittest.TestCase):
     def test_pages(self):
         titres, descriptions = set(), set()
-        for langue, url in URLS.items():
+        for langue, url in [*URLS.items(), ("fr", COURTIERS)]:
             with self.subTest(url=url):
                 page = Page(SITE / url.removeprefix(ORIGINE) / "index.html")
                 self.assertEqual(len(page.trouver("h1")), 1)
@@ -55,15 +63,22 @@ class Referencement(unittest.TestCase):
                 [canonique] = page.trouver("link", rel="canonical")
                 self.assertEqual(canonique["href"], url)
                 traductions = page.trouver("link", rel="alternate")
-                self.assertEqual(len(traductions), len(URLS))
-                self.assertEqual({t["hreflang"]: t["href"] for t in traductions}, URLS)
+                attendues = {} if url == COURTIERS else URLS
+                self.assertEqual(len(traductions), len(attendues))
+                self.assertEqual({t["hreflang"]: t["href"] for t in traductions}, attendues)
                 partage = {m["property"]: m["content"] for m in page.trouver("meta") if "property" in m}
                 self.assertEqual(partage["og:url"], url)
                 self.assertEqual(partage["og:title"], titre)
                 self.assertEqual(partage["og:description"], description["content"])
                 self.assertTrue(partage["og:image"].startswith("https://digital-cleanup-day.fr/"))
-                for nom in ("ChatGPT", "Claude", "Mistral"):
-                    self.assertIn(nom, " ".join(page.texte["p"]))
+                if url == COURTIERS:
+                    for nom, valeur in (("card", "summary_large_image"), ("title", titre),
+                                        ("description", description["content"]), ("image", partage["og:image"])):
+                        self.assertTrue(page.trouver("meta", name="twitter:" + nom, content=valeur))
+                    self.assertIn("Libroubli", " ".join(page.texte["p"]))
+                else:
+                    for nom in ("ChatGPT", "Claude", "Mistral"):
+                        self.assertIn(nom, " ".join(page.texte["p"]))
                 if langue == "x-default":
                     [script] = page.trouver("script")
                     self.assertEqual(script["type"], "application/ld+json")
@@ -80,6 +95,9 @@ class Referencement(unittest.TestCase):
                     self.assertEqual(outil["url"], url)
                     self.assertEqual(outil["inLanguage"], langue)
                     self.assertEqual(outil["description"], description["content"])
+                    if url == COURTIERS:
+                        self.assertTrue(outil["isAccessibleForFree"])
+                        continue
                     autre = "fr" if langue == "en" else "en"
                     self.assertTrue(page.trouver("a", hreflang=autre, href="../" + autre + "/"))
 
@@ -87,7 +105,9 @@ class Referencement(unittest.TestCase):
         racine = ElementTree.parse(SITE / "sitemap.xml").getroot()
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         self.assertEqual(racine.tag, ns + "urlset")
-        self.assertCountEqual([e.text for e in racine.findall(f"{ns}url/{ns}loc")], URLS.values())
+        pages = [url_publique(f) for f in SITE.rglob("*.html")]
+        self.assertIn(COURTIERS, pages)
+        self.assertCountEqual([e.text for e in racine.findall(f"{ns}url/{ns}loc")], pages)
         lignes = (SITE / "robots.txt").read_text(encoding="utf-8").splitlines()
         self.assertEqual([l for l in lignes if l and not l.startswith("#")],
                          ["User-agent: *", "Allow: /", "Sitemap: " + ORIGINE + "sitemap.xml"])
