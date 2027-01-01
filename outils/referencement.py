@@ -88,6 +88,7 @@ class Referencement(unittest.TestCase):
                     site = json.loads("".join(page.texte["script"]))
                     self.assertEqual(site["@type"], "WebSite")
                     self.assertEqual(site["url"], url)
+                    self.assertEqual(site["inLanguage"], list(LANGUES))
                     for code in LANGUES:
                         self.assertTrue(page.trouver("a", hreflang=code, href=code + "/"))
                 else:
