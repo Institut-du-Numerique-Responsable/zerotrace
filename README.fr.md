@@ -9,6 +9,8 @@
 
 # Zéro Trace
 
+**[Ouvrir Zéro Trace](https://digital-cleanup-day.fr/zero-trace/fr/)** · [Site du projet](https://institut-du-numerique-responsable.github.io/zerotrace/) · [Accéder à Libroubli](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/)
+
 [English](README.md) · **Français**
 
 Zéro Trace aide à supprimer des conversations, à vérifier ce que mémorisent ChatGPT, Claude et Mistral et à retrouver des comptes oubliés. Chacun choisit ce qu’il souhaite garder et confirme lui-même les suppressions chez le fournisseur.
@@ -18,6 +20,16 @@ L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europ
 [Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français et en anglais. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Il ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
 
 [Utiliser le guide](docs/guide.md) · [Publication et référencement](docs/publication.md) · [Contribuer](CONTRIBUTING.md)
+
+## Zéro Trace en images
+
+Ces captures montrent une simulation. Cocher une étape ne supprime aucune donnée.
+
+[![Choisir un assistant et vérifier les étapes proposées pour Claude](presentation/images/assistants.png)](https://digital-cleanup-day.fr/zero-trace/fr/#parcours)
+
+| Retrouver ses comptes oubliés | Consulter son bilan |
+| --- | --- |
+| [![Recherche de comptes avec une étape cochée](presentation/images/comptes.png)](presentation/images/comptes.png) | [![Bilan des deux actions cochées et options d’impression](presentation/images/bilan.png)](presentation/images/bilan.png) |
 
 ## Demander un effacement avec Libroubli
 

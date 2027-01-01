@@ -9,6 +9,8 @@
 
 # Zero Trace
 
+**[Open Zero Trace](https://digital-cleanup-day.fr/zero-trace/en/)** · [Project website](https://institut-du-numerique-responsable.github.io/zerotrace/) · [Libroubli in French](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/)
+
 **English** · [Français](README.fr.md)
 
 Zero Trace helps you delete chats, review what ChatGPT, Claude and Mistral remember, and find accounts you no longer use. You decide what to keep and confirm any deletions on the provider’s website.
@@ -18,6 +20,16 @@ The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Euro
 [The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English and French. You can also run the guide locally without a Zero Trace account. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
 
 [User guide in French](docs/guide.md) · [Publishing and SEO in French](docs/publication.md) · [Contributing](CONTRIBUTING.md)
+
+## Screenshots
+
+These examples show the French interface with sample progress. Checking a step does not delete any data.
+
+[![Choosing Claude and reviewing the suggested steps](presentation/images/assistants.png)](https://digital-cleanup-day.fr/zero-trace/en/#parcours)
+
+| Find forgotten accounts | Review your progress |
+| --- | --- |
+| [![Account search checklist with one step checked](presentation/images/comptes.png)](presentation/images/comptes.png) | [![Two completed steps and print options](presentation/images/bilan.png)](presentation/images/bilan.png) |
 
 ## Prepare an erasure request with Libroubli
 
