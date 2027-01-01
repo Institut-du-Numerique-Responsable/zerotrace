@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Exporter le guide autonome
@@ -36,7 +36,7 @@ jobs:
           curl -fsSL --retry 2 https://github.com/validator/validator/releases/download/latest/vnu.jar -o "$RUNNER_TEMP/vnu.jar"
           java -jar "$RUNNER_TEMP/vnu.jar" --errors-only site/index.html site/fr/index.html site/en/index.html zero-trace.html
           java -jar "$RUNNER_TEMP/vnu.jar" --errors-only --css site/guide.css
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zero-trace
           path: zero-trace.html
