@@ -91,7 +91,8 @@ article strong { background: #fff5db; color: #633d04; font-size: .95rem; padding
 ol { padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
 li { padding: .18rem 0; }
 li::marker { font-weight: bold; color: var(--bleu); }
-article > a { margin-top: auto; }
+article > a { margin-top: 1rem; }
+article > .info { margin-top: auto; }
 label { border-top: 1px solid var(--bord); padding-top: 1.1rem; display: flex; gap: .7rem; width: 100%; cursor: pointer; align-items: center; }
 input { width: 1.4rem; height: 1.4rem; margin: 0; flex-shrink: 0; }
 #resume { background: #e6f7f3; border-left: .4rem solid var(--menthe); padding: clamp(1rem,3vw,2rem); }
@@ -966,14 +967,14 @@ function procedure(service, geste, perime) {
   article.append(titre);
   if (geste.definitif) article.append(element("strong", texte.avertissement));
   if (perime) article.append(element("p", texte.ancien));
-  const liste = element("ol");
-  for (const etape of geste.etapes[langue]) liste.append(element("li", etape));
-  article.append(liste);
   if (geste.lien) {
     const action = lien(texte.ouvrir + " " + service.nom, geste.lien);
     action.setAttribute("aria-label", action.textContent + " · " + texte[geste.id]);
     article.append(action);
   }
+  const liste = element("ol");
+  for (const etape of geste.etapes[langue]) liste.append(element("li", etape));
+  article.append(liste);
   const reference = element("p");
   reference.className = "info";
   const date = new Date(geste.verifieLe).toLocaleDateString(langue, { dateStyle: "long", timeZone: "UTC" });
@@ -988,7 +989,7 @@ function procedure(service, geste, perime) {
     actualiser(service);
   });
   const label = element("label");
-  const precision = element("span", " — " + texte[geste.id]);
+  const precision = element("span", " : " + texte[geste.id]);
   precision.className = "sr";
   label.append(caseACocher, texte.fait, precision);
   article.append(reference, label);
