@@ -37,11 +37,11 @@ Pour recommencer, choisis « Effacer mon bilan », puis « Effacer le bilan ». 
 
 Dans le guide français en ligne, ouvre [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript. Il concerne les « courtiers en données », des entreprises qui collectent et revendent des informations personnelles.
 
-1. Recherche un nom ou un domaine, ou filtre par activité. Choisis une société qui détient probablement tes données. Sa présence dans le registre ne prouve pas qu’elle te connaît.
-2. Lis les notes et vérifie le destinataire sur la source officielle. Si le contact paraît douteux, arrête-toi. Évite de révéler de nouvelles informations à la société.
-3. Renseigne ton nom et l’adresse concernée. Choisis « Préparer la demande ». Relis la lettre et adapte-la.
-4. Pour un courriel, choisis « Ouvrir ma messagerie ». Vérifie le compte expéditeur, le destinataire et la fin du texte avant d’envoyer. Si rien ne s’ouvre ou si la lettre est trop longue, copie le texte dans un nouveau message. Pour un formulaire, suis le lien externe de la fiche et remplis les champs sur le site du courtier.
-5. Une fois la demande transmise, choisis « Je confirme avoir envoyé la demande ». Cette action sert uniquement à mettre ton suivi à jour. Quand le courtier confirme l’effacement, choisis « Effacement confirmé ».
+1. Choisis une entreprise qui détient probablement tes données. La liste les range en trois groupes : annuaires, contacts professionnels, publicité. Sa présence dans la liste ne prouve pas qu’elle te connaît.
+2. Lis les notes sous le formulaire et vérifie le destinataire sur la page indiquée. Si le contact paraît douteux, arrête-toi. Évite de révéler de nouvelles informations à l’entreprise.
+3. Écris ton nom et l’adresse e-mail que l’entreprise connaît. Chaque case porte un exemple. Choisis « Écrire ma lettre ». Relis la lettre et adapte-la.
+4. Pour un courriel, choisis « Ouvrir ma messagerie ». Vérifie le compte expéditeur, le destinataire et la fin du texte avant d’envoyer. Si rien ne s’ouvre ou si la lettre est trop longue, copie le texte dans un nouveau message. Pour un formulaire, copie la lettre, choisis « Ouvrir le formulaire de… » et remplis les champs sur le site de l’entreprise.
+5. Une fois la demande transmise, choisis « C’est envoyé, ajouter à mon suivi ». Cette action sert uniquement à mettre ton suivi à jour. Quand le courtier confirme l’effacement, choisis « Effacement confirmé ».
 
 ### Retrouver ou effacer ton suivi
 

@@ -29,6 +29,8 @@ async function tester(page, url, langue, largeur) {
   await touche("Shift+Tab");
   await touche("Enter");
   await focus("#choix button:first-child[aria-pressed=true]");
+  // L'étape 1 se passe chez l'assistant : le lien qui l'ouvre vient avant.
+  assert.equal(await page.locator("article > a + ol").count(), 2);
   for (let i = 0; i < 5; i++) await touche("Tab");
   await focus("article:first-child input");
   await touche("Space");

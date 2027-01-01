@@ -5,15 +5,30 @@ a.marque { display: flex; padding: 0; color: inherit; }
 .formulaire h2 { font-size: 1.4rem; margin-bottom: .7rem; }
 .formulaire label { display: block; border: 0; padding: 0; margin: 1rem 0; font-weight: 600; cursor: default; }
 .formulaire label:has(option) { color: inherit; font-weight: 600; }
-#lettre { margin-top: 2rem; }
+/* Accueil court : le formulaire tient dans le premier écran. */
+.hero .wrap { padding-block: 1.3rem; background-size: auto 80%; }
+h1 { font-size: clamp(1.6rem,3.2vw,2.3rem); max-width: none; margin: 0 0 .4em; }
+.formulaire section { margin-block: 1.3rem; }
+.formulaire .champ { margin-block: .7rem; }
+.formulaire .champ label { margin: 0; }
+.champ .info { margin: 0; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); column-gap: 1.25rem; }
+[aria-invalid=true] { outline: 2px solid #90351b; }
+#erreur { color: #90351b; font-weight: 600; margin: 0; }
+summary { color: var(--bleu); font-weight: 650; padding-block: .5rem; cursor: pointer; width: fit-content; }
+#exemple { white-space: pre-line; background: #e9f6fc; border-radius: .45rem; padding: 1rem; margin: 0; }
+textarea { margin-bottom: 1rem; }
+#externe:not([hidden]) { display: inline-block; font-weight: 650; border: 1px solid; border-radius: .55rem; padding: .68rem 1.2rem; margin-block: .25rem; }
+@media (max-width: 40rem) { .hero .wrap { background-image: none; padding-block: .8rem; } .formulaire section { margin-block: 1rem; } .formulaire .champ { margin-block: .4rem; } }
 .formulaire input:not([type=checkbox]), select, textarea {
   display: block; width: 100%; height: auto; margin-top: .25rem; padding: .7rem;
   font: inherit; font-weight: 400; color: inherit; background: white; border: 1px solid #628180; border-radius: .45rem;
 }
 .formulaire input[type=checkbox] { vertical-align: middle; margin-right: .5rem; }
 .formulaire button { margin: .25rem .25rem .25rem 0; }
-#generer, #envoye { background: var(--bleu); color: white; }
-#generer:hover, #envoye:hover { text-decoration: underline; }
+#generer, #ouvrir { background: var(--bleu); color: white; }
+#generer:hover, #ouvrir:hover { text-decoration: underline; }
 #effacer { color: #90351b; border-color: currentColor; }
-#fiche, #liste p { border-top: 1px solid var(--bord); padding-top: .8rem; }
+#fiche:not(:empty) { margin-top: 1rem; }
+#fiche:not(:empty), #liste p { border-top: 1px solid var(--bord); padding-top: .8rem; }
 .formulaire [hidden] { display: none; }

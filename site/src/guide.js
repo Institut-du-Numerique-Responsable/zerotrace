@@ -81,14 +81,14 @@ function procedure(service, geste, perime) {
   article.append(titre);
   if (geste.definitif) article.append(element("strong", texte.avertissement));
   if (perime) article.append(element("p", texte.ancien));
-  const liste = element("ol");
-  for (const etape of geste.etapes[langue]) liste.append(element("li", etape));
-  article.append(liste);
   if (geste.lien) {
     const action = lien(texte.ouvrir + " " + service.nom, geste.lien);
     action.setAttribute("aria-label", action.textContent + " · " + texte[geste.id]);
     article.append(action);
   }
+  const liste = element("ol");
+  for (const etape of geste.etapes[langue]) liste.append(element("li", etape));
+  article.append(liste);
   const reference = element("p");
   reference.className = "info";
   const date = new Date(geste.verifieLe).toLocaleDateString(langue, { dateStyle: "long", timeZone: "UTC" });
