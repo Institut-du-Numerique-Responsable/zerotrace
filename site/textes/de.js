@@ -5,7 +5,7 @@ export default {
   ouvrir: "Öffnen:",
   source: "Hilfeseite lesen",
   ecran: "Am Bildschirm geprüft",
-  documentation: "Nach der Hilfeseite des Anbieters",
+  documentation: "Laut Hilfeseite des Anbieters",
   ancien: "Diese Anleitung ist älter als sechs Monate. Lies die Hilfeseite, bevor du weitermachst.",
   fait: "Ich habe diesen Schritt erledigt",
   bilan: (n, total) => "Erledigte Schritte: " + n + " von " + total,

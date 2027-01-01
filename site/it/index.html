@@ -53,8 +53,8 @@
         <h1>Riduci le tue tracce online</h1>
         <p>Ritrova gli account che non usi più o scegli cosa ricordano i tuoi assistenti IA.</p>
         <div class="actions">
-          <a href="#parcours">Gestire i miei assistenti IA</a>
-          <a href="#comptes">Ritrovare i miei vecchi account</a>
+          <a href="#parcours">Gestisci i miei assistenti IA</a>
+          <a href="#comptes">Ritrova i miei vecchi account</a>
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@
         <div class="suivi"><output id="bilan" aria-live="polite"></output><progress aria-label="Avanzamento per questo assistente" value="0" max="2"></progress></div>
         <div id="guide">
           <article data-service="chatgpt">
-            <h3>ChatGPT · Eliminare le conversazioni</h3>
+            <h3>ChatGPT · Elimina le conversazioni</h3>
             <strong>L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.</strong>
             <ol>
               <li>Apri «Data controls».</li>
@@ -77,7 +77,7 @@
             <p class="info">Verificato sullo schermo · <time datetime="2026-12-20">20 dicembre 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Leggi la guida</a></p>
           </article>
           <article data-service="chatgpt">
-            <h3>ChatGPT · Cancellare la memoria</h3>
+            <h3>ChatGPT · Cancella la memoria</h3>
             <strong>L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.</strong>
             <ol>
               <li>Apri «Personalization».</li>
@@ -87,7 +87,7 @@
             <p class="info">Verificato sullo schermo · <time datetime="2026-12-20">20 dicembre 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Leggi la guida</a></p>
           </article>
           <article data-service="claude">
-            <h3>Claude · Eliminare le conversazioni</h3>
+            <h3>Claude · Elimina le conversazioni</h3>
             <strong>L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.</strong>
             <ol>
               <li>Apri la scheda «Chats».</li>
@@ -98,7 +98,7 @@
             <p class="info">Secondo la guida del fornitore · <time datetime="2026-12-20">20 dicembre 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Leggi la guida</a></p>
           </article>
           <article data-service="claude">
-            <h3>Claude · Cancellare la memoria</h3>
+            <h3>Claude · Cancella la memoria</h3>
             <strong>L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.</strong>
             <ol>
               <li>Trova l’impostazione «Generate memory from chats».</li>
@@ -108,17 +108,17 @@
             <p class="info">Secondo la guida del fornitore · <time datetime="2026-12-20">20 dicembre 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Leggi la guida</a></p>
           </article>
           <article data-service="mistral">
-            <h3>Mistral (Vibe, ex-Le Chat) · Eliminare le conversazioni</h3>
+            <h3>Mistral (Vibe, ex-Le Chat) · Elimina le conversazioni</h3>
             <strong>L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.</strong>
             <ol>
               <li>Nell’elenco delle conversazioni, fai clic sul menu a tre punti accanto a un titolo.</li>
-              <li>Scegli di eliminare e conferma.</li>
+              <li>Scegli l’opzione per eliminare e conferma.</li>
               <li>Ripeti per ogni conversazione: non abbiamo trovato un modo per eliminarle tutte insieme.</li>
             </ol>
             <p class="info">Secondo la guida del fornitore · <time datetime="2026-12-20">20 dicembre 2026</time> · <a href="https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation">Leggi la guida</a></p>
           </article>
           <article data-service="mistral">
-            <h3>Mistral (Vibe, ex-Le Chat) · Cancellare la memoria</h3>
+            <h3>Mistral (Vibe, ex-Le Chat) · Cancella la memoria</h3>
             <strong>L’eliminazione è definitiva. Salva una copia di ciò che vuoi conservare prima di confermare.</strong>
             <ol>
               <li>Apri la pagina «Knowledge».</li>
@@ -128,38 +128,38 @@
             <p class="info">Secondo la guida del fornitore · <time datetime="2026-12-20">20 dicembre 2026</time> · <a href="https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-knowledge-feature">Leggi la guida</a></p>
           </article>
         </div>
-        <a class="vers-bilan" href="#resume">Vedere il mio riepilogo</a>
+        <a class="vers-bilan" href="#resume">Vedi il mio riepilogo</a>
       </section>
       <section id="comptes" tabindex="-1" aria-labelledby="retrouver">
-        <h2 id="retrouver">Ritrovare i miei account dimenticati</h2>
+        <h2 id="retrouver">Ritrova i miei account dimenticati</h2>
         <p>Cerchi nella tua casella di posta. Zero Trace non legge i tuoi messaggi e non invia richieste di cancellazione.</p>
         <div class="suivi"><output id="suivi-comptes" aria-live="polite"></output><progress aria-label="Avanzamento per gli account dimenticati" value="0" max="3"></progress></div>
         <ol class="etapes">
           <li>
-            <h3>Cercare le e-mail di registrazione</h3>
+            <h3>Cerca le e-mail di registrazione</h3>
             <p>Cerca nella tua casella «benvenuto», «conferma il tuo indirizzo» o «account creato». Annota i servizi che riconosci. Alcuni messaggi possono riguardare solo una newsletter.</p>
             <label><input type="checkbox" id="recherche">Ho trovato dei servizi da controllare</label>
           </li>
           <li>
-            <h3>Controllare cosa ti serve ancora</h3>
+            <h3>Controlla cosa ti serve ancora</h3>
             <p>Usa un segnalibro o digita l’indirizzo del servizio. Controlla gli abbonamenti, gli ordini in corso e gli altri siti a cui accedi con questo account. Salva le fatture e i file che ti servono.</p>
             <label><input type="checkbox" id="abonnements">Ho controllato abbonamenti e ordini e ho salvato i miei file</label>
           </li>
           <li>
-            <h3>Decidere quali account tenere</h3>
+            <h3>Decidi quali account tenere</h3>
             <p>Se vuoi chiudere un account, leggi le conseguenze nella guida del fornitore. Potresti dover disdire l’abbonamento a parte. Conserva l’e-mail di conferma o annota la data della richiesta, così potrai seguirla.</p>
             <label><input type="checkbox" id="decision">Ho rivisto i miei account</label>
           </li>
         </ol>
-        <a class="vers-bilan" href="#resume">Vedere il mio riepilogo</a>
+        <a class="vers-bilan" href="#resume">Vedi il mio riepilogo</a>
       </section>
       <section id="resume" tabindex="-1" aria-labelledby="resultat">
         <h2 id="resultat">Il mio riepilogo</h2>
         <p>Questo elenco mostra i passaggi che hai spuntato. Si cancella se ricarichi la pagina o cambi lingua.</p>
         <p id="vide">Non hai ancora spuntato nessun passaggio.</p>
         <ul id="liste" hidden></ul>
-        <button id="imprimer" type="button" hidden>Stampare il mio riepilogo</button>
-        <button id="effacer" type="button" hidden>Cancellare il mio riepilogo</button>
+        <button id="imprimer" type="button" hidden>Stampa il mio riepilogo</button>
+        <button id="effacer" type="button" hidden>Cancella il mio riepilogo</button>
         <dialog id="confirmation" aria-labelledby="question-effacer" aria-describedby="effet">
           <h3 id="question-effacer">Cancellare il tuo riepilogo?</h3>
           <p id="effet">Verranno tolte tutte le spunte di questa pagina. I tuoi account restano come sono.</p>
@@ -172,7 +172,7 @@
         <h2 id="apropos">Informazioni su Zero Trace</h2>
         <p>L’Institut du Numérique Responsable e ISIT Europe hanno creato questa guida per il Digital Cleanup Day. Puoi usarla senza fornire un indirizzo e-mail né collegare un account.</p>
         <p>I fornitori cambiano i loro menu. Se non riconosci un pulsante, consulta la guida prima di continuare.</p>
-        <a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues">Segnalare un problema su GitHub</a>
+        <a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues">Segnala un problema su GitHub</a>
       </section>
       <ul class="partenaires" aria-label="Partner">
       <li><a href="https://digital-cleanup-day.fr/"><img src="../images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" width="227" height="174"></a></li>
