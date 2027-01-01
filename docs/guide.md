@@ -4,7 +4,7 @@ Pour commencer, ouvre le [guide français](https://digital-cleanup-day.fr/zero-t
 
 Tu peux essayer le guide sans ouvrir un compte chez un fournisseur. Les captures ci-dessous montrent une simulation. Cocher une étape ne supprime rien.
 
-## 1. Vérifier ce qu’un assistant garde en mémoire
+## 1. Effacer tes traces IA
 
 Ouvre « Effacer mes traces IA ». Choisis ChatGPT, Claude ou Mistral. Dans l’exemple, Claude est sélectionné et aucune des deux étapes n’est cochée.
 
@@ -15,7 +15,7 @@ Ouvre « Effacer mes traces IA ». Choisis ChatGPT, Claude ou Mistral. Dans l’
 
 « Ouvrir » mène au site de l’assistant dans un autre onglet. Si les menus diffèrent, reviens au guide et choisis « Consulter l’aide ». Chaque procédure indique la date et la source de sa dernière vérification. Après six mois, le guide affiche un avertissement. En allemand, néerlandais, espagnol et italien, le guide cite les boutons en anglais : ton menu peut porter un autre nom. Pour un simple essai, reste dans le guide.
 
-## 2. Retrouver un ancien compte
+## 2. Supprimer tes vieux comptes
 
 Dans « Supprimer mes vieux comptes », le guide te propose trois vérifications. Tu fais les recherches toi-même. Zéro Trace ne demande aucun accès à ta messagerie.
 
@@ -35,7 +35,7 @@ Pour recommencer, choisis « Effacer mon bilan », puis « Effacer le bilan ». 
 
 ## 4. Demander l’effacement de tes données revendues
 
-Dans le guide français en ligne, ouvre [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript.
+Dans le guide français en ligne, ouvre [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript. Il concerne les « courtiers en données », des entreprises qui collectent et revendent des informations personnelles.
 
 1. Recherche un nom ou un domaine, ou filtre par activité. Choisis une société qui détient probablement tes données. Sa présence dans le registre ne prouve pas qu’elle te connaît.
 2. Lis les notes et vérifie le destinataire sur la source officielle. Si le contact paraît douteux, arrête-toi. Évite de révéler de nouvelles informations à la société.
@@ -61,6 +61,6 @@ Décoche la case pour supprimer la sauvegarde. La liste reste visible dans cet o
 | Choisir un assistant ou cocher une étape | Espace |
 | Annuler la remise à zéro | Échap |
 
-Sans JavaScript, tu peux lire les six procédures et les consignes sur les comptes oubliés. Le bilan interactif demande JavaScript. Hors ligne, les liens d’aide et de réglages nécessitent de retrouver une connexion.
+Sans JavaScript, tu peux lire les six procédures et les consignes sur les vieux comptes. Le bilan interactif demande JavaScript. Hors ligne, les liens d’aide et de réglages nécessitent de retrouver une connexion.
 
 Si une consigne est inexacte, [signale le problème](https://github.com/Institut-du-Numerique-Responsable/zerotrace/issues). Précise le service, la langue, l’appareil et le libellé que tu vois. Évite de joindre des identifiants, des messages ou des captures contenant des données personnelles.

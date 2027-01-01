@@ -13,7 +13,7 @@
 
 **English** · [Français](README.fr.md)
 
-Zero Trace helps you delete chats, review what ChatGPT, Claude and Mistral remember, and find accounts you no longer use. You decide what to keep and confirm any deletions on the provider’s website.
+Zero Trace helps you delete your traces in ChatGPT, Claude and Mistral, close old accounts and, in French, ask data brokers to erase your data. You decide what to keep and confirm any deletions on the provider’s website.
 
 The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Europe](https://isit-europe.org/) maintain this free, open source guide for [Digital Cleanup Day](https://digital-cleanup-day.fr/). It complements [Boîte Nette](https://boitenette.institutnr.org/), which helps you clean up your inbox.
 

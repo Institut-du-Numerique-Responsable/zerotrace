@@ -2,7 +2,7 @@
 
 Zéro Trace ne demande ni compte ni accès à ta messagerie et ne dépose aucun cookie.
 
-## Le guide des assistants IA et des comptes oubliés
+## Les parcours Traces IA et Vieux comptes
 
 Tes coches et ton bilan restent dans la page. Ils disparaissent quand tu la recharges ou changes de langue. Ton navigateur télécharge les fiches des trois assistants à l’ouverture : le serveur ne sait pas laquelle tu choisis. Les liens vers un assistant ou son aide ouvrent un site externe, qui voit ta connexion.
 
