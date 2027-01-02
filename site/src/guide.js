@@ -89,6 +89,11 @@ function procedure(service, geste, perime) {
   const liste = element("ol");
   for (const etape of geste.etapes[langue]) liste.append(element("li", etape));
   article.append(liste);
+  if (geste.delaiEditeurJours) {
+    const delai = element("p", texte.delai(geste.delaiEditeurJours));
+    delai.className = "delai";
+    article.append(delai);
+  }
   const reference = element("p");
   reference.className = "info";
   const date = new Date(geste.verifieLe).toLocaleDateString(langue, { dateStyle: "long", timeZone: "UTC" });

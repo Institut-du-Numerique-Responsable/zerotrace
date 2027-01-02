@@ -1,5 +1,5 @@
 name: Fraîcheur des consignes
-# GitHub prévient par courriel quand ce contrôle échoue : relire alors les consignes listées.
+# GitHub prévient par courriel quand ce contrôle échoue : relire alors les consignes listées, ou refaire le relevé des contacts.
 on:
   schedule:
     - cron: "0 7 1 * *"
@@ -18,3 +18,8 @@ jobs:
         with:
           node-version: 22
       - run: npm run fraicheur
+      - run: npm ci
+        if: always()
+      # La copie des contacts d'Unlock My Data vieillit : la comparer à l'annuaire publié.
+      - run: npm run annuaire -- --verifier
+        if: always()

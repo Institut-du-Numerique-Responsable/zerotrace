@@ -18,7 +18,7 @@ function procedure(service, geste, langue) {
 ${geste.definitif ? `            <strong>${contenu(texte.avertissement)}</strong>\n` : ""}            <ol>
 ${geste.etapes[langue].map(etape => `              <li>${contenu(etape)}</li>`).join("\n")}
             </ol>
-            <p class="info">${contenu(texte[geste.verifieSur])} · <time datetime="${geste.verifieLe}">${date}</time> · <a href="${echapper(geste.source)}">${contenu(texte.source)}</a></p>
+${geste.delaiEditeurJours ? `            <p class="delai">${contenu(texte.delai(geste.delaiEditeurJours))}</p>\n` : ""}            <p class="info">${contenu(texte[geste.verifieSur])} · <time datetime="${geste.verifieLe}">${date}</time> · <a href="${echapper(geste.source)}">${contenu(texte.source)}</a></p>
           </article>`;
 }
 

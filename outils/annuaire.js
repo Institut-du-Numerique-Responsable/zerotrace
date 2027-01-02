@@ -1,4 +1,4 @@
-// Écrit site/fr/annuaire.js : les contacts d'effacement d'Unlock My Data, pour le tri des comptes.
+// Écrit site/fr/annuaire.js : les contacts d'effacement d'Unlock My Data, pour le tri des comptes. Usage : npm run annuaire.
 // Le site ne peut pas lire l'annuaire lui-même : unlock-my-data.com n'envoie pas d'en-têtes CORS.
 import fs from "node:fs";
 import { emailFor, loadDirectory } from "@unlock-my-data/sdk";
@@ -31,7 +31,18 @@ export function extraire({ services, groups }) {
 if (import.meta.url === new URL(process.argv[1], "file:").href) {
   const fiches = extraire(await loadDirectory());
   const date = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(new URL("../site/fr/annuaire.js", import.meta.url),
+  const fichier = new URL("../site/fr/annuaire.js", import.meta.url);
+  // --verifier : la copie publiée suit-elle encore Unlock My Data ? Lancé chaque mois par GitHub.
+  if (process.argv.includes("--verifier")) {
+    const publie = fs.readFileSync(fichier, "utf8").split("const annuaire = ")[1].trim().replace(/;$/, "");
+    if (publie === JSON.stringify(fiches)) console.log("Contacts à jour : " + fiches.length + " services.");
+    else {
+      console.log("Les contacts d'Unlock My Data ont changé : lancer npm run annuaire, relire le diff, puis publier.");
+      process.exitCode = 1;
+    }
+    process.exit();
+  }
+  fs.writeFileSync(fichier,
     "// Données : Unlock My Data (https://unlock-my-data.com), CC BY 4.0, relevées le " + date + ". Produit par outils/annuaire.js.\n"
     + "const annuaire = " + JSON.stringify(fiches) + ";\n");
   console.log(fiches.length + " services écrits dans site/fr/annuaire.js");
