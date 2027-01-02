@@ -9,7 +9,7 @@
 
 # Zéro Trace
 
-**[Ouvrir Zéro Trace](https://digital-cleanup-day.fr/zero-trace/fr/)** · [Site du projet](https://institut-du-numerique-responsable.github.io/zerotrace/) · [Accéder à Libroubli](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/)
+**[Ouvrir Zéro Trace](https://digital-cleanup-day.fr/zero-trace/fr/)** · [Site du projet](https://institut-du-numerique-responsable.github.io/zerotrace/) · [Repérer mes vieux comptes](https://digital-cleanup-day.fr/zero-trace/fr/tri.html) · [Accéder à Libroubli](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/)
 
 [English](README.md) · **Français**
 
