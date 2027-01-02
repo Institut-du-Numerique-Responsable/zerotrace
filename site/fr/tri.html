@@ -12,14 +12,14 @@
 <p>Repère les services auxquels tu as pu t’inscrire. Tu décides ensuite lesquels garder ou fermer.</p>
 <section>
 <button class="primary" id="demo">Essayer avec 3 services fictifs</button>
-<p>Ou choisis des courriels enregistrés sur ton appareil. Dans ta messagerie, ouvre le menu d’un message et cherche « Télécharger le message » ou « Enregistrer sous ». Sélectionne plusieurs fichiers .eml à la fois.</p>
-<input aria-label="Courriels au format eml" type="file" multiple accept=".eml" id="files">
-<small>Seuls les débuts des fichiers sont lus sur cet appareil pour repérer les expéditeurs et les objets. Aucun transfert. Un nouvel essai remplace le tri en cours. Fermer la page efface le tri.</small>
+<p>Ou choisis des courriels enregistrés sur ton appareil. Dans ta messagerie, ouvre le menu d’un message et cherche « Télécharger le message » ou « Enregistrer sous ». Sélectionne plusieurs fichiers .eml à la fois. Pour toute ta boîte, choisis son archive .mbox : Gmail la fournit par Google Takeout.</p>
+<input aria-label="Courriels au format eml ou mbox" type="file" multiple accept=".eml,.mbox" id="files">
+<small>Seuls les en-têtes des messages sont lus sur cet appareil pour repérer les expéditeurs et les objets. Aucun transfert. Un nouvel essai remplace le tri en cours. Fermer la page efface le tri.</small>
 </section>
 <p role="status" id="status"></p>
 <div id="list"></div>
 <button id="clear" hidden>Effacer mon tri</button>
 </main>
 <a href="https://digital-cleanup-day.fr/">Digital Cleanup Day</a>
-<footer class="wrap"><span>Zéro Trace · Digital Cleanup Day</span><a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace">Code source</a><nav aria-label="Informations légales"><a href="https://digital-cleanup-day.fr/mentions-legales/">Mentions légales</a><a href="https://digital-cleanup-day.fr/confidentialite/">Confidentialité</a><a href="https://digital-cleanup-day.fr/cookies/">Cookies</a><a href="https://digital-cleanup-day.fr/accessibilite/">Accessibilité</a></nav></footer>
-<script src="tri.js"></script></body></html>
+<footer class="wrap"><span>Zéro Trace · Digital Cleanup Day · Contacts : <a href="https://unlock-my-data.com">Unlock My Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, relevés le 2 janvier 2027</span><a href="https://github.com/Institut-du-Numerique-Responsable/zerotrace">Code source</a><nav aria-label="Informations légales"><a href="https://digital-cleanup-day.fr/mentions-legales/">Mentions légales</a><a href="https://digital-cleanup-day.fr/confidentialite/">Confidentialité</a><a href="https://digital-cleanup-day.fr/cookies/">Cookies</a><a href="https://digital-cleanup-day.fr/accessibilite/">Accessibilité</a></nav></footer>
+<script src="annuaire.js"></script><script src="tri.js"></script></body></html>

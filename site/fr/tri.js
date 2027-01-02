@@ -35,26 +35,51 @@ function detect(raw){
   if(/creation de compte|compte cree|confirme[rz]?.{0,20}(adresse|compte|inscription)|verify your email|activate your account/i.test(subject))return [domain,'Inscription probable'];
   if(/bienvenue|welcome/i.test(subject))return [domain,'Bienvenue, indice faible'];
 }
+// Une archive mbox (Google Takeout) réunit toute une boîte : lire au fil de l'eau et ne garder que les en-têtes.
+async function* entetes(file){
+  if(!/\.mbox$/i.test(file.name)){
+    if(/\.eml$/i.test(file.name))yield await file.slice(0,65536).text();
+    return;
+  }
+  const reader=file.stream().pipeThrough(new TextDecoderStream()).getReader();
+  let reste='', bloc;
+  for(;;){
+    const {done,value}=await reader.read();
+    if(done)return;
+    const lignes=(reste+value).split('\n');
+    reste=lignes.pop();
+    for(const ligne of lignes){
+      // « From » suivi d'une espace ouvre un message ; dans un corps, mbox l'écrit « >From ».
+      if(ligne.startsWith('From '))bloc=[];
+      else if(bloc && ligne.trim())bloc.push(ligne);
+      else if(bloc){yield bloc.join('\n');bloc=null;}
+    }
+  }
+}
 files.onchange=async()=>{
   const selected=Array.from(files.files);
   reset();
   const current=revision, hits=[];
+  let lus=0;
   clearBtn.hidden=false;
   info.textContent='Recherche en cours…';
   for(const file of selected){
-    if(current!==revision)return;
-    if(!/\.eml$/i.test(file.name))continue;
     try{
-      const hit=detect(await file.slice(0,65536).text());
-      if(hit)hits.push(hit);
+      for await(const raw of entetes(file)){
+        if(current!==revision)return;
+        lus++;
+        const hit=detect(raw);
+        if(hit)hits.push(hit);
+      }
     }catch{continue;}
   }
-  if(current===revision)show(hits,selected.length);
+  if(current===revision)show(hits,lus);
 };
 byId('demo').onclick=()=>{
   reset();
   show([['photos.example','Inscription probable'],['musique.example','Mot de passe'],['voyage.example','Bienvenue, indice faible']]);
 };
+const lettre='Bonjour,\n\nJe vous demande de fermer le compte créé avec mon adresse e-mail et d’effacer les données personnelles qui me concernent (article 17 du RGPD).\n\nIndiquez-moi les étapes restantes, puis confirmez-moi l’effacement sous un mois.\n\nMerci.';
 function show(hits,total){
   const groups=new Map();
   for(const [domain,reason] of hits){
@@ -62,7 +87,7 @@ function show(hits,total){
     groups.get(domain).add(reason);
   }
   clearBtn.hidden=false;
-  info.textContent=(total===undefined?'Démonstration fictive':total+' fichier(s) sélectionné(s), '+(total-hits.length)+' sans indice reconnu ou illisible(s)')+' · '+groups.size+' domaine(s) à vérifier.';
+  info.textContent=(total===undefined?'Démonstration fictive':total+' message(s) lu(s), '+(total-hits.length)+' sans indice reconnu')+' · '+groups.size+' domaine(s) à vérifier.';
   if(!groups.size)return;
   add(list,'p','Un expéditeur peut être trompeur ou commun à plusieurs services. Vérifie chaque compte depuis tes favoris. Ces indices ne prouvent ni son existence ni son inactivité.');
   const choices=new Map(), review=document.createElement('div');
@@ -84,7 +109,7 @@ function show(hits,total){
       const check=add(label,'input','');
       check.type='checkbox';
       label.append(' J’ai vérifié les comptes, les abonnements et les connexions liées. J’ai sauvegardé ce que je veux garder.');
-      add(review,'p','Aucun message ne sera envoyé. Aucun compte ne sera fermé ici.');
+      add(review,'p','Zéro Trace n’envoie aucun message et ne ferme aucun compte : c’est toi qui envoies chaque demande.');
       const button=add(review,'button','Valider et préparer les brouillons');
       button.className='primary';
       button.disabled=true;
@@ -92,12 +117,19 @@ function show(hits,total){
       check.onchange=()=>{button.disabled=!check.checked;drafts.replaceChildren();};
       button.onclick=()=>{
         button.disabled=true;
-        add(drafts,'p','Pour chaque service, ouvre son site officiel depuis tes favoris. Cherche « Supprimer mon compte » dans les paramètres ou copie ce texte dans le formulaire d’aide. Garde la confirmation.');
+        add(drafts,'p','Quand Zéro Trace connaît le contact d’un service, « Ouvrir ma messagerie » prépare la demande : envoie-la depuis l’adresse du compte. Sinon, ouvre le site officiel depuis tes favoris, cherche « Supprimer mon compte » dans les paramètres ou copie le texte dans le formulaire d’aide. Garde la confirmation.');
         for(const name of names){
-          add(drafts,'h3',name);
-          const box=add(drafts,'textarea','Bonjour,\n\nJe souhaite fermer mon compte associé à [mon adresse e-mail] et demander l’effacement des données personnelles qui lui sont liées. Merci de m’indiquer les éventuelles étapes restantes et de me confirmer la fermeture.\n\nMerci.');
+          // Le domaine de l'expéditeur, ou un de ses sous-domaines, doit être celui du service dans l'annuaire.
+          const fiche=annuaire.find(f=>f.domaines.some(d=>name===d||name.endsWith('.'+d)));
+          add(drafts,'h3',fiche?name+' · '+fiche.nom:name);
+          const box=add(drafts,'textarea',lettre);
           box.setAttribute('aria-label','Brouillon pour '+name);
           box.onfocus=()=>box.select();
+          if(!fiche)continue;
+          add(drafts,'p','Contact pour l’effacement : '+fiche.email);
+          const link=add(drafts,'a','Ouvrir ma messagerie');
+          link.href='mailto:'+fiche.email+'?subject='+encodeURIComponent('Fermeture de mon compte et effacement de mes données (RGPD)')+'&body='+encodeURIComponent(lettre);
+          link.setAttribute('aria-label','Ouvrir ma messagerie pour écrire à '+fiche.nom);
         }
         drafts.scrollIntoView();
       };

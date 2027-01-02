@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test",
     "fraicheur": "node outils/fraicheur.js",
-    "prerendu": "node outils/prerendu.js"
+    "prerendu": "node outils/prerendu.js",
+    "annuaire": "node outils/annuaire.js"
   },
   "dependencies": {
     "@unlock-my-data/sdk": "^0.2.0"

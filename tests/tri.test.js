@@ -1,0 +1,71 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+
+// DOM réduit à ce que tri.js utilise.
+class Element {
+  textContent = ""; children = []; hidden = false; value = "";
+  append(...noeuds) { this.children.push(...noeuds); }
+  replaceChildren(...noeuds) { this.children = noeuds; }
+  setAttribute() {}
+  scrollIntoView() {}
+}
+const texte = noeud => typeof noeud === "string" ? noeud : noeud.textContent + noeud.children.map(texte).join(" ");
+
+function ouvrir() {
+  const noeuds = Object.fromEntries(["files", "list", "status", "clear", "demo"].map(id => [id, new Element()]));
+  const contexte = vm.createContext({
+    document: { getElementById: id => noeuds[id], createElement: () => new Element() },
+    window: { addEventListener() {} }, TextDecoder, TextDecoderStream, atob,
+  });
+  vm.runInContext('const annuaire = [{nom:"Photos", email:"dpo@photos.example", domaines:["photos.example"]}];', contexte);
+  vm.runInContext(fs.readFileSync(new URL("../site/fr/tri.js", import.meta.url), "utf8"), contexte);
+  return noeuds;
+}
+
+const message = (expediteur, objet, corps = "Bonjour.") =>
+  "From: " + expediteur + "\r\nSubject: " + objet + "\r\n\r\n" + corps + "\r\n";
+
+test("un fichier .eml donne un domaine à vérifier", async () => {
+  const page = ouvrir();
+  page.files.files = [new File([message("Photos <bonjour@photos.example>", "Confirme ton adresse")], "a.eml")];
+  await page.files.onchange();
+  assert.match(page.status.textContent, /^1 message\(s\) lu\(s\), 0 sans indice reconnu · 1 domaine/);
+  assert.match(texte(page.list), /photos\.example/);
+});
+
+test("une archive .mbox est lue message par message", async () => {
+  const page = ouvrir();
+  const archive = "From 123@xxx Mon Jan 01 10:00:00 +0000 2026\r\n" + message("a@photos.example", "Bienvenue", ">From ton équipe\r\nSubject: reset your password")
+    + "\r\nFrom 124@xxx Mon Jan 01 11:00:00 +0000 2026\r\n" + message("Musique <b@musique.example>", "Password reset")
+    + "\r\nFrom 125@xxx Mon Jan 01 12:00:00 +0000 2026\r\n" + message("c@lettre.example", "Newsletter de janvier");
+  // Découper l'archive : un message peut chevaucher deux lectures.
+  page.files.files = [new File([archive.slice(0, 70), archive.slice(70, 301), archive.slice(301)], "Tous les messages.mbox")];
+  await page.files.onchange();
+  assert.match(page.status.textContent, /^3 message\(s\) lu\(s\), 1 sans indice reconnu · 2 domaine/);
+  const liste = texte(page.list);
+  assert.match(liste, /photos\.example\s+Bienvenue, indice faible/);
+  assert.match(liste, /musique\.example\s+Mot de passe/);
+});
+
+const trouver = (noeud, critere) => typeof noeud === "string" ? [] : [...(critere(noeud) ? [noeud] : []), ...noeud.children.flatMap(enfant => trouver(enfant, critere))];
+
+test("un service connu de l'annuaire reçoit un brouillon adressé, les autres un texte à copier", async () => {
+  const page = ouvrir();
+  page.files.files = [
+    new File([message("Photos <bonjour@lettres.photos.example>", "Confirme ton adresse")], "a.eml"),
+    new File([message("x@fauxphotos.example", "Confirme ton adresse")], "b.eml"),
+  ];
+  await page.files.onchange();
+  for (const choix of trouver(page.list, noeud => noeud.onchange)) { choix.selectedIndex = 2; choix.onchange(); }
+  const accord = trouver(page.list, noeud => noeud.type === "checkbox")[0];
+  accord.checked = true;
+  accord.onchange();
+  trouver(page.list, noeud => noeud.className === "primary")[0].onclick();
+  const liens = trouver(page.list, noeud => noeud.href);
+  assert.equal(liens.length, 1);
+  assert.match(liens[0].href, /^mailto:dpo@photos\.example\?subject=.+&body=.+article%2017/);
+  assert.doesNotMatch(texte(page.list), /\[mon adresse/);
+  assert.equal(trouver(page.list, noeud => noeud.textContent.includes("article 17")).length, 2);
+});
