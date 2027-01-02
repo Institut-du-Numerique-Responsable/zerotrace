@@ -1,3 +1,4 @@
+// The closing paragraph was agreed in issue 3: the INR sends on the person's behalf.
 // Shortened from the CNIL template:
 // https://www.cnil.fr/fr/modele/courrier/supprimer-des-donnees-personnelles
 const TEMPLATES = {
@@ -11,7 +12,9 @@ Merci de transmettre cette demande aux organismes à qui vous avez communiqué m
 
 Je vous remercie de me confirmer la suppression au plus tard un mois après la réception de ce message (article 12.3 du RGPD). Sans réponse de votre part, je pourrai saisir la CNIL.
 
-Cordialement`,
+Cordialement
+
+L'Institut du Numérique Responsable (INR) transmet ce message à la demande de cette personne, après avoir vérifié qu'elle reçoit le courrier de cette adresse. Répondez-lui à ${userEmail}.`,
   },
   en: {
     subject: "Request to delete my account and my data (GDPR, Art. 17)",
@@ -23,7 +26,9 @@ Please pass this request on to the organisations you have shared my data with (A
 
 Please confirm the deletion within one month of receiving this message (Article 12.3 of the GDPR). If I do not hear from you, I may file a complaint with the data protection authority.
 
-Kind regards`,
+Kind regards
+
+The Institut du Numérique Responsable (INR) sends this message at this person's request, after checking that they receive mail at this address. Reply to them at ${userEmail}.`,
   },
 };
 

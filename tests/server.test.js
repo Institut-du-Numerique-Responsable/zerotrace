@@ -70,6 +70,9 @@ test("the email names the service and the address in both languages", () => {
     assert.ok(subject);
     assert.match(text, /Airbnb/);
     assert.match(text, /ada@example\.test/);
+    // Agreed in issue 3: the INR sends the message, says so, and names the reply address.
+    assert.match(text, /Institut du Numérique Responsable/);
+    assert.match(text.split("\n").at(-1), /ada@example\.test/);
   }
   assert.throws(() => buildDeletionEmail({ ...person, serviceName: "Airbnb", lang: "de" }), /language/);
 });

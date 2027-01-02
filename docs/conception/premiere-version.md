@@ -1,6 +1,6 @@
 # Première version de Zéro Trace
 
-État au 1er janvier 2027 : le guide est en ligne en six langues, avec les assistants IA, les comptes oubliés et, en français, les courtiers en données. Les cases ci-dessous restent à cocher par une personne.
+État au 2 janvier 2027 : le guide est en ligne en six langues, avec les assistants IA, les comptes oubliés et, en français, les courtiers en données et le tri des comptes. Les cases ci-dessous restent à cocher par une personne.
 
 Pour le Digital Cleanup Day, nous avons commencé par les assistants IA. Une personne doit pouvoir retrouver ses conversations et sa mémoire, comprendre ce qu’elle risque de perdre et choisir ce qu’elle souhaite effacer. Elle garde la main sur son compte.
 
@@ -15,7 +15,7 @@ Suivre les [instructions de lancement](../../README.fr.md). Pour contrôler les 
 - [ ] Vérifier les liens directs et les liens d’aide pour chaque assistant. Si l’éditeur change ses menus, indiquer comment atteindre le réglage depuis l’accueil.
 - [ ] À 320 pixels de large et à 200 % de zoom, vérifier que les consignes restent lisibles. Parcourir le guide au clavier et écouter les changements de progression avec un lecteur d’écran.
 - [ ] Cocher une étape, changer d’assistant et revenir. Vérifier que la coche appartient au bon assistant. Recharger la page pour effacer le bilan.
-- [ ] Désigner une personne qui recevra l’alerte mensuelle de GitHub et reverra les fiches signalées.
+- [x] Désigner une personne qui recevra l’alerte mensuelle de GitHub et reverra les fiches signalées. Fait le 1er janvier 2027 : l’alerte arrive au compte `gridboy`. Elle couvre aussi, depuis le 2 janvier, la copie des contacts d’Unlock My Data.
 
 La conception prévoit aussi la suppression des fichiers. Pour chaque assistant, vérifier où l’éditeur conserve les fichiers après la suppression d’une conversation avant de rédiger les consignes. Pour les réseaux sociaux, commencer par un service que l’équipe peut vérifier sur les deux supports.
 

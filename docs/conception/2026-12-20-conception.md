@@ -2,13 +2,13 @@
 
 Date : 20 décembre 2026, complétée le 28 décembre 2026 (parcours « Comptes oubliés »). Ce document garde les choix de départ. Certains ont changé depuis.
 
-**État au 1er janvier 2027**
+**État au 2 janvier 2027**
 
 | Parcours | État |
 |---|---|
-| Assistants IA | En ligne en six langues, pour ChatGPT, Claude et Mistral. Deux gestes sur trois : conversations et mémoire. Les fichiers envoyés restent à traiter |
-| Comptes oubliés | En ligne en six langues, sous forme de conseils : chacun cherche dans sa messagerie. L’envoi depuis un serveur n’est pas déployé |
-| Courtiers en données | En ligne en français, selon la voie B, avec 40 courtiers sur les 514 de Libroubli |
+| Assistants IA | En ligne en six langues, pour ChatGPT, Claude et Mistral. Deux gestes sur trois : conversations et mémoire. La page donne le délai d’effacement annoncé par OpenAI et Anthropic. Les fichiers envoyés restent à traiter |
+| Comptes oubliés | En ligne en six langues, sous forme de conseils. En français, un tri lit des courriels ou une archive mbox dans le navigateur et prépare une demande adressée pour les services connus d’Unlock My Data. L’envoi depuis un serveur n’est pas déployé |
+| Courtiers en données | En ligne en français, selon la voie B. Libroubli compte 612 courtiers et en signale 40 comme visant l’Union européenne : la page écrit à ces 40, une lettre chacun, en français ou en anglais selon le pays |
 | Réseaux sociaux | Pas commencé |
 
 Le bilan liste les étapes cochées, sans nombre de conversations ni liste de ce qui reste. La page d’entrée propose les langues et ne choisit pas à la place du visiteur. Voir l’[architecture](../architecture.md) et le [plan d’essai](premiere-version.md).
@@ -192,6 +192,27 @@ Le parcours « Comptes oubliés » ajoute un service côté serveur pour les cod
 5. Ordre des parcours.
 6. Disponibilité du nom « Zéro Trace » : aucune recherche de marque n'a été faite.
 7. Comptes oubliés : le domaine d'envoi, le traitement des adresses en erreur et la date de la relance. Ces points se précisent au fil du développement.
+
+## Réponses au 2 janvier 2027
+
+Points à décider :
+
+1. Sous-titre : la page d’accueil porte « Réduis tes traces en ligne ».
+2. Bifurcation de Libroubli : un dossier de Zéro Trace, `outils/libroubli/amont/`.
+3. Serveur : le Rise de l’INR, qui sert déjà le guide.
+4. Libroubli : la voie B est en ligne. L’envoi des lettres aux courtiers depuis le serveur reste à décider.
+5. Ordre suivi : assistants IA, comptes oubliés sous forme de conseils, courtiers. Les réseaux sociaux viennent ensuite.
+6. Nom : personne n’a encore fait la recherche de marque.
+7. Comptes oubliés : le code relance 30 jours après l’envoi, le délai normal du RGPD. Un refus définitif du relais sort la demande de la file. Le domaine d’envoi, un domaine de l’INR, reste à nommer. Le renvoi des adresses en erreur vers Unlock My Data reste à organiser.
+
+Les quatre questions de la discussion nº 3 ont leur réponse dans la section « Comptes oubliés ».
+
+Vérifications :
+
+- Lien `mailto:` : les lettres aux courtiers tiennent sous 1 800 caractères une fois encodées, la limite que Libroubli applique sous Windows. Les tests le contrôlent pour les 32 adresses. Au-delà, la lettre passe par le presse-papiers.
+- Sur téléphone : les parcours Courtiers et Tri passent dans Chromium à la taille d’un téléphone et dans Firefox. Safari et un vrai téléphone restent à essayer.
+
+Écart connu : le tri des comptes publie une copie datée des contacts d’Unlock My Data, car une page ne peut pas lire l’annuaire en direct. Un contrôle mensuel signale tout changement. La règle « Zéro Trace ne recopie pas les contacts » vaut toujours pour le serveur.
 
 ## Ce qui reste à vérifier
 

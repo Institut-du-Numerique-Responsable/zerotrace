@@ -16,7 +16,7 @@ Nginx publie les fichiers de `site/` sans les transformer. Il n’y a ni base de
 
 Les coches restent en mémoire : rien n’est enregistré ni envoyé.
 
-Le [tri des comptes](../site/fr/tri.html), en français, lit des fichiers .eml ou une archive .mbox dans le navigateur et repère les expéditeurs de courriels d’inscription. `npm run annuaire` copie dans [annuaire.js](../site/fr/annuaire.js) les contacts d’effacement d’Unlock My Data, sans les services d’aide aux victimes. Un domaine reconnu reçoit un brouillon adressé ; les autres, un texte à copier.
+Le [tri des comptes](../site/fr/tri.html), en français, lit des fichiers .eml ou une archive .mbox dans le navigateur et repère les expéditeurs de courriels d’inscription. `npm run annuaire` copie dans [annuaire.js](../site/fr/annuaire.js) les contacts d’effacement d’Unlock My Data, sans les services d’aide aux victimes. Le contrôle mensuel de fraîcheur compare cette copie à l’annuaire publié. Un domaine reconnu reçoit un brouillon adressé ; les autres, un texte à copier.
 
 Le [fichier autonome](../outils/apercu.rs) réunit les guides français et anglais, les fiches, la police et les images. Il renvoie vers le site pour les autres langues et pour les courtiers.
 
