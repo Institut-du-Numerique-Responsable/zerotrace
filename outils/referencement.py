@@ -129,7 +129,8 @@ class Referencement(unittest.TestCase):
         self.assertEqual("skip", page.trouver("a")[0].get("class"))
         self.assertTrue(page.trouver("main", id=page.trouver("a")[0]["href"].removeprefix("#")))
         self.assertTrue(page.trouver("input", id="nom", autocomplete="name"))
-        self.assertTrue(page.trouver("input", id="mail", autocomplete="email"))
+        # Pas de champ « adresse pour les réponses » : elles arrivent à l'adresse qui envoie.
+        self.assertFalse(page.trouver("input", id="mail"))
 
     def test_noms_des_parcours(self):
         noms = {

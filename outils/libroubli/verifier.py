@@ -7,6 +7,10 @@ with sync_playwright() as pw:
     # NAVIGATEUR=chrome utilise le Chrome installé, sinon le Chromium de Playwright.
     browser=pw.chromium.launch(channel=os.environ.get('NAVIGATEUR'))
     contexte=browser.new_context(viewport={'width':360,'height':790})
+    # La lettre d'un formulaire passe par le presse-papiers.
+    contexte.grant_permissions(['clipboard-read','clipboard-write'])
+    # Les formulaires des entreprises s'ouvrent dans un onglet : aucun ne doit joindre le réseau pendant l'essai.
+    contexte.route('**/*',lambda route: route.continue_() if route.request.url.startswith('file:') else route.abort())
     p=contexte.new_page()
     errors=[]; requests=[]
     p.on('pageerror',lambda e: errors.append(str(e)))
@@ -14,16 +18,21 @@ with sync_playwright() as pw:
     p.goto(Path('../../site/fr/courtiers/index.html').resolve().as_uri())
     # Page, deux styles, deux scripts et police : rien hors du site.
     assert len(requests)==6 and all(r.startswith('file:') for r in requests),requests
+    # La file avance juste après le clic : attendre la suite avant de lire le suivi. Un onglet en arrière-plan ne dessine plus : sonder par minuterie.
+    def ouvrir(page):
+        avant=page.inner_text('#dest')
+        page.click('#ouvrir')
+        page.wait_for_function("t=>document.getElementById('dest').textContent!==t",arg=avant,polling=100)
     def sans_debord(etat): assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),etat
 
     # À l'arrivée, les champs tiennent dans l'écran et tout le monde est choisi.
-    for largeur,hauteur,champs in ((1280,800,('#nom','#connue','#mail')),(390,844,('#nom','#connue'))):
+    for largeur,hauteur,champs in ((1280,800,('#nom','#connue')),(390,844,('#nom','#connue'))):
         p.set_viewport_size({'width':largeur,'height':hauteur})
         for champ in champs:
             boite=p.locator(champ).bounding_box()
             assert boite and boite['y']+boite['height']<=hauteur,(largeur,champ,boite)
     assert p.is_checked('#toutes') and p.locator('#annuaires').count()==0
-    for id in ('nom','connue','mail','autrenom','autremail'):
+    for id in ('nom','connue','autrenom','autremail'):
         aide=p.get_attribute('#'+id,'aria-describedby').split()
         assert 'Exemple' in p.text_content('#'+aide[0]),id
     p.set_viewport_size({'width':360,'height':790})
@@ -35,23 +44,21 @@ with sync_playwright() as pw:
     erreur('nom','nom')
     p.fill('#nom','Marie-Françoise Delacroix-Beauchêne')
     assert p.get_attribute('#nom','aria-invalid')!='true'
-    erreur('mail','adresse')
-    p.fill('#mail','marie-francoise.reponses@example.org')
     p.fill('#connue','marie-francoise.delacroix@example.org, 06 00 00 00 00')
 
-    # Un seul message en copie cachée pour les 32 e-mails, et les 8 formulaires en liste.
+    # La file s'ouvre sur la première entreprise : sa lettre, son contact, un lien direct.
     p.click('#generer')
     lettre=p.input_value('#texte')
-    for mot in ('article 15','article 17','article 21','qui vous les a fournies','à qui vous les avez transmises','06 00 00 00 00','marie-francoise.reponses@example.org'):
+    for mot in ('article 15','article 17','article 19','article 21','qui vous les a fournies','à qui vous les avez transmises','06 00 00 00 00','Référence : '):
         assert mot in lettre,mot
     assert lettre.index('article 15')<lettre.index('article 17'),'la réponse vient avant l’effacement'
     assert p.evaluate("document.getElementById('texte').scrollTop")==0,'la lettre s’ouvre sur son début'
-    courriels=p.evaluate("registre.filter(r=>r.methode==='email').map(r=>r.email)")
-    url=p.evaluate('brouillon()')
-    assert url.startswith('mailto:?bcc=') and len(url)<=1800,len(url)
-    assert unquote(url.split('bcc=')[1].split('&')[0]).split(',')==courriels and len(courriels)==32
-    assert p.locator('#formulaires li').count()==8 and p.is_visible('#formulaires')
+    assert '(1 sur 40)' in p.inner_text('#dest') and p.is_visible('#ouvrir') and p.is_visible('#passer')
     sans_debord('toutes')
+    # Modifier la lettre met le brouillon à jour.
+    p.click('#passer')
+    p.fill('#texte','Lettre modifiée')
+    assert p.get_attribute('#ouvrir','href').startswith('mailto:') and 'Lettre%20modifi%C3%A9e' in p.get_attribute('#ouvrir','href')
     p.fill('#connue','')
     assert p.is_hidden('#lettre')
     p.click('#generer')
@@ -65,9 +72,12 @@ with sync_playwright() as pw:
     for id in ids:
         p.select_option('#choix',id)
         p.click('#generer')
-        courriel=p.evaluate("cibles[0].methode==='email'")
-        assert p.is_visible('#ouvrir')==courriel and p.is_visible('#envoye')==courriel and p.is_visible('#formulaires')!=courriel,id
-        if courriel: assert p.evaluate('brouillon()').startswith('mailto:'+p.evaluate('cibles[0].email')+'?'),id
+        lien=p.get_attribute('#ouvrir','href')
+        if p.evaluate("cibles[0].methode==='email'"):
+            assert lien.startswith('mailto:'+p.evaluate('cibles[0].email')+'?subject=') and len(lien)<=1800,id
+            # En français pour les pays francophones, en anglais ailleurs.
+            assert ('Bonjour' in p.input_value('#texte'))==(p.evaluate('cibles[0].pays') in ('FR','BE','CH','LU')),id
+        else: assert lien==p.evaluate('cibles[0].formulaire_url') and p.get_attribute('#ouvrir','target')=='_blank',id
         sans_debord(id)
 
     # Une autre : le fournisseur cité dans une réponse, ou un démarcheur.
@@ -77,15 +87,20 @@ with sync_playwright() as pw:
     erreur('autremail','adresse')
     p.fill('#autremail','dpo@fichiers.example')
     p.click('#generer')
-    assert p.evaluate('brouillon()').startswith('mailto:dpo@fichiers.example?')
-    p.click('#envoye')
+    assert p.get_attribute('#ouvrir','href').startswith('mailto:dpo@fichiers.example?')
+    ouvrir(p)
     assert 'Fichiers & Cie' in p.inner_text('#liste')
 
-    # Suivi : l'envoi groupé ajoute 32 demandes, chaque formulaire s'ajoute à part.
+    # Suivi : chaque brouillon ou formulaire ouvert ajoute sa demande, jusqu'au bout de la file.
     p.check('#toutes'); p.click('#generer')
-    p.locator('#formulaires button').first.click()
-    p.click('#envoye')
-    assert p.evaluate('Object.keys(suivi).length')==34 and '34 sans réponse' in p.inner_text('#bilan')
+    def tout_ouvrir():
+        while p.is_visible('#ouvrir'): ouvrir(p)
+    tout_ouvrir()
+    for onglet in contexte.pages[1:]: onglet.close()
+    assert p.evaluate('Object.keys(suivi).length')==41 and '41 sans réponse' in p.inner_text('#bilan')
+    assert 'toute la liste' in p.inner_text('#dest')
+    p.click('#generer')
+    assert 'déjà écrit' in p.inner_text('#erreur')
     assert p.locator('#liste details').get_attribute('open') is None,'un long suivi reste replié'
     assert p.is_hidden('#retards') and p.is_hidden('#piste') and p.is_hidden('#relance')
     assert p.evaluate("new Date(echeance(new Date(2027,0,31))).toLocaleDateString('fr-FR')")=='28/02/2027'
@@ -96,12 +111,12 @@ with sync_playwright() as pw:
     assert p.is_visible('#piste') and 'Ont mes données : Criteo' in p.inner_text('#bilan')
     ligne('Kompass').select_option('non')
     ligne('Hunter').select_option('efface')
-    assert all(m in p.inner_text('#bilan') for m in ('N’ont rien : Kompass','Ont effacé : Hunter','31 sans réponse')),p.inner_text('#bilan')
+    assert all(m in p.inner_text('#bilan') for m in ('N’ont rien : Kompass','Ont effacé : Hunter','38 sans réponse')),p.inner_text('#bilan')
     # Un nouvel envoi garde la réponse déjà notée et la date de la première demande.
     avant=p.evaluate("suivi['criteo'].date")
-    p.click('#generer'); p.click('#envoye')
-    assert p.evaluate("suivi['criteo'].etat")=='oui' and p.evaluate("suivi['criteo'].date")==avant
-    # Après un mois sans réponse : relance de ces entreprises seulement, et lien vers la CNIL.
+    p.check('#une'); p.select_option('#choix','criteo'); p.click('#generer'); ouvrir(p)
+    assert p.evaluate("suivi['criteo'].relance") and p.evaluate("suivi['criteo'].etat")=='oui' and p.evaluate("suivi['criteo'].date")==avant
+    # Après un mois : relance des entreprises sans réponse ou sans effacement confirmé, et lien vers la CNIL.
     p.evaluate("()=>{for(const r of Object.values(suivi)){r.date-=40*864e5;delete r.relance}save();render()}")
     assert p.is_visible('#retards') and p.locator('#retards a[href^="https://www.cnil.fr/"]').count()==1
     sans_debord('suivi')
@@ -110,19 +125,20 @@ with sync_playwright() as pw:
     p.click('#generer')
     assert 'plus d’un mois' in p.input_value('#texte') and 'CNIL' in p.input_value('#texte')
     relances=p.evaluate('cibles.map(r=>r.nom)')
-    assert len(relances)==31 and 'Fichiers & Cie' in relances and 'Criteo' not in relances
-    assert len(p.evaluate('brouillon()'))<=1800
-    p.click('#envoye')
-    assert p.is_visible('#formulaires'),'la liste reste ouverte après l’envoi'
-    p.locator('#formulaires button').first.click()
+    assert len(relances)==39 and 'Fichiers & Cie' in relances and 'Criteo' in relances and 'Hunter' not in relances
+    # La relance reprend la référence de la première demande.
+    assert p.evaluate("suivi[cibles[0].id].ref") in p.input_value('#texte')
+    tout_ouvrir()
+    for onglet in contexte.pages[1:]: onglet.close()
     assert p.is_hidden('#relance') and p.is_checked('#toutes') and p.is_visible('#retards')
     assert p.evaluate('localStorage.length')==0
     p.check('#garder')
     memoire=p.evaluate('JSON.stringify(localStorage)').lower()
     assert 'marie' not in memoire and 'reponses@' not in memoire
-    assert not requests,requests
+    # Un lien mailto confie le brouillon à la messagerie de la personne : ce n'est pas une requête réseau.
+    assert all(r.startswith('mailto:') for r in requests),requests
     p.reload()
-    assert 'Ont mes données : Criteo' in p.inner_text('#bilan') and not p.input_value('#mail') and not p.input_value('#nom')
+    assert 'Ont mes données : Criteo' in p.inner_text('#bilan') and not p.input_value('#nom')
     # Le suivi de la version précédente reste lisible.
     p.evaluate("k=>localStorage.setItem(k,JSON.stringify({criteo:{date:1,done:true},kompass:{date:Date.now(),done:false}}))",CLE)
     p.reload()
@@ -131,9 +147,8 @@ with sync_playwright() as pw:
         page.check('#une')
         page.select_option('#choix',id)
         page.fill('#nom','Alice Exemple')
-        page.fill('#mail','alice@example.org')
         page.click('#generer')
-        page.click('#envoye')
+        ouvrir(page)
     def suivis(page): return set(page.evaluate('k=>Object.keys(JSON.parse(localStorage.getItem(k)))',CLE))
     def vider(page): page.evaluate("()=>{suivi={};save();render()}")
     emails=p.evaluate("registre.filter(r=>r.methode==='email').map(r=>r.id)")
@@ -164,5 +179,5 @@ with sync_playwright() as pw:
     q.get_by_text('Aucune demande envoyée.').wait_for(timeout=3000)
     assert not q.is_checked('#garder')
     assert not errors,errors
-    print('Envoi groupé, 40 fiches, autre entreprise, réponses, relance, mobile, réseau, suivi, suppression OK')
+    print('File d’envoi, 40 fiches, autre entreprise, réponses, relance, mobile, réseau, suivi, suppression OK')
     browser.close()

@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     await page.mouse.move(0, 0);
     await capturer("courtiers", "#demande");
     await page.locator("#nom").fill("Camille Exemple");
-    await page.locator("#mail").fill("camille@example.org");
     await page.locator("#toutes").check();
     await page.locator("#generer").click();
     await page.locator("#texte").blur();

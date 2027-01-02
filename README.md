@@ -33,7 +33,7 @@ These examples show the French interface with sample progress. Checking a step d
 
 ## Prepare an erasure request with Libroubli
 
-The [data broker tool](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) is available in French and requires JavaScript. It lists 40 brokers flagged as targeting the EU, wherever they are based. One letter asks whether they hold your data, where it came from and who received it, then requests erasure. You log the replies and send a reminder after a month. A single email, with recipients in Bcc, reaches 32 brokers; the other 8 have an online form. You send everything yourself.
+The [data broker tool](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/) is available in French and requires JavaScript. It lists 40 brokers flagged as targeting the EU, wherever they are based. Each broker gets its own letter, in French or English depending on its country, with a reference: 32 by email, 8 through an online form. The letter asks whether they hold your data, where it came from and who received it, then requests erasure. You open the drafts one by one, log the replies, and send a reminder after a month without a reply or a confirmed erasure. You send everything yourself.
 
 The tool prepares the letter in your browser. Optional tracking can persist across visits, separately from checklist progress. It stores broker IDs, dates and status in this browser. The host can see your IP address. Your email provider or the external form receives the information you share.
 

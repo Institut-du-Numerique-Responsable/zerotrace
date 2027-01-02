@@ -40,13 +40,13 @@ Dans le guide français en ligne, ouvre [Effacer mes données revendues](https:/
 Aucun site public ne dit quels courtiers ont tes données. Le RGPD les oblige à te répondre si tu leur demandes (articles 12 et 15). La lettre demande donc ce qu’ils ont, qui le leur a fourni et à qui ils l’ont transmis, puis l’effacement.
 
 1. Écris ton nom et, si tu l’acceptes, l’e-mail ou le téléphone que tu donnes d’habitude. Sans lui, beaucoup d’entreprises ne te retrouveront pas. Avec lui, toutes celles que tu choisis le liront.
-2. Donne une adresse e-mail pour les réponses. Un second compte, réservé à ces demandes, protège ton adresse habituelle. Évite les adresses jetables : elles expirent avant la réponse.
-3. Choisis à qui écrire : les 40 entreprises de la liste, une seule, ou une autre dont tu as le contact. Chacune lira ta lettre, même si elle ne te connaissait pas.
-4. Choisis « Écrire ma lettre » et relis-la. « Ouvrir ma messagerie » prépare un seul e-mail, avec les entreprises en copie cachée. Vérifie le compte expéditeur avant d’envoyer. Si rien ne s’ouvre, copie la lettre et les adresses, et colle les adresses en copie cachée (Cci).
-5. Huit entreprises n’acceptent que leur formulaire en ligne. Ouvre chaque lien et colle ta lettre.
-6. Après chaque envoi, choisis « C’est envoyé ». Ce bouton met seulement ton suivi à jour.
+2. Choisis à qui écrire : les 40 entreprises de la liste, une seule, ou une autre dont tu as le contact. Chacune lira ta lettre, même si elle ne te connaissait pas.
+3. Choisis « Écrire ma lettre ». La page présente les entreprises l’une après l’autre, chacune avec sa lettre, en français ou en anglais selon son pays. Relis-la.
+4. « Ouvrir le brouillon » prépare l’e-mail pour cette entreprise. Envoie-le depuis un compte réservé à ces demandes : les réponses y arriveront. Si rien ne s’ouvre, copie la lettre et l’adresse affichée.
+5. Huit entreprises n’acceptent que leur formulaire en ligne. Le lien copie la lettre et ouvre le formulaire : colle-la.
+6. Ce que tu ouvres entre dans ton suivi. Retire ce que tu n’as pas envoyé. Après 20 envois, attends une heure, puis reprends : la page repart des entreprises pas encore contactées.
 7. Note chaque réponse : « A mes données », « N’a rien » ou « A effacé ». Le bilan nomme les entreprises qui ont tes données. Si l’une d’elles cite son fournisseur, écris-lui avec « À une autre entreprise ».
-8. Après un mois sans réponse, choisis « Préparer une relance ». Tu peux aussi [porter plainte à la CNIL](https://www.cnil.fr/fr/plaintes) avec une copie de ta lettre envoyée.
+8. Après un mois sans réponse ou sans effacement confirmé, choisis « Préparer une relance ». Tu peux aussi [porter plainte à la CNIL](https://www.cnil.fr/fr/plaintes) avec une copie de ta lettre envoyée.
 
 Une entreprise peut demander une preuve d’identité si elle a un doute raisonnable. N’envoie pas ta pièce d’identité d’emblée. Les entreprises de publicité suivent souvent par des cookies, sans nom : elles peuvent répondre qu’elles n’ont rien. Pappers et Societe.com reprennent des registres officiels et peuvent refuser l’effacement.
 
