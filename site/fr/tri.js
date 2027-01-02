@@ -75,10 +75,6 @@ files.onchange=async()=>{
   }
   if(current===revision)show(hits,lus);
 };
-byId('demo').onclick=()=>{
-  reset();
-  show([['photos.example','Inscription probable'],['musique.example','Mot de passe'],['voyage.example','Bienvenue, indice faible']]);
-};
 // Même texte que server/deletion-email.js, convenu avec Unlock My Data. Ici la personne écrit elle-même : son adresse est celle qui envoie.
 const lettre=service=>'Madame, Monsieur,\n\nEn application de l’article 17.1 du RGPD, je vous prie de supprimer mon compte '+service+' et les données personnelles associées à l’adresse e-mail de ce compte. Je n’utilise plus ce service.\n\nMerci de transmettre cette demande aux organismes à qui vous avez communiqué mes données (article 19 du RGPD).\n\nJe vous remercie de me confirmer la suppression au plus tard un mois après la réception de ce message (article 12.3 du RGPD). Sans réponse de votre part, je pourrai saisir la CNIL.\n\nCordialement';
 function show(hits,total){
@@ -88,7 +84,7 @@ function show(hits,total){
     groups.get(domain).add(reason);
   }
   clearBtn.hidden=false;
-  info.textContent=(total===undefined?'Démonstration fictive':total+' message(s) lu(s), '+(total-hits.length)+' sans indice reconnu')+' · '+groups.size+' domaine(s) à vérifier.';
+  info.textContent=total+' message(s) lu(s), '+(total-hits.length)+' sans indice reconnu'+' · '+groups.size+' domaine(s) à vérifier.';
   if(!groups.size)return;
   add(list,'p','Un expéditeur peut être trompeur ou commun à plusieurs services. Vérifie chaque compte depuis tes favoris. Ces indices ne prouvent ni son existence ni son inactivité.');
   const choices=new Map(), review=document.createElement('div');

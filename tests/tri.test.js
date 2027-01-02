@@ -14,7 +14,7 @@ class Element {
 const texte = noeud => typeof noeud === "string" ? noeud : noeud.textContent + noeud.children.map(texte).join(" ");
 
 function ouvrir() {
-  const noeuds = Object.fromEntries(["files", "list", "status", "clear", "demo"].map(id => [id, new Element()]));
+  const noeuds = Object.fromEntries(["files", "list", "status", "clear"].map(id => [id, new Element()]));
   const contexte = vm.createContext({
     document: { getElementById: id => noeuds[id], createElement: () => new Element() },
     window: { addEventListener() {} }, TextDecoder, TextDecoderStream, atob,
@@ -71,4 +71,12 @@ test("un service connu de l'annuaire reçoit un brouillon adressé, les autres u
   const [connu, inconnu] = trouver(page.list, noeud => noeud.textContent.includes("article 17.1")).map(noeud => noeud.textContent);
   for (const mot of ["mon compte Photos", "article 19", "article 12.3", "CNIL"]) assert.ok(connu.includes(mot), mot);
   assert.ok(inconnu.includes("mon compte fauxphotos.example"));
+});
+
+test("la page de tri ne propose que de vrais courriels : ni démonstration, ni mention d'essai", () => {
+  const page = fs.readFileSync(new URL("../site/fr/tri.html", import.meta.url), "utf8");
+  const guide = fs.readFileSync(new URL("../site/fr/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(page, /fictif|ESSAI|id="demo"/);
+  assert.match(page, /<label for="files"/);
+  assert.doesNotMatch(guide.match(/<p><a href="[^"]*tri\.html">.*<\/p>/)[0], /essai|exemples/i);
 });
