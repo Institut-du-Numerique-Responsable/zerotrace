@@ -4,18 +4,18 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Effacer mes données revendues par les courtiers | Zéro Trace</title>
-<meta name="description" content="Des courtiers en données revendent ton nom ou ton adresse. Prépare gratuitement ta lettre RGPD pour leur demander de tout effacer, sans compte.">
+<meta name="description" content="Quels courtiers en données ont ton nom ou ton adresse ? Prépare une lettre RGPD gratuite pour le leur demander, puis tout faire effacer.">
 <link rel="canonical" href="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Digital Cleanup Day">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://digital-cleanup-day.fr/zero-trace/fr/courtiers/">
 <meta property="og:title" content="Effacer mes données revendues par les courtiers | Zéro Trace">
-<meta property="og:description" content="Des courtiers en données revendent ton nom ou ton adresse. Prépare gratuitement ta lettre RGPD pour leur demander de tout effacer, sans compte.">
+<meta property="og:description" content="Quels courtiers en données ont ton nom ou ton adresse ? Prépare une lettre RGPD gratuite pour le leur demander, puis tout faire effacer.">
 <meta property="og:image" content="https://digital-cleanup-day.fr/assets/og-digital-cleanup-day-2027.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Effacer mes données revendues par les courtiers | Zéro Trace">
-<meta name="twitter:description" content="Des courtiers en données revendent ton nom ou ton adresse. Prépare gratuitement ta lettre RGPD pour leur demander de tout effacer, sans compte.">
+<meta name="twitter:description" content="Quels courtiers en données ont ton nom ou ton adresse ? Prépare une lettre RGPD gratuite pour le leur demander, puis tout faire effacer.">
 <meta name="twitter:image" content="https://digital-cleanup-day.fr/assets/og-digital-cleanup-day-2027.jpg">
 <script type="application/ld+json">
 {
@@ -23,7 +23,7 @@
   "@type": "WebApplication",
   "name": "Libroubli · Zéro Trace",
   "url": "https://digital-cleanup-day.fr/zero-trace/fr/courtiers/",
-  "description": "Des courtiers en données revendent ton nom ou ton adresse. Prépare gratuitement ta lettre RGPD pour leur demander de tout effacer, sans compte.",
+  "description": "Quels courtiers en données ont ton nom ou ton adresse ? Prépare une lettre RGPD gratuite pour le leur demander, puis tout faire effacer.",
   "inLanguage": "fr",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Web",
@@ -60,48 +60,50 @@
 <main id="contenu">
 <div class="hero"><div class="wrap">
 <h1>Effacer mes données revendues</h1>
-<p>Des entreprises, les « courtiers en données », revendent ton nom ou ton adresse. Cherche où tu apparais, puis demande-leur de tout effacer.</p>
+<p>Des entreprises, les « courtiers en données », revendent ton nom ou ton adresse. Demande-leur ce qu’elles ont sur toi : la loi les oblige à répondre.</p>
 </div></div>
 <div class="wrap formulaire">
 <noscript>Active JavaScript pour préparer ta lettre.</noscript>
-<section id="recherche"><h2>1. Cherche ton nom dans les annuaires</h2>
-<div class="duo">
+<section id="demande"><h2>1. Demande qui a tes données</h2>
 <div class="champ"><label for="nom">Ton prénom et ton nom</label>
 <p class="info" id="aide-nom">Exemple : Camille Martin</p>
-<input id="nom" maxlength="120" autocomplete="name" aria-describedby="aide-nom oubli"></div>
-<div class="champ"><label for="ville">Ta ville</label>
-<p class="info" id="aide-ville">Exemple : Lyon</p>
-<input id="ville" maxlength="80" autocomplete="address-level2" aria-describedby="aide-ville"></div>
-</div>
-<p class="alerte" role="alert" id="oubli"></p>
-<ul id="annuaires"></ul>
-<p class="info">L’annuaire que tu ouvres voit le nom que tu cherches. Si tu ne trouves rien, d’autres fichiers peuvent quand même te citer : les entreprises de publicité ne publient pas les leurs.</p>
-</section>
-<section id="demande"><h2>2. Prépare ta lettre</h2>
+<input id="nom" maxlength="120" autocomplete="name" aria-describedby="aide-nom erreur"></div>
+<div class="champ"><label for="connue">E-mail ou téléphone que tu donnes d’habitude</label>
+<p class="info" id="aide-connue">Exemple : camille.martin@example.org, 06 00 00 00 00</p>
+<input id="connue" maxlength="160" aria-describedby="aide-connue note-connue"></div>
 <div class="champ"><label for="mail">Adresse e-mail pour recevoir les réponses</label>
-<p class="info" id="aide-mail">Exemple : camille.effacement@example.org</p>
+<p class="info" id="aide-mail">Exemple : camille.reponses@example.org</p>
 <input id="mail" type="email" required autocomplete="email" maxlength="254" aria-describedby="aide-mail erreur"></div>
-<details><summary>Comment éviter de donner mon adresse habituelle ?</summary>
+<p class="info" id="note-connue">L’e-mail ou le téléphone habituel est facultatif. Sans lui, beaucoup d’entreprises ne te retrouveront pas. Avec lui, toutes celles que tu choisis le liront.</p>
+<details><summary>Quelle adresse donner pour les réponses ?</summary>
 <p>Crée un second compte e-mail, gratuit, chez ton fournisseur ou un autre. Sers-t’en seulement pour ces demandes et envoie ta lettre depuis ce compte.</p>
 <p>Évite les adresses jetables : elles expirent avant la réponse, qui peut prendre un mois.</p></details>
-<div class="champ"><label for="connue">Adresse e-mail que ces entreprises connaissent peut-être (facultatif)</label>
-<p class="info" id="aide-connue">Exemple : camille.martin@example.org. Elle aide à te retrouver, mais toutes les entreprises choisies la verront.</p>
-<input id="connue" type="email" maxlength="254" aria-describedby="aide-connue erreur"></div>
 <fieldset><legend>À qui écrire ?</legend>
-<label><input type="radio" name="cible" id="cochees" checked> Aux annuaires où je me suis trouvé, cochés à l’étape 1</label>
-<label><input type="radio" name="cible" id="toutes"> <span id="compte"></span></label>
-<label><input type="radio" name="cible" id="une"> À une seule entreprise</label>
-<div id="seule" hidden><label for="choix">Entreprise</label>
+<label><input type="radio" name="cible" id="toutes" checked> <span id="compte"></span></label>
+<label id="relance" hidden><input type="radio" name="cible" id="retard"> <span id="combien"></span></label>
+<label><input type="radio" name="cible" id="une"> À une seule entreprise de la liste</label>
+<div class="suite" id="seule" hidden><label for="choix">Entreprise</label>
 <select id="choix" aria-describedby="erreur"></select>
 <div id="fiche" aria-live="polite"></div></div>
-<p class="info" id="prudence" hidden>Toutes liront ton nom et ton adresse de réponse, même celles qui ne te connaissaient pas. Beaucoup d’entreprises de publicité te suivent par des cookies, sans ton nom : ta lettre peut rester sans effet chez elles.</p>
+<label><input type="radio" name="cible" id="autre"> À une autre entreprise : un démarcheur, ou le fournisseur cité dans une réponse</label>
+<div class="suite" id="ailleurs" hidden>
+<div class="champ"><label for="autrenom">Nom de l’entreprise</label>
+<p class="info" id="aide-autrenom">Exemple : Fichiers Dupont</p>
+<input id="autrenom" maxlength="120" aria-describedby="aide-autrenom erreur"></div>
+<div class="champ"><label for="autremail">Son adresse e-mail pour les données personnelles</label>
+<p class="info" id="aide-autremail">Exemple : dpo@example.org. Cherche « politique de confidentialité » en bas de son site.</p>
+<input id="autremail" type="email" required maxlength="254" aria-describedby="aide-autremail erreur"></div></div>
 </fieldset>
 <p class="alerte" role="alert" id="erreur"></p>
 <button id="generer">Écrire ma lettre</button>
-<p class="info">Libroubli prépare la lettre dans ton navigateur, gratuitement et sans compte. Le serveur peut voir ton adresse IP, pas ce que tu écris.</p>
+<details><summary>Que vais-je apprendre, et que vont-elles apprendre ?</summary>
+<p>Tu sauras seulement ce que répondent les entreprises à qui tu écris. Les courtiers ne publient pas leurs fichiers : aucune recherche en ligne ne dit lesquels te connaissent.</p>
+<p>Chaque entreprise choisie lira ta lettre, même si elle ne te connaissait pas.</p>
+<p>Les entreprises de publicité te suivent souvent par des cookies, sans ton nom. Elles peuvent répondre qu’elles n’ont rien.</p></details>
 <details><summary>Voir un exemple de lettre</summary><p id="exemple"></p></details>
+<p class="info">Libroubli prépare la lettre dans ton navigateur, gratuitement et sans compte. Le serveur peut voir ton adresse IP, pas ce que tu écris.</p>
 </section>
-<section id="lettre" hidden><h2>3. Relis et envoie</h2>
+<section id="lettre" hidden><h2>2. Relis et envoie</h2>
 <p id="dest"></p>
 <label for="texte">Ta lettre, que tu peux modifier</label><textarea id="texte" rows="12" spellcheck="false"></textarea>
 <button id="ouvrir">Ouvrir ma messagerie</button> <button id="copier">Copier la lettre</button> <button id="adresses">Copier les adresses</button>
@@ -111,10 +113,17 @@
 <div id="formulaires"><h3>Par formulaire en ligne</h3>
 <p>Ces entreprises n’acceptent pas l’e-mail. Copie ta lettre, ouvre le formulaire et colle-la.</p>
 <ul id="liens"></ul></div></section>
-<section id="suivi"><h2>Mon suivi</h2>
+<section id="suivi"><h2>3. Note les réponses</h2>
+<div id="bilan" role="status"></div>
+<p id="piste" hidden>Regarde dans la réponse qui a fourni tes données. Écris ensuite à ce fournisseur : choisis « À une autre entreprise » à l’étape 1.</p>
+<div id="retards" hidden><p>Une entreprise doit répondre sous un mois, ou te prévenir qu’il lui faut plus de temps. Sans nouvelle, relance-la. Tu peux aussi <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">porter plainte à la CNIL</a>, avec une copie de ta lettre envoyée.</p>
+<button id="relancer">Préparer une relance</button></div>
+<div id="liste"></div>
+<details><summary>Une entreprise me demande ma pièce d’identité</summary>
+<p>Elle peut demander une preuve si elle a un doute raisonnable sur ton identité. N’envoie rien d’emblée. Demande-lui d’abord pourquoi elle doute, et propose de répondre depuis l’adresse e-mail qu’elle connaît.</p></details>
 <label><input type="checkbox" id="garder"> Conserver le suivi sur cet appareil</label>
-<p>Coche cette case pour retrouver ta liste à ta prochaine visite. Ton navigateur garde le nom des entreprises, les dates et les états, jamais ta lettre ni ton adresse. Évite sur un ordinateur partagé. Décoche pour supprimer la sauvegarde.</p>
-<div id="liste"></div><p role="status" id="etat"></p>
+<p>Coche cette case pour retrouver ta liste à ta prochaine visite. Ton navigateur garde les entreprises, les dates et leurs réponses, jamais ta lettre ni tes coordonnées. Évite sur un ordinateur partagé. Décoche pour supprimer la sauvegarde.</p>
+<p role="status" id="etat"></p>
 <button id="effacer">Effacer mes saisies et mon suivi</button></section>
 </div>
 </main>

@@ -35,7 +35,7 @@ Le bouton construit un lien [mailto selon la RFC 6068](https://www.rfc-editor.or
 
 Rise ne relaie aucun message de ce parcours en SMTP. Son adresse IP web ne devient donc pas l’adresse IP expéditrice de ces courriels. Le compte choisi par la personne et son fournisseur déterminent le domaine et les serveurs d’envoi. Une personne utilisant une adresse professionnelle engage ainsi la réputation de ce domaine. Les filtres peuvent aussi examiner le contenu ou les liens. Aucune garantie globale contre le classement en indésirables ne découle de cette architecture. Voir les [consignes de Gmail aux expéditeurs](https://support.google.com/a/answer/81126?hl=fr).
 
-Un envoi peut viser les annuaires cochés, les 32 entreprises joignables par e-mail ou une seule. Les destinataires d’un envoi groupé sont en copie cachée (`bcc`) : chacun ignore qui d’autre a reçu la lettre. La personne envoie ce message depuis son propre compte. Un relais ou un suivi distant demanderait de réexaminer les flux et la [notice de confidentialité](confidentialite.md).
+Un envoi peut viser les 32 entreprises joignables par e-mail, celles qui n’ont pas répondu sous un mois, une seule, ou une entreprise hors registre saisie par la personne. Les destinataires d’un envoi groupé sont en copie cachée (`bcc`) : chacun ignore qui d’autre a reçu la lettre. La personne envoie ce message depuis son propre compte. Un relais ou un suivi distant demanderait de réexaminer les flux et la [notice de confidentialité](confidentialite.md).
 
 ## Le serveur en préparation
 

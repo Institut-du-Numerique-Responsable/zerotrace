@@ -13,7 +13,6 @@ Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/cou
 | Action | Qui peut voir quoi ? |
 | --- | --- |
 | Ouvrir la page | Le serveur reçoit une requête avec ton adresse IP et des informations sur ton navigateur. La page charge le registre complet. |
-| Ouvrir un annuaire | L’annuaire reçoit ta connexion. PagesJaunes reçoit aussi ton nom et ta ville dans le lien, Yasni ton nom. |
 | Choisir des entreprises, rédiger | Le module traite le choix du courtier, ton nom, ton adresse électronique et le texte dans le navigateur. Il ne les envoie pas à Zéro Trace. |
 | Ouvrir une source ou un formulaire | Tu contactes un site externe qui voit ta connexion. Le module ne préremplit pas son formulaire. |
 | Copier une lettre | Le texte passe dans le presse-papiers. Son historique ou sa synchronisation peuvent en conserver une copie. |
@@ -22,7 +21,7 @@ Tu peux [préparer une demande](https://digital-cleanup-day.fr/zero-trace/fr/cou
 
 ### Traces sur ton appareil
 
-Sans sauvegarde, le suivi reste en mémoire. Si tu actives la conservation, le navigateur enregistre en clair l’identifiant du courtier, la date de confirmation de l’envoi et l’état de la demande. Le nom, l’adresse électronique et la lettre ne figurent pas dans cette sauvegarde.
+Sans sauvegarde, le suivi reste en mémoire. Si tu actives la conservation, le navigateur enregistre en clair l’identifiant du courtier, les dates d’envoi et de relance et la réponse notée. Pour une entreprise hors registre, il garde aussi le nom et l’adresse électronique de contact que tu as saisis. Ton nom, tes coordonnées et la lettre ne figurent pas dans cette sauvegarde.
 
 Il n’y a pas d’expiration programmée. D’autres personnes utilisant ton profil de navigateur et les scripts de même origine peuvent lire ces données. La navigation privée, les réglages du navigateur ou la suppression des données du site peuvent faire disparaître le suivi. En cas d’erreur de stockage, vérifie le message affiché avant de quitter la page.
 

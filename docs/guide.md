@@ -37,18 +37,22 @@ Pour recommencer, choisis « Effacer mon bilan », puis « Effacer le bilan ». 
 
 Dans le guide français en ligne, ouvre [Effacer mes données revendues](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/). Enregistre d’abord ton bilan si tu veux le garder. Ce parcours ouvre une autre page et nécessite JavaScript. Il concerne les « courtiers en données », des entreprises qui collectent et revendent des informations personnelles.
 
-1. Écris ton nom et ta ville, puis ouvre chaque annuaire. PagesJaunes et Yasni reçoivent ton nom dans le lien. Sur Pappers et Societe.com, tape-le toi-même. Coche « J’y suis » quand tu te trouves. Ne rien trouver ne prouve pas que tu n’es dans aucun fichier.
-2. Donne une adresse e-mail pour les réponses. Un second compte, réservé à ces demandes, protège ton adresse habituelle. Évite les adresses jetables : elles expirent avant la réponse. Tu peux ajouter l’adresse que les entreprises connaissent, mais toutes celles que tu choisis la verront.
-3. Choisis à qui écrire : les annuaires cochés, les 40 entreprises de la liste, ou une seule. Une entreprise qui ne te connaissait pas apprend ton nom et ton adresse de réponse en lisant ta lettre.
+Aucun site public ne dit quels courtiers ont tes données. Le RGPD les oblige à te répondre si tu leur demandes (articles 12 et 15). La lettre demande donc ce qu’ils ont, qui le leur a fourni et à qui ils l’ont transmis, puis l’effacement.
+
+1. Écris ton nom et, si tu l’acceptes, l’e-mail ou le téléphone que tu donnes d’habitude. Sans lui, beaucoup d’entreprises ne te retrouveront pas. Avec lui, toutes celles que tu choisis le liront.
+2. Donne une adresse e-mail pour les réponses. Un second compte, réservé à ces demandes, protège ton adresse habituelle. Évite les adresses jetables : elles expirent avant la réponse.
+3. Choisis à qui écrire : les 40 entreprises de la liste, une seule, ou une autre dont tu as le contact. Chacune lira ta lettre, même si elle ne te connaissait pas.
 4. Choisis « Écrire ma lettre » et relis-la. « Ouvrir ma messagerie » prépare un seul e-mail, avec les entreprises en copie cachée. Vérifie le compte expéditeur avant d’envoyer. Si rien ne s’ouvre, copie la lettre et les adresses, et colle les adresses en copie cachée (Cci).
 5. Huit entreprises n’acceptent que leur formulaire en ligne. Ouvre chaque lien et colle ta lettre.
-6. Après chaque envoi, choisis « C’est envoyé ». Ce bouton met seulement ton suivi à jour. Quand une entreprise confirme l’effacement, choisis « Effacement confirmé ».
+6. Après chaque envoi, choisis « C’est envoyé ». Ce bouton met seulement ton suivi à jour.
+7. Note chaque réponse : « A mes données », « N’a rien » ou « A effacé ». Le bilan nomme les entreprises qui ont tes données. Si l’une d’elles cite son fournisseur, écris-lui avec « À une autre entreprise ».
+8. Après un mois sans réponse, choisis « Préparer une relance ». Tu peux aussi [porter plainte à la CNIL](https://www.cnil.fr/fr/plaintes) avec une copie de ta lettre envoyée.
 
-Pappers et Societe.com reprennent des registres officiels : ils peuvent refuser d’effacer ces données.
+Une entreprise peut demander une preuve d’identité si elle a un doute raisonnable. N’envoie pas ta pièce d’identité d’emblée. Les entreprises de publicité suivent souvent par des cookies, sans nom : elles peuvent répondre qu’elles n’ont rien. Pappers et Societe.com reprennent des registres officiels et peuvent refuser l’effacement.
 
 ### Retrouver ou effacer ton suivi
 
-Par défaut, le suivi disparaît au rechargement. Pour le retrouver, coche « Conserver le suivi sur cet appareil » avant de quitter la page et reviens avec le même navigateur et le même profil. Évite cette option sur un ordinateur partagé. Garde tes justificatifs dans ta messagerie. Un nouvel envoi confirmé au même courtier remplace la date et l’état précédents.
+Par défaut, le suivi disparaît au rechargement. Pour le retrouver, coche « Conserver le suivi sur cet appareil » avant de quitter la page et reviens avec le même navigateur et le même profil. Évite cette option sur un ordinateur partagé. Garde tes justificatifs dans ta messagerie. Un nouvel envoi au même courtier compte comme une relance : la première date et la réponse notée restent.
 
 Si tu ouvres la page dans plusieurs onglets, chacun reprend les demandes enregistrées par les autres. Si un courtier quitte le registre, ta demande reste affichée sous son identifiant.
 
