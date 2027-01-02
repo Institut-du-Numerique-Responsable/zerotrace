@@ -67,5 +67,8 @@ test("un service connu de l'annuaire reçoit un brouillon adressé, les autres u
   assert.equal(liens.length, 1);
   assert.match(liens[0].href, /^mailto:dpo@photos\.example\?subject=.+&body=.+article%2017/);
   assert.doesNotMatch(texte(page.list), /\[mon adresse/);
-  assert.equal(trouver(page.list, noeud => noeud.textContent.includes("article 17")).length, 2);
+  // Le texte convenu avec Unlock My Data (server/deletion-email.js), au nom du service quand il est connu.
+  const [connu, inconnu] = trouver(page.list, noeud => noeud.textContent.includes("article 17.1")).map(noeud => noeud.textContent);
+  for (const mot of ["mon compte Photos", "article 19", "article 12.3", "CNIL"]) assert.ok(connu.includes(mot), mot);
+  assert.ok(inconnu.includes("mon compte fauxphotos.example"));
 });

@@ -79,7 +79,8 @@ byId('demo').onclick=()=>{
   reset();
   show([['photos.example','Inscription probable'],['musique.example','Mot de passe'],['voyage.example','Bienvenue, indice faible']]);
 };
-const lettre='Bonjour,\n\nJe vous demande de fermer le compte créé avec mon adresse e-mail et d’effacer les données personnelles qui me concernent (article 17 du RGPD).\n\nIndiquez-moi les étapes restantes, puis confirmez-moi l’effacement sous un mois.\n\nMerci.';
+// Même texte que server/deletion-email.js, convenu avec Unlock My Data. Ici la personne écrit elle-même : son adresse est celle qui envoie.
+const lettre=service=>'Madame, Monsieur,\n\nEn application de l’article 17.1 du RGPD, je vous prie de supprimer mon compte '+service+' et les données personnelles associées à l’adresse e-mail de ce compte. Je n’utilise plus ce service.\n\nMerci de transmettre cette demande aux organismes à qui vous avez communiqué mes données (article 19 du RGPD).\n\nJe vous remercie de me confirmer la suppression au plus tard un mois après la réception de ce message (article 12.3 du RGPD). Sans réponse de votre part, je pourrai saisir la CNIL.\n\nCordialement';
 function show(hits,total){
   const groups=new Map();
   for(const [domain,reason] of hits){
@@ -122,13 +123,13 @@ function show(hits,total){
           // Le domaine de l'expéditeur, ou un de ses sous-domaines, doit être celui du service dans l'annuaire.
           const fiche=annuaire.find(f=>f.domaines.some(d=>name===d||name.endsWith('.'+d)));
           add(drafts,'h3',fiche?name+' · '+fiche.nom:name);
-          const box=add(drafts,'textarea',lettre);
+          const texte=lettre(fiche?fiche.nom:name), box=add(drafts,'textarea',texte);
           box.setAttribute('aria-label','Brouillon pour '+name);
           box.onfocus=()=>box.select();
           if(!fiche)continue;
           add(drafts,'p','Contact pour l’effacement : '+fiche.email);
           const link=add(drafts,'a','Ouvrir ma messagerie');
-          link.href='mailto:'+fiche.email+'?subject='+encodeURIComponent('Fermeture de mon compte et effacement de mes données (RGPD)')+'&body='+encodeURIComponent(lettre);
+          link.href='mailto:'+fiche.email+'?subject='+encodeURIComponent('Demande de suppression de mon compte et de mes données (RGPD, art. 17)')+'&body='+encodeURIComponent(texte);
           link.setAttribute('aria-label','Ouvrir ma messagerie pour écrire à '+fiche.nom);
         }
         drafts.scrollIntoView();
