@@ -9,7 +9,7 @@
 
 # Zéro Trace
 
-**[Ouvrir Zéro Trace](https://digital-cleanup-day.fr/zero-trace/fr/)** · [Site du projet](https://institut-du-numerique-responsable.github.io/zerotrace/) · [Accéder à Libroubli](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/)
+**[Ouvrir Zéro Trace](https://digital-cleanup-day.fr/zero-trace/fr/)** · [Site du projet](https://institut-du-numerique-responsable.github.io/zerotrace/) · [Repérer mes vieux comptes](https://digital-cleanup-day.fr/zero-trace/fr/tri.html) · [Accéder à Libroubli](https://digital-cleanup-day.fr/zero-trace/fr/courtiers/)
 
 [English](README.md) · **Français**
 
@@ -17,7 +17,7 @@ Zéro Trace aide à effacer ses traces dans ChatGPT, Claude et Mistral, à suppr
 
 L’[Institut du Numérique Responsable](https://institutnr.org/) et [ISIT Europe](https://isit-europe.org/) maintiennent ce guide libre et gratuit pour le [Digital Cleanup Day](https://digital-cleanup-day.fr/). Il complète [Boîte Nette](https://boitenette.institutnr.org/), consacré à la messagerie.
 
-[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Le parcours « Effacer mes données revendues » existe en français. Le guide ne consulte aucun courriel et n’envoie aucune demande d’effacement. Vos coches disparaissent au rechargement de la page ou au changement de langue.
+[Le guide du Digital Cleanup Day](https://digital-cleanup-day.fr/zero-trace/fr/) existe en français, anglais, allemand, néerlandais, espagnol et italien. Il fonctionne aussi sur votre ordinateur, sans compte Zéro Trace. Le parcours « Effacer mes données revendues » existe en français. Le guide n’envoie aucune demande d’effacement et ne se connecte à aucune messagerie. Le tri des comptes, en français, lit sur votre appareil les courriels que vous choisissez. Vos coches disparaissent au rechargement de la page ou au changement de langue.
 
 [Utiliser le guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Publication et référencement](docs/publication.md) · [Mise en ligne](docs/deploiement.md) · [Contribuer](CONTRIBUTING.md)
 
@@ -30,6 +30,12 @@ Ces captures montrent une simulation. Cocher une étape ne supprime aucune donn�
 | Supprimer ses vieux comptes | Consulter son bilan |
 | --- | --- |
 | [![Recherche de comptes avec une étape cochée](presentation/images/comptes.png)](presentation/images/comptes.png) | [![Bilan des deux actions cochées et options d’impression](presentation/images/bilan.png)](presentation/images/bilan.png) |
+
+## Repérer ses vieux comptes
+
+Le [tri des comptes](https://digital-cleanup-day.fr/zero-trace/fr/tri.html) est disponible en français avec JavaScript. Vous choisissez le fichier de votre boîte ou des courriels enregistrés au format .eml. La page lit leurs en-têtes dans le navigateur, liste les services qui vous ont écrit pour une inscription et prépare une demande de fermeture pour ceux que vous voulez quitter. Elle indique où trouver ce fichier pour Gmail, Thunderbird, Mail d’Apple et Outlook.
+
+Pour 113 services, la demande s’adresse au contact d’effacement relevé par [Unlock My Data](https://unlock-my-data.com) (CC BY 4.0). Rien ne part vers le serveur et fermer la page efface le tri.
 
 ## Demander un effacement avec Libroubli
 
@@ -69,6 +75,9 @@ Ouvrez `zero-trace.html` dans le navigateur. Les sites des fournisseurs et leurs
 | Les consignes propres à un assistant | `site/registre/services/` et `site/textes/` |
 | La validation des fiches et leur ancienneté | `site/src/registre.js` |
 | Le choix de l’assistant, les coches et le bilan | `site/src/guide.js` |
+| Le tri des comptes | `site/fr/tri.html`, `tri.js` et `tri.css` |
+| Les contacts d’effacement du tri | `outils/annuaire.js`, puis `npm run annuaire` |
+| Le parcours Données revendues | `site/fr/courtiers/` et `outils/libroubli/` |
 
 Après chaque modification du registre des assistants, lancez `npm run prerendu`. Cette commande reporte les consignes dans les six pages HTML pour que chacun puisse les lire sans JavaScript. Le suivi des étapes nécessite JavaScript.
 
@@ -82,10 +91,11 @@ Avec Node.js 22, installez les dépendances des tests et vérifiez la date des c
 npm ci
 npm test
 npm run fraicheur
+npm run annuaire -- --verifier
 python3 outils/referencement.py zero-trace.html
 ```
 
-Le [contrôle Guide](.github/workflows/guide.yml) vérifie aussi l’export Rust, les parcours au clavier, les pannes de chargement, les 40 fiches des courtiers, les contrastes et la validité du HTML et du CSS. Chaque mois, le [contrôle Fraîcheur](.github/workflows/fraicheur.yml) signale les consignes à revérifier. Il reste à essayer le guide avec un lecteur d’écran et sur téléphone. Voir le [plan d’essai](docs/conception/premiere-version.md).
+Le [contrôle Guide](.github/workflows/guide.yml) vérifie aussi l’export Rust, les parcours au clavier, les pannes de chargement, les 40 fiches des courtiers, les contrastes et la validité du HTML et du CSS. Chaque mois, le [contrôle Fraîcheur](.github/workflows/fraicheur.yml) signale les consignes à revérifier et tout changement des contacts d’Unlock My Data. Il reste à essayer le guide avec un lecteur d’écran et sur téléphone. Voir le [plan d’essai](docs/conception/premiere-version.md).
 
 ## Pistes à l’étude
 

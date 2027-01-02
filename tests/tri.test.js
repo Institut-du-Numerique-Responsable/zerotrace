@@ -135,3 +135,18 @@ test("un fichier qui n'est pas un courriel (index .msf de Thunderbird, fichier v
   await page.files.onchange();
   assert.match(page.status.textContent, /^1 message\(s\) lu\(s\), 0 sans indice reconnu · 1 domaine/);
 });
+
+test("référencement de la page de tri : titre, description, adresse canonique et aperçu de partage", () => {
+  const page = fs.readFileSync(new URL("../site/fr/tri.html", import.meta.url), "utf8");
+  const titre = page.match(/<title>([^<]+)<\/title>/)[1], description = page.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? "";
+  assert.match(titre, /comptes.*\| Zéro Trace$/);
+  assert.ok(titre.length <= 60, titre);
+  assert.ok(description.length >= 110 && description.length <= 160, String(description.length));
+  const adresse = "https://digital-cleanup-day.fr/zero-trace/fr/tri.html";
+  assert.ok(page.includes('<link rel="canonical" href="' + adresse + '">'));
+  assert.ok(page.includes('<meta property="og:url" content="' + adresse + '">'));
+  assert.ok(page.includes('<meta property="og:title" content="' + titre + '">'));
+  assert.ok(page.includes('<meta property="og:description" content="' + description + '">'));
+  assert.ok(page.includes('<meta name="referrer" content="no-referrer">'));
+  assert.ok(fs.readFileSync(new URL("../site/sitemap.xml", import.meta.url), "utf8").includes(adresse));
+});
