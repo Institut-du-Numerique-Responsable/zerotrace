@@ -39,7 +39,9 @@ function detect(raw){
 // Elle commence par « From » suivi d'une espace, quel que soit son nom : Thunderbird et Mail d'Apple ne lui donnent pas d'extension.
 async function* entetes(file){
   if(await file.slice(0,5).text()!=='From '){
-    yield await file.slice(0,65536).text();
+    const debut=await file.slice(0,65536).text();
+    // Sans en-tête « From: », ce n'est pas un courriel : ne pas le compter.
+    if(/^from:/im.test(debut))yield debut;
     return;
   }
   const reader=file.stream().pipeThrough(new TextDecoderStream()).getReader();

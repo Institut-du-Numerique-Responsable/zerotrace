@@ -17,7 +17,11 @@ Ouvre « Effacer mes traces IA ». Choisis ChatGPT, Claude ou Mistral. Dans l’
 
 ## 2. Supprimer tes vieux comptes
 
-Dans « Supprimer mes vieux comptes », le guide te propose trois vérifications. Tu fais les recherches toi-même. Zéro Trace ne demande aucun accès à ta messagerie.
+Dans « Supprimer mes vieux comptes », le guide français te propose deux voies.
+
+**Repérer mes comptes à partir de courriels.** Tu choisis le fichier de ta boîte ou des courriels enregistrés. La page lit leurs en-têtes sur ton appareil, liste les services qui t’ont écrit pour une inscription et prépare une demande de fermeture pour ceux que tu veux quitter. Elle dit où trouver le fichier pour Gmail, Thunderbird, Mail d’Apple et Outlook. Ton navigateur ne peut pas le chercher à ta place : c’est toi qui le choisis. Rien ne part vers le serveur.
+
+**Faire le tri à la main.** Le guide te propose trois vérifications. Tu fais les recherches toi-même, sans donner à Zéro Trace aucun accès à ta messagerie.
 
 1. Cherche « bienvenue », « confirme ton adresse » ou « création de compte » dans tes courriels. Un message publicitaire seul ne prouve pas que tu as un compte.
 2. Rends-toi directement sur le site concerné. Vérifie les abonnements, les commandes en cours et les autres services qui dépendent de ce compte. Télécharge les documents utiles.

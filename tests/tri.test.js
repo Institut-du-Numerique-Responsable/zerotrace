@@ -128,3 +128,10 @@ test("la page de tri reprend les couleurs du guide et explique où trouver sa bo
   for (const nom of ["Gmail", "Thunderbird", "Mail d’Apple", "Outlook"]) assert.match(page, new RegExp("<summary>[^<]*" + nom));
   assert.doesNotMatch(page, /accept=/);
 });
+
+test("un fichier qui n'est pas un courriel (index .msf de Thunderbird, fichier vide) ne compte pas comme message lu", async () => {
+  const page = ouvrir();
+  page.files.files = [new File(["// <!-- <mdb:mork:z v=\"1.4\"/> -->"], "INBOX.msf"), new File([""], "vide"), new File([message("a@photos.example", "Bienvenue")], "a.eml")];
+  await page.files.onchange();
+  assert.match(page.status.textContent, /^1 message\(s\) lu\(s\), 0 sans indice reconnu · 1 domaine/);
+});
