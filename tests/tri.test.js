@@ -78,5 +78,21 @@ test("la page de tri ne propose que de vrais courriels : ni démonstration, ni m
   const guide = fs.readFileSync(new URL("../site/fr/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(page, /fictif|ESSAI|id="demo"/);
   assert.match(page, /<label for="files"/);
-  assert.doesNotMatch(guide.match(/<p><a href="[^"]*tri\.html">.*<\/p>/)[0], /essai|exemples/i);
+  assert.doesNotMatch(guide.match(/<section id="comptes"[^]*?<\/section>/)[0], /essai|exemples/i);
+});
+
+test("section Vieux comptes : le tri est un bouton, les étapes manuelles sont sous leur titre, aucun cadre à l'arrivée", () => {
+  const section = fs.readFileSync(new URL("../site/fr/index.html", import.meta.url), "utf8").match(/<section id="comptes"[^]*?<\/section>/)[0];
+  assert.match(section, /<p class="actions"><a href="[^"]*tri\.html">/);
+  assert.match(section, /<h3>Ou faire le tri à la main<\/h3>/);
+  assert.equal(section.match(/<h3>/g).length, 1);
+  assert.equal(section.match(/<h4>/g).length, 3);
+  assert.match(fs.readFileSync(new URL("../site/guide.css", import.meta.url), "utf8"), /section:focus-visible \{ outline: none; \}/);
+});
+
+test("logo INR horizontal, au même format que ceux d'ISIT, dans les six langues", () => {
+  assert.ok(fs.existsSync(new URL("../site/images/logo-inr.svg", import.meta.url)));
+  assert.ok(!fs.existsSync(new URL("../site/images/logo-inr.webp", import.meta.url)));
+  for (const langue of ["fr", "en", "de", "nl", "es", "it"])
+    assert.match(fs.readFileSync(new URL("../site/" + langue + "/index.html", import.meta.url), "utf8"), /<img src="\.\.\/images\/logo-inr\.svg" alt="[^"]+" width="418" height="129">/, langue);
 });
