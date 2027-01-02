@@ -216,6 +216,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Ouvre « Gestion des données ».</li>
               <li>Clique sur « Tout supprimer », puis confirme.</li>
             </ol>
+            <p class="delai">L’éditeur annonce qu’il efface ces données de ses serveurs sous 30 jours.</p>
             <p class="info">Vérification à l’écran · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Consulter l’aide</a></p>
           </article>
           <article data-service="chatgpt">
@@ -226,6 +227,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Sur la ligne « Mémoire de ChatGPT », clique sur « Gérer ».</li>
               <li>Supprime les souvenirs un par un, ou tous à la fois.</li>
             </ol>
+            <p class="delai">L’éditeur annonce qu’il efface ces données de ses serveurs sous 30 jours.</p>
             <p class="info">Vérification à l’écran · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Consulter l’aide</a></p>
           </article>
           <article data-service="claude">
@@ -237,6 +239,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Clique sur « Select all » en haut de la liste.</li>
               <li>Clique sur « Delete », puis confirme.</li>
             </ol>
+            <p class="delai">L’éditeur annonce qu’il efface ces données de ses serveurs sous 30 jours.</p>
             <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Consulter l’aide</a></p>
           </article>
           <article data-service="claude">
@@ -247,6 +250,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Clique sur son interrupteur, puis choisis « Reset memory ».</li>
               <li>Confirme : tous les souvenirs sont supprimés, ceux des projets compris.</li>
             </ol>
+            <p class="delai">L’éditeur annonce qu’il efface ces données de ses serveurs sous 30 jours.</p>
             <p class="info">D’après l’aide de l’éditeur · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Consulter l’aide</a></p>
           </article>
           <article data-service="mistral">
@@ -377,6 +381,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Open "Data controls".</li>
               <li>Click "Delete all", then confirm.</li>
             </ol>
+            <p class="delai">The publisher says it erases this data from its servers within 30 days.</p>
             <p class="info">Checked on screen · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt">Read the help page</a></p>
           </article>
           <article data-service="chatgpt">
@@ -387,6 +392,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Next to the ChatGPT memory line, click "Manage".</li>
               <li>Delete memories one by one, or all at once.</li>
             </ol>
+            <p class="delai">The publisher says it erases this data from its servers within 30 days.</p>
             <p class="info">Checked on screen · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://help.openai.com/en/articles/8590148-memory-faq">Read the help page</a></p>
           </article>
           <article data-service="claude">
@@ -398,6 +404,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Click "Select all" at the top of the list.</li>
               <li>Click "Delete", then confirm.</li>
             </ol>
+            <p class="delai">The publisher says it erases this data from its servers within 30 days.</p>
             <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">Read the help page</a></p>
           </article>
           <article data-service="claude">
@@ -408,6 +415,7 @@ dialog button { margin: .4rem .5rem .4rem 0; }
               <li>Click its toggle, then choose "Reset memory".</li>
               <li>Confirm: this deletes all memories, including project memories.</li>
             </ol>
+            <p class="delai">The publisher says it erases this data from its servers within 30 days.</p>
             <p class="info">Based on the provider’s help page · <time datetime="2026-12-20">December 20, 2026</time> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Read the help page</a></p>
           </article>
           <article data-service="mistral">
@@ -506,6 +514,7 @@ const fr = {
   ecran: "Vérification à l’écran",
   documentation: "D’après l’aide de l’éditeur",
   ancien: "Cette procédure date de plus de six mois. Consulte l’aide avant de continuer.",
+  delai: jours => "L’éditeur annonce qu’il efface ces données de ses serveurs sous " + jours + " jours.",
   fait: "J’ai terminé cette étape",
   bilan: (n, total) => "Étapes terminées : " + n + " sur " + total,
   erreur: "Impossible de charger les cases à cocher. Les étapes restent lisibles ci-dessous. Recharge la page pour réessayer.",
@@ -519,6 +528,7 @@ const en = {
   ecran: "Checked on screen",
   documentation: "Based on the provider’s help page",
   ancien: "These instructions are over six months old. Check the help page before continuing.",
+  delai: jours => "The publisher says it erases this data from its servers within " + jours + " days.",
   fait: "I’ve finished this step",
   bilan: (n, total) => n + " of " + total + " steps completed",
   erreur: "Could not load the checkboxes. You can still read the steps below. Reload the page to try again.",
@@ -976,6 +986,11 @@ function procedure(service, geste, perime) {
   const liste = element("ol");
   for (const etape of geste.etapes[langue]) liste.append(element("li", etape));
   article.append(liste);
+  if (geste.delaiEditeurJours) {
+    const delai = element("p", texte.delai(geste.delaiEditeurJours));
+    delai.className = "delai";
+    article.append(delai);
+  }
   const reference = element("p");
   reference.className = "info";
   const date = new Date(geste.verifieLe).toLocaleDateString(langue, { dateStyle: "long", timeZone: "UTC" });
