@@ -6,7 +6,7 @@ Zéro Trace ne demande ni compte ni accès à ta messagerie et ne dépose aucun 
 
 Tes coches et ton bilan restent dans la page. Ils disparaissent quand tu la recharges ou changes de langue. Ton navigateur télécharge les fiches des trois assistants à l’ouverture : le serveur ne sait pas laquelle tu choisis. Les liens vers un assistant ou son aide ouvrent un site externe, qui voit ta connexion.
 
-Le [tri des comptes](https://digital-cleanup-day.fr/zero-trace/fr/tri.html) lit dans ton navigateur les en-têtes des fichiers .eml ou de l’archive .mbox que tu choisis. Rien ne part vers le serveur et fermer la page efface le tri. Si tu demandes une fermeture, ta messagerie reçoit le brouillon et le service reçoit ta demande. Les contacts viennent d’[Unlock My Data](https://unlock-my-data.com), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
+Le [tri des comptes](https://digital-cleanup-day.fr/zero-trace/fr/tri.html) lit dans ton navigateur les en-têtes des fichiers .eml ou du fichier de boîte que tu choisis : export de Gmail, boîte de Thunderbird ou de Mail d’Apple. Rien ne part vers le serveur et fermer la page efface le tri. Si tu demandes une fermeture, ta messagerie reçoit le brouillon et le service reçoit ta demande. Les contacts viennent d’[Unlock My Data](https://unlock-my-data.com), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
 
 ## Le parcours Données revendues
 

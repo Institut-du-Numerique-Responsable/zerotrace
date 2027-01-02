@@ -7,7 +7,7 @@ Date : 20 décembre 2026, complétée le 28 décembre 2026 (parcours « Comptes 
 | Parcours | État |
 |---|---|
 | Assistants IA | En ligne en six langues, pour ChatGPT, Claude et Mistral. Deux gestes sur trois : conversations et mémoire. La page donne le délai d’effacement annoncé par OpenAI et Anthropic. Les fichiers envoyés restent à traiter |
-| Comptes oubliés | En ligne en six langues, sous forme de conseils. En français, un tri lit des courriels ou une archive mbox dans le navigateur et prépare une demande adressée pour les services connus d’Unlock My Data. L’envoi depuis un serveur n’est pas déployé |
+| Comptes oubliés | En ligne en six langues, sous forme de conseils. En français, un tri lit des courriels ou le fichier d’une boîte (Gmail, Thunderbird, Mail d’Apple) dans le navigateur et prépare une demande adressée pour les services connus d’Unlock My Data. L’envoi depuis un serveur n’est pas déployé |
 | Courtiers en données | En ligne en français, selon la voie B. Libroubli compte 612 courtiers et en signale 40 comme visant l’Union européenne : la page écrit à ces 40, une lettre chacun, en français ou en anglais selon le pays |
 | Réseaux sociaux | Pas commencé |
 

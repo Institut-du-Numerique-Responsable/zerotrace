@@ -96,3 +96,42 @@ test("logo INR horizontal, au même format que ceux d'ISIT, dans les six langues
   for (const langue of ["fr", "en", "de", "nl", "es", "it"])
     assert.match(fs.readFileSync(new URL("../site/" + langue + "/index.html", import.meta.url), "utf8"), /<img src="\.\.\/images\/logo-inr\.svg" alt="[^"]+" width="418" height="129">/, langue);
 });
+
+test("la barre d'avancement suit son libellé, au lieu d'être rejetée à droite", () => {
+  const css = fs.readFileSync(new URL("../site/guide.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\.suivi \{[^}]*space-between/);
+  assert.match(css, /\.suivi \{[^}]*justify-content: flex-start/);
+});
+
+test("une boîte sans extension (Thunderbird « INBOX », Mail d'Apple « mbox ») est lue comme une archive", async () => {
+  const page = ouvrir();
+  const boite = nom => new File(["From - Mon Jan 01 10:00:00 2026\r\n" + message("a@photos.example", "Bienvenue")
+    + "\r\nFrom - Mon Jan 01 11:00:00 2026\r\n" + message("b@musique.example", "Password reset")], nom);
+  page.files.files = [boite("INBOX"), boite("mbox")];
+  await page.files.onchange();
+  assert.match(page.status.textContent, /^4 message\(s\) lu\(s\), 0 sans indice reconnu · 2 domaine/);
+});
+
+test("une archive .zip ou un fichier .pst n'est pas lu, et la page dit quoi faire", async () => {
+  const page = ouvrir();
+  page.files.files = [new File(["PK"], "takeout.zip"), new File(["!BDN"], "outlook.pst"), new File([message("a@photos.example", "Bienvenue")], "a.eml")];
+  await page.files.onchange();
+  assert.match(page.status.textContent, /^1 message\(s\) lu\(s\)/);
+  assert.match(page.status.textContent, /2 fichier\(s\) non lu\(s\).*décompresse.*\.pst/);
+});
+
+test("la page de tri reprend les couleurs du guide et explique où trouver sa boîte", () => {
+  const css = fs.readFileSync(new URL("../site/fr/tri.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /#00695c/i);
+  assert.match(css, /#00668c/);
+  const page = fs.readFileSync(new URL("../site/fr/tri.html", import.meta.url), "utf8");
+  for (const nom of ["Gmail", "Thunderbird", "Mail d’Apple", "Outlook"]) assert.match(page, new RegExp("<summary>[^<]*" + nom));
+  assert.doesNotMatch(page, /accept=/);
+});
+
+test("un fichier qui n'est pas un courriel (index .msf de Thunderbird, fichier vide) ne compte pas comme message lu", async () => {
+  const page = ouvrir();
+  page.files.files = [new File(["// <!-- <mdb:mork:z v=\"1.4\"/> -->"], "INBOX.msf"), new File([""], "vide"), new File([message("a@photos.example", "Bienvenue")], "a.eml")];
+  await page.files.onchange();
+  assert.match(page.status.textContent, /^1 message\(s\) lu\(s\), 0 sans indice reconnu · 1 domaine/);
+});

@@ -32,7 +32,7 @@ section:focus-visible { outline: none; }
 header, footer, nav, #choix, .suivi {
   display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem;
 }
-header, footer, .suivi { justify-content: space-between; }
+header, footer { justify-content: space-between; }
 header { padding: 1rem 0; }
 header a, footer a, #resume a { display: inline-block; padding-block: .55rem; font-weight: 600; }
 header a:not(:hover):not([aria-current]) { text-decoration: none; }
@@ -72,7 +72,7 @@ button:hover, article > a:hover { background-color: #e5f6f3; }
 button[aria-pressed=true], #imprimer { background: var(--bleu); color: white; }
 button[aria-pressed=true]::before { content: ""; display: inline-block; width: .32em; height: .64em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: .8em; }
 .info, footer { font-size: .95rem; color: var(--secondaire); }
-.suivi { margin: 1.8rem 0 1rem; font-weight: 650; }
+.suivi { justify-content: flex-start; gap: .5rem 1rem; margin: 1.8rem 0 1rem; font-weight: 650; }
 progress { max-width: 100%; width: 12rem; height: .85rem; }
 #guide { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
 article {
