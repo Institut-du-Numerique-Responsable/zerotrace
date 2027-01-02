@@ -7,14 +7,14 @@
 </head><body>
 <main>
 <a href="./#comptes">Retour au guide</a>
-<strong>ZÉRO TRACE　 /　 ESSAI</strong>
+<strong>ZÉRO TRACE</strong>
 <h1>Retrouve tes comptes oubliés</h1>
 <p>Repère les services auxquels tu as pu t’inscrire. Tu décides ensuite lesquels garder ou fermer.</p>
 <section>
-<button class="primary" id="demo">Essayer avec 3 services fictifs</button>
-<p>Ou choisis des courriels enregistrés sur ton appareil. Dans ta messagerie, ouvre le menu d’un message et cherche « Télécharger le message » ou « Enregistrer sous ». Sélectionne plusieurs fichiers .eml à la fois. Pour toute ta boîte, choisis son archive .mbox : Gmail la fournit par Google Takeout.</p>
-<input aria-label="Courriels au format eml ou mbox" type="file" multiple accept=".eml,.mbox" id="files">
-<small>Seuls les en-têtes des messages sont lus sur cet appareil pour repérer les expéditeurs et les objets. Aucun transfert. Un nouvel essai remplace le tri en cours. Fermer la page efface le tri.</small>
+<label for="files">Choisis tes courriels, au format .mbox ou .eml</label>
+<p>Pour toute ta boîte, choisis son archive .mbox : Gmail la fournit par Google Takeout. Pour quelques messages, ouvre le menu de chacun dans ta messagerie, cherche « Télécharger le message » ou « Enregistrer sous », puis sélectionne plusieurs fichiers .eml à la fois.</p>
+<input type="file" multiple accept=".eml,.mbox" id="files">
+<small>Seuls les en-têtes des messages sont lus sur cet appareil pour repérer les expéditeurs et les objets. Aucun transfert. Un nouveau choix remplace le tri en cours. Fermer la page efface le tri.</small>
 </section>
 <p role="status" id="status"></p>
 <div id="list"></div>
