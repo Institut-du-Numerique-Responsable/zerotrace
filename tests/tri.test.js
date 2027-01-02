@@ -96,3 +96,9 @@ test("logo INR horizontal, au même format que ceux d'ISIT, dans les six langues
   for (const langue of ["fr", "en", "de", "nl", "es", "it"])
     assert.match(fs.readFileSync(new URL("../site/" + langue + "/index.html", import.meta.url), "utf8"), /<img src="\.\.\/images\/logo-inr\.svg" alt="[^"]+" width="418" height="129">/, langue);
 });
+
+test("la barre d'avancement suit son libellé, au lieu d'être rejetée à droite", () => {
+  const css = fs.readFileSync(new URL("../site/guide.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\.suivi \{[^}]*space-between/);
+  assert.match(css, /\.suivi \{[^}]*justify-content: flex-start/);
+});
