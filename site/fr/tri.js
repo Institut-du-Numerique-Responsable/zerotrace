@@ -35,10 +35,11 @@ function detect(raw){
   if(/creation de compte|compte cree|confirme[rz]?.{0,20}(adresse|compte|inscription)|verify your email|activate your account/i.test(subject))return [domain,'Inscription probable'];
   if(/bienvenue|welcome/i.test(subject))return [domain,'Bienvenue, indice faible'];
 }
-// Une archive mbox (Google Takeout) réunit toute une boîte : lire au fil de l'eau et ne garder que les en-têtes.
+// Une archive mbox réunit toute une boîte : lire au fil de l'eau et ne garder que les en-têtes.
+// Elle commence par « From » suivi d'une espace, quel que soit son nom : Thunderbird et Mail d'Apple ne lui donnent pas d'extension.
 async function* entetes(file){
-  if(!/\.mbox$/i.test(file.name)){
-    if(/\.eml$/i.test(file.name))yield await file.slice(0,65536).text();
+  if(await file.slice(0,5).text()!=='From '){
+    yield await file.slice(0,65536).text();
     return;
   }
   const reader=file.stream().pipeThrough(new TextDecoderStream()).getReader();
@@ -57,7 +58,7 @@ async function* entetes(file){
   }
 }
 files.onchange=async()=>{
-  const selected=Array.from(files.files);
+  const choisis=Array.from(files.files), selected=choisis.filter(file=>!/\.(zip|pst)$/i.test(file.name));
   reset();
   const current=revision, hits=[];
   let lus=0;
@@ -73,7 +74,9 @@ files.onchange=async()=>{
       }
     }catch{continue;}
   }
-  if(current===revision)show(hits,lus);
+  if(current!==revision)return;
+  show(hits,lus);
+  if(selected.length<choisis.length)info.textContent+=' '+(choisis.length-selected.length)+' fichier(s) non lu(s) : décompresse une archive .zip avant de choisir son contenu ; le format .pst d’Outlook n’est pas lu.';
 };
 // Même texte que server/deletion-email.js, convenu avec Unlock My Data. Ici la personne écrit elle-même : son adresse est celle qui envoie.
 const lettre=service=>'Madame, Monsieur,\n\nEn application de l’article 17.1 du RGPD, je vous prie de supprimer mon compte '+service+' et les données personnelles associées à l’adresse e-mail de ce compte. Je n’utilise plus ce service.\n\nMerci de transmettre cette demande aux organismes à qui vous avez communiqué mes données (article 19 du RGPD).\n\nJe vous remercie de me confirmer la suppression au plus tard un mois après la réception de ce message (article 12.3 du RGPD). Sans réponse de votre part, je pourrai saisir la CNIL.\n\nCordialement';
