@@ -3,6 +3,7 @@
 | Partie | État | Dossier |
 |---|---|---|
 | Guide « Traces IA » et « Vieux comptes », en six langues | En ligne | `site/` |
+| Tri des comptes à partir de courriels, en français | En ligne | `site/fr/tri.html` |
 | Parcours « Données revendues » (Libroubli), en français | En ligne | `site/fr/courtiers/` |
 | Envoi de demandes depuis un serveur | En préparation, rien n’est déployé | `server/` |
 

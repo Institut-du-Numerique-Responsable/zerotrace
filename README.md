@@ -17,7 +17,7 @@ Zero Trace helps you delete your traces in ChatGPT, Claude and Mistral, close ol
 
 The [Institut du Numérique Responsable](https://institutnr.org/) and [ISIT Europe](https://isit-europe.org/) maintain this free, open source guide for [Digital Cleanup Day](https://digital-cleanup-day.fr/). It complements [Boîte Nette](https://boitenette.institutnr.org/), which helps you clean up your inbox.
 
-[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English, French, German, Dutch, Spanish and Italian. You can also run the guide locally without a Zero Trace account. The data broker tool is in French only. The guide never reads your email or sends erasure requests. Reloading the page or switching languages clears checklist progress.
+[The Digital Cleanup Day guide](https://digital-cleanup-day.fr/zero-trace/en/) is available in English, French, German, Dutch, Spanish and Italian. You can also run the guide locally without a Zero Trace account. The data broker tool is in French only. The guide never sends erasure requests or connects to a mailbox. The account finder, in French only, reads the emails you choose on your own device. Reloading the page or switching languages clears checklist progress.
 
 In French: [User guide](docs/guide.md) · [Architecture](docs/architecture.md) · [Publishing and SEO](docs/publication.md) · [Deployment](docs/deploiement.md) · [Contributing](CONTRIBUTING.md)
 
@@ -30,6 +30,12 @@ These examples show the French interface with sample progress. Checking a step d
 | Close old accounts | Review your progress |
 | --- | --- |
 | [![Account search checklist with one step checked](presentation/images/comptes.png)](presentation/images/comptes.png) | [![Two completed steps and print options](presentation/images/bilan.png)](presentation/images/bilan.png) |
+
+## Find old accounts
+
+The [account finder](https://digital-cleanup-day.fr/zero-trace/fr/tri.html) is in French only and needs JavaScript. You choose your mailbox file or saved .eml messages. The page reads their headers in the browser, lists the services that wrote to you about a sign-up, and drafts a closure request for those you want to leave. It explains where to find the mailbox file for Gmail, Thunderbird, Apple Mail and Outlook.
+
+For 113 services, the request goes to the erasure contact collected by [Unlock My Data](https://unlock-my-data.com) (CC BY 4.0). Nothing is sent to the server, and closing the page clears the list.
 
 ## Prepare an erasure request with Libroubli
 
@@ -71,6 +77,9 @@ Open `zero-trace.html` in your browser. Provider websites and help pages still r
 | Instructions for an assistant | `site/registre/services/` and `site/textes/` |
 | Registry validation and review dates | `site/src/registre.js` |
 | Assistant selection, checklists and progress | `site/src/guide.js` |
+| The account finder | `site/fr/tri.html`, `tri.js` and `tri.css` |
+| Erasure contacts for the account finder | `outils/annuaire.js`, then `npm run annuaire` |
+| The data broker tool | `site/fr/courtiers/` and `outils/libroubli/` |
 
 Run `npm run prerendu` whenever you edit the assistant registry. This puts the instructions in the six HTML pages for readers without JavaScript. Tracking your progress requires JavaScript.
 
@@ -84,10 +93,11 @@ Use Node.js 22 for the tests and the registry review. Use Python 3.9 or later to
 npm ci
 npm test
 npm run fraicheur
+npm run annuaire -- --verifier
 python3 outils/referencement.py zero-trace.html
 ```
 
-The [Guide workflow](.github/workflows/guide.yml) also checks the Rust export, keyboard navigation, loading failures, the 40 broker entries, contrast, HTML and CSS. Each month, the [review-date workflow](.github/workflows/fraicheur.yml) flags instructions that need another look. Manual checks on phones and with a screen reader are still needed. See the [test plan in French](docs/conception/premiere-version.md).
+The [Guide workflow](.github/workflows/guide.yml) also checks the Rust export, keyboard navigation, loading failures, the 40 broker entries, contrast, HTML and CSS. Each month, the [review-date workflow](.github/workflows/fraicheur.yml) flags instructions that need another look and any change to the Unlock My Data contacts. Manual checks on phones and with a screen reader are still needed. See the [test plan in French](docs/conception/premiere-version.md).
 
 ## Under discussion
 
