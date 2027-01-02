@@ -22,6 +22,8 @@ a { color: var(--bleu); text-underline-offset: .23em; }
 a:hover { text-decoration-thickness: .16em; }
 :focus-visible { outline: .2rem solid #893675; outline-offset: .3rem; }
 [tabindex="-1"] { scroll-margin-top: 1.2rem; }
+/* Une section reçoit le focus à l'arrivée par une ancre, pour les lecteurs d'écran : pas de cadre autour de toute la section. */
+section:focus-visible { outline: none; }
 .sr, .skip:not(:focus) {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
@@ -36,7 +38,7 @@ header a, footer a, #resume a { display: inline-block; padding-block: .55rem; fo
 header a:not(:hover):not([aria-current]) { text-decoration: none; }
 header nav:last-child { flex-basis: 100%; }
 header .langues { gap: .4rem .85rem; }
-.marque, h1, h2, h3 { font-family: Poppins, system-ui, sans-serif; line-height: 1.18; letter-spacing: -.035em; }
+.marque, h1, h2, h3, h4 { font-family: Poppins, system-ui, sans-serif; line-height: 1.18; letter-spacing: -.035em; }
 .marque { display: flex; align-items: center; gap: .55rem; font-size: 1.5rem; }
 .marque::before {
   content: ""; width: 1.25rem; height: 1.25rem; border: .32rem solid var(--bleu);
@@ -59,7 +61,6 @@ h3 { font-size: 1.4rem; margin: 0 0 1.25rem; }
 }
 .partenaires a { display: flex; justify-content: center; align-items: center; min-height: 3.5rem; }
 .partenaires img { display: block; width: auto; height: auto; max-width: min(100%,8.6rem); max-height: 4.25rem; }
-.partenaires li:nth-child(4) img { max-height: 3.65rem; }
 section { margin-block: clamp(2rem,4vw,3.25rem); }
 section > p { max-width: 70ch; }
 #choix { gap: .65rem; }
@@ -128,6 +129,7 @@ ul.actions { list-style: none; padding: 0; display: grid; grid-template-columns:
 #choix button[aria-pressed=true]::before { border-right-color: currentColor; }
 .vers-bilan { display: inline-block; margin-top: 1rem; font-weight: 650; padding-block: .5rem; }
 #comptes { border-top: 1px solid var(--bord); padding-top: 2.5rem; }
+#comptes .actions { margin-bottom: 2rem; }
 .etapes { padding: 0; margin: 0; counter-reset: etape; list-style-type: decimal; }
 .etapes li { position: relative; border-top: 1px solid var(--bord); padding: 1.5rem 0 1.5rem 3.75rem; counter-increment: etape; }
 .etapes li::marker { color: transparent; }
@@ -136,7 +138,7 @@ ul.actions { list-style: none; padding: 0; display: grid; grid-template-columns:
   font-weight: 700; font-size: 1.15rem; color: var(--encre); background: var(--menthe);
   width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%;
 }
-.etapes h3 { margin: .25rem 0 .5rem; }
+.etapes :is(h3,h4) { font-size: 1.4rem; margin: .25rem 0 .5rem; }
 .etapes p { max-width: 72ch; margin: .5rem 0; }
 .etapes label { width: fit-content; font-weight: 600; padding-block: .65rem; border: 0; }
 label:has(:checked) { color: #005946; font-weight: 650; }
@@ -150,6 +152,6 @@ dialog button { margin: .4rem .5rem .4rem 0; }
   .actions a { width: 100%; }
   .etapes li { padding-left: 0; }
   .etapes li::before { width: 2rem; height: 2rem; }
-  .etapes h3 { padding-left: 2.6rem; font-size: 1.2rem; min-height: 2rem; }
+  .etapes :is(h3,h4) { padding-left: 2.6rem; font-size: 1.2rem; min-height: 2rem; }
 }
 @media print { #comptes, #effacer, dialog, #resume > p { display: none; } }

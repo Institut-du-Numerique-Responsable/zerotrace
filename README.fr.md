@@ -2,7 +2,7 @@
   <a href="https://digital-cleanup-day.fr/"><img src="site/images/logo-dcd-tricolore.webp" alt="Digital Cleanup Day" height="54"></a>
   <a href="https://www.worldcleanupday.fr/"><img src="site/images/logo-world-cleanup-day-france.webp" alt="World Cleanup Day France" height="54"></a>
   <a href="https://les-enovateurs.com/"><img src="site/images/logo-enovateurs.svg" alt="Les e-novateurs" height="54"></a>
-  <a href="https://institutnr.org/"><img src="site/images/logo-inr.webp" alt="Institut du Numérique Responsable" height="54"></a>
+  <a href="https://institutnr.org/"><img src="site/images/logo-inr.svg" alt="Institut du Numérique Responsable" height="54"></a>
   <a href="https://isit-be.org/"><img src="site/images/logo-isit-belgique.webp" alt="ISIT Belgique" height="54"></a>
   <a href="https://isit-ch.org/"><img src="site/images/logo-isit-suisse.webp" alt="ISIT Suisse" height="54"></a>
 </p>
